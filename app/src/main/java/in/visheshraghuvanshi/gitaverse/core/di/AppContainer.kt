@@ -11,6 +11,8 @@ import `in`.visheshraghuvanshi.gitaverse.data.repository.DataStoreUserRepository
 import `in`.visheshraghuvanshi.gitaverse.data.source.AssetContentDataSource
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.ContentRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.UserRepository
+import android.util.Log
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -41,8 +43,15 @@ class AppContainer(context: Context) {
 
     val userRepository: UserRepository get() = dataStoreUserRepository
 
-    /** Lives as long as the process; for work that must not stop when a screen closes. */
-    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    /**
+     * Lives as long as the process; for work that must not stop when a screen closes.
+     * The handler matters: background jobs here (widget redraw, reminder booking, 1.x migration) are never worth
+     * killing the app for, and without a handler any exception in them crashes the whole process.
+     */
+    val appScope = CoroutineScope(
+        SupervisorJob() + Dispatchers.Default +
+            CoroutineExceptionHandler { _, e -> Log.e("GitaVerse", "Background job failed", e) },
+    )
 
     /**
      * One-time import of the 1.x app's data. Started in [in.visheshraghuvanshi.gitaverse.GitaVerseApp]; the first

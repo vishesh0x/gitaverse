@@ -377,7 +377,7 @@
     <string name="terms_h_warranty">कोई गारंटी नहीं</string>
     <string name="terms_b_warranty">ऐप जैसा है वैसा ही उपलब्ध कराया गया है, किसी प्रकार के वादे के बिना। हम इसे सही और चालू रखने का प्रयास करते हैं, पर यह वादा नहीं कर सकते कि इसमें कोई भूल नहीं होगी।</string>
     <string name="terms_h_licences">लाइसेंस</string>
-    <string name="terms_b_licences">ऐप का कोड MIT लाइसेंस के अंतर्गत ओपन सोर्स है। फ़ॉन्ट, लाइब्रेरी और श्लोक पाठ के अपने लाइसेंस हैं, जो श्रेय और लाइसेंस में दिखाए गए हैं।</string>
+    <string name="terms_b_licences">ऐप का कोड GNU जनरल पब्लिक लाइसेंस v3.0 (या बाद के संस्करण) के अंतर्गत ओपन सोर्स है। फ़ॉन्ट, लाइब्रेरी और श्लोक पाठ के अपने लाइसेंस हैं, जो श्रेय और लाइसेंस में दिखाए गए हैं।</string>
     <string name="terms_read_online">नियम ऑनलाइन पढ़ें</string>
     <string name="shortcuts_title">कीबोर्ड शॉर्टकट</string>
     <string name="shortcuts_move">नियंत्रणों के बीच जाएँ</string>

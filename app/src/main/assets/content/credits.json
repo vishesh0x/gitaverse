@@ -1,0 +1,109 @@
+{
+  "sections": [
+    {
+      "title": "Bhagavad Gita text",
+      "titleHi": "भगवद्गीता का पाठ",
+      "intro": "The verse text and translations come from the Gita app by the Ved Vyas Foundation, released into the public domain.",
+      "introHi": "श्लोक और अनुवाद वेद व्यास फ़ाउंडेशन के गीता ऐप से लिए गए हैं, जिसे सार्वजनिक डोमेन में जारी किया गया है।",
+      "entries": [
+        {
+          "name": "Sanskrit verses",
+          "nameHi": "संस्कृत श्लोक",
+          "author": "Ved Vyas Foundation",
+          "authorHi": "वेद व्यास फ़ाउंडेशन",
+          "source": "Gita app (gita/gita)",
+          "licence": "Unlicense (public domain)",
+          "licenceHi": "अनलाइसेंस (सार्वजनिक डोमेन)",
+          "url": "https://github.com/gita/gita"
+        },
+        {
+          "name": "Transliteration",
+          "nameHi": "लिप्यंतरण",
+          "author": "Ved Vyas Foundation",
+          "authorHi": "वेद व्यास फ़ाउंडेशन",
+          "source": "Gita app (gita/gita)",
+          "licence": "Unlicense (public domain)",
+          "licenceHi": "अनलाइसेंस (सार्वजनिक डोमेन)",
+          "url": "https://github.com/gita/gita"
+        },
+        {
+          "name": "Hindi translation",
+          "nameHi": "हिन्दी अनुवाद",
+          "author": "Ved Vyas Foundation",
+          "authorHi": "वेद व्यास फ़ाउंडेशन",
+          "source": "Gita app (gita/gita)",
+          "licence": "Unlicense (public domain)",
+          "licenceHi": "अनलाइसेंस (सार्वजनिक डोमेन)",
+          "url": "https://github.com/gita/gita"
+        },
+        {
+          "name": "English translation",
+          "nameHi": "अंग्रेज़ी अनुवाद",
+          "author": "Ved Vyas Foundation",
+          "authorHi": "वेद व्यास फ़ाउंडेशन",
+          "source": "Gita app (gita/gita)",
+          "licence": "Unlicense (public domain)",
+          "licenceHi": "अनलाइसेंस (सार्वजनिक डोमेन)",
+          "url": "https://github.com/gita/gita"
+        }
+      ]
+    },
+    {
+      "title": "Word meanings",
+      "titleHi": "शब्दार्थ",
+      "intro": "Written with the help of an AI assistant. Please check them with a teacher or trusted edition for serious study.",
+      "introHi": "ये एक AI सहायक की मदद से लिखे गए हैं। गंभीर अध्ययन के लिए कृपया किसी शिक्षक या प्रामाणिक संस्करण से मिलान करें।",
+      "entries": [
+        {
+          "name": "Word-by-word meanings and glossary",
+          "nameHi": "शब्द-दर-शब्द अर्थ और शब्दकोश",
+          "author": "Claude (Anthropic)",
+          "authorHi": "Claude (Anthropic)",
+          "source": "AI-generated; may contain mistakes",
+          "sourceHi": "AI द्वारा निर्मित; इसमें त्रुटियाँ हो सकती हैं",
+          "url": "https://www.anthropic.com"
+        }
+      ]
+    },
+    {
+      "title": "Fonts",
+      "titleHi": "फ़ॉन्ट",
+      "entries": [
+        {
+          "name": "Noto Sans Devanagari",
+          "author": "The Noto Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/noto/specimen/Noto+Sans+Devanagari"
+        },
+        {
+          "name": "Paper Mono",
+          "author": "Paper Mono authors",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "note": "Licence text is bundled with the app fonts."
+        }
+      ]
+    },
+    {
+      "title": "App code",
+      "titleHi": "ऐप का कोड",
+      "entries": [
+        {
+          "name": "GitaVerse",
+          "author": "Vishesh Raghuvanshi",
+          "authorHi": "विशेष रघुवंशी",
+          "licence": "GNU GPL v3.0 or later",
+          "licenceHi": "GNU GPL v3.0 या बाद का संस्करण"
+        },
+        {
+          "name": "AndroidX, Jetpack Compose, Kotlin libraries",
+          "author": "Google and JetBrains",
+          "licence": "Apache License 2.0",
+          "licenceHi": "अपाचे लाइसेंस 2.0"
+        }
+      ]
+    }
+  ]
+}

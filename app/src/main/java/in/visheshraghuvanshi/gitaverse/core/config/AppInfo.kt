@@ -13,10 +13,10 @@ object AppInfo {
      * A blank link hides its button, so nothing broken is ever shown. Use full addresses ("https://...").
      * [PRIVACY_POLICY_URL] is also the address you enter in Play Console.
      */
-    const val PRIVACY_POLICY_URL: String = ""
-    const val TERMS_URL: String = ""
+    const val PRIVACY_POLICY_URL: String = "https://gitaverse.visheshraghuvanshi.in/privacy"
+    const val TERMS_URL: String = "https://gitaverse.visheshraghuvanshi.in/terms"
     const val WEBSITE_URL: String = ""
-    const val SOURCE_CODE_URL: String = ""
+    const val SOURCE_CODE_URL: String = "https://github.com/vishesh0x/gitaverse"
 
     /**
      * When true, a fresh install starts with a demo reader (12-day streak, five saved verses, two notes) so every

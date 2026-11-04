@@ -53,8 +53,18 @@ class MainActivity : ComponentActivity() {
         var ready = false
         splash.setKeepOnScreenCondition { !ready }
         splash.setOnExitAnimationListener { provider ->
-            provider.iconView.animate().scaleX(1.25f).scaleY(1.25f).setDuration(280).start()
-            provider.view.animate().alpha(0f).setDuration(280).withEndAction { provider.remove() }.start()
+            // The system can hand over a splash with no icon (e.g. when the app is restored after Android killed it).
+            // Reading iconView then throws a NullPointerException, which used to crash the app. The zoom is only
+            // decoration, so skip it if it fails, and always make sure the splash is removed.
+            try {
+                provider.iconView.animate().scaleX(1.25f).scaleY(1.25f).setDuration(280).start()
+            } catch (_: Exception) {
+            }
+            try {
+                provider.view.animate().alpha(0f).setDuration(280).withEndAction { provider.remove() }.start()
+            } catch (_: Exception) {
+                provider.remove()
+            }
         }
 
         lifecycleScope.launch {
@@ -107,7 +117,15 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         // The reader may have changed the notification permission in system settings while we were away.
-        lifecycleScope.launch { container.reminderCoordinator.refresh() }
+        lifecycleScope.launch {
+            try {
+                container.reminderCoordinator.refresh()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w("GitaVerse", "Reminder refresh failed", e)
+            }
+        }
     }
 }
 

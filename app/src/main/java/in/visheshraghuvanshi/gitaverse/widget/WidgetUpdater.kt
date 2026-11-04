@@ -37,7 +37,15 @@ class WidgetUpdater(
 suspend fun refreshAllWidgets(context: Context) {
     val manager = GlanceAppWidgetManager(context)
     suspend fun <W : GlanceAppWidget> update(widget: W) {
-        if (manager.getGlanceIds(widget.javaClass).isNotEmpty()) widget.updateAll(context)
+        // A redraw can fail when the launcher or the device is not ready (screen just turned on, locked storage).
+        // The widget is a nicety: skip this redraw rather than crash the app.
+        try {
+            if (manager.getGlanceIds(widget.javaClass).isNotEmpty()) widget.updateAll(context)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            android.util.Log.w("GitaVerse", "Widget redraw skipped", e)
+        }
     }
     update(StreakGoalWidget())
 }

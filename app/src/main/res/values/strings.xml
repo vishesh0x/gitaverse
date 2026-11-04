@@ -425,7 +425,7 @@
     <string name="terms_h_warranty">No warranty</string>
     <string name="terms_b_warranty">The app is provided as it is, without promises of any kind. We work to keep it correct and running, but cannot promise that it is free of mistakes.</string>
     <string name="terms_h_licences">Licences</string>
-    <string name="terms_b_licences">The code of the app is open source under the MIT License. The fonts, libraries and verse text have their own licences, shown in Credits and licences.</string>
+    <string name="terms_b_licences">The code of the app is open source under the GNU General Public License v3.0 or later. The fonts, libraries and verse text have their own licences, shown in Credits and licences.</string>
     <string name="terms_read_online">Read the terms online</string>
     <string name="shortcuts_title">Keyboard shortcuts</string>
     <string name="shortcuts_move">Move between controls</string>
