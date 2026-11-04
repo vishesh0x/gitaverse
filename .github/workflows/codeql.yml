@@ -27,7 +27,12 @@ jobs:
           java-version: "25"
 
       # Android SDK + licence acceptance, so AGP can fetch compileSdk 37.1 by itself.
+      # The action's default package list includes the legacy `tools` package, which current
+      # sdkmanager no longer provides ("Failed to find package 'tools'"). Override it so only
+      # platform-tools is installed; AGP fetches the platforms/build-tools it needs by itself.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       # The Gradle wrapper script/jar are not committed, so use Gradle 9.8.0 (the version in
       # gradle-wrapper.properties) directly. Once you commit gradlew + gradle-wrapper.jar you
