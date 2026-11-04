@@ -1,0 +1,49 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * 1"
+
+jobs:
+  analyze:
+    name: Analyze (java-kotlin)
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # gradle/gradle-daemon-jvm.properties asks for JDK 25, so Gradle needs it present.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      # Android SDK + licence acceptance, so AGP can fetch compileSdk 37.1 by itself.
+      - uses: android-actions/setup-android@v3
+
+      # The Gradle wrapper script/jar are not committed, so use Gradle 9.8.0 (the version in
+      # gradle-wrapper.properties) directly. Once you commit gradlew + gradle-wrapper.jar you
+      # can replace `gradle` below with `./gradlew`.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.8.0"
+
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: java-kotlin
+          build-mode: manual
+
+      - name: Build (what CodeQL watches)
+        run: gradle :app:assembleDebug -x test --no-daemon --stacktrace
+
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:java-kotlin"
