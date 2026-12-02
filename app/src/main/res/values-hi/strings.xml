@@ -17,7 +17,7 @@
     <string name="common_reading">पढ़ रहे हैं</string>
     <string name="common_glossary">शब्दावली</string>
     <string name="common_chapter_verse">अध्याय %1$s · श्लोक %2$s</string>
-    <string name="common_remove_bookmark">सहेजा हुआ हटाएँ</string>
+    <string name="common_remove_bookmark">सहेजे से हटाएँ</string>
     <string name="common_bookmark_verse">श्लोक सहेजें</string>
     <string name="common_continue_verse">श्लोक %1$s से जारी रखें</string>
     <string name="common_daily_goal">रोज़ का लक्ष्य</string>
@@ -55,7 +55,7 @@
     <string name="common_tap_any_word_to_see">किसी भी शब्द पर टैप करके उसका अर्थ देखें।</string>
     <string name="chapter_min">~%1$s मिनट</string>
     <string name="chapter_read">%1$s पढ़े</string>
-    <string name="chapter_saved_2">सहेजे गए</string>
+    <string name="chapter_saved_2">सहेजा गया</string>
     <string name="chapter_more_verses_appear_here_in">पूरे ऐप में यहाँ %1$s श्लोक और दिखेंगे</string>
     <string name="chapter_read_full_chapter">पूरा अध्याय पढ़ें</string>
     <string name="chapter_full_chapter">पूरा अध्याय</string>
@@ -114,7 +114,7 @@
     <string name="me_reading_goal">पढ़ने का लक्ष्य</string>
     <string name="me_a_day_min">%1$s %2$s प्रतिदिन · ~%3$s मिनट</string>
     <string name="me_fewer_verses_per_day">रोज़ कम श्लोक</string>
-    <string name="me_daily_reminder">रोज़ की याद दिलाना</string>
+    <string name="me_daily_reminder">रोज़ याद दिलाएँ</string>
     <string name="me_off">बंद</string>
     <string name="me_notifications_are_off_for_gitaverse">GitaVerse के लिए सूचनाएँ बंद हैं</string>
     <string name="me_every_day_at">हर दिन %1$s</string>
@@ -133,7 +133,7 @@
     <string name="me_for_word_by_word_in">पाठ में शब्द-दर-शब्द और शब्दावली के लिए</string>
     <string name="me_verse_of_the_day">आज का श्लोक</string>
     <string name="me_choose_from">इनमें से चुनें</string>
-    <string name="me_featured_verses_are_the_ones">चुने हुए श्लोक वे हैं जिन्हें सामग्री में पसंदीदा चिह्नित किया गया है। यदि कोई नहीं है, तो सभी श्लोक लिए जाते हैं।</string>
+    <string name="me_featured_verses_are_the_ones">चुने हुए श्लोक 74 प्रसिद्ध श्लोक हैं, जिनमें से हर एक के साथ मुख्य सीख और मनन का प्रश्न दिया गया है।</string>
     <string name="me_featured_only">केवल चुने हुए</string>
     <string name="me_all_verses">सभी श्लोक</string>
     <string name="me_reminder_time">याद दिलाने का समय</string>
@@ -179,7 +179,7 @@
     <string name="onboarding_sanskrit_in_roman_letters">संस्कृत रोमन अक्षरों में</string>
     <string name="onboarding_light_dark_or_follow_your">लाइट, डार्क या फ़ोन के अनुसार, फिर रंग चुनें। बदलाव तुरंत लागू होते हैं।</string>
     <string name="onboarding_follows_your_phone">फ़ोन के अनुसार</string>
-    <string name="onboarding_warm_and_bright">गर्म और उजला</string>
+    <string name="onboarding_warm_and_bright">उजला और सुहावना</string>
     <string name="onboarding_easy_on_the_eyes_at">रात में आँखों को आराम</string>
     <string name="onboarding_small_steady_reading_builds_the">थोड़ा-थोड़ा नियमित पढ़ना आदत बनाता है। रोज़ कितने श्लोक?</string>
     <string name="onboarding_your_bookmarks_notes_and_progress">आपके सहेजे हुए श्लोक, नोट और प्रगति इसी फ़ोन में रहते हैं।</string>
@@ -302,13 +302,13 @@
     <string name="saved_age_today">आज</string>
     <string name="saved_age_yesterday">कल</string>
     <string name="saved_age_last_week">पिछले हफ़्ते</string>
-    <string name="saved_age_over_month">एक महीने से पहले</string>
+    <string name="saved_age_over_month">एक महीने से ज़्यादा पहले</string>
     <string name="notes_export_title">मेरे GitaVerse नोट</string>
     <string name="notes_export_verse">भगवद्गीता %1$s</string>
     <string name="notes_export_note">नोट: %1$s</string>
     <string name="share_verse_footer">भगवद्गीता %1$s\nGitaVerse से साझा किया गया</string>
     <string name="feedback_subject">GitaVerse प्रतिक्रिया (v%1$s)</string>
-    <string name="reminder_channel_name">रोज़ की याद</string>
+    <string name="reminder_channel_name">रोज़ याद दिलाना</string>
     <string name="reminder_channel_description">आपके रोज़ के श्लोक पढ़ने की एक कोमल याद</string>
     <string name="reminder_title">आपके रोज़ के श्लोकों का समय</string>
     <string name="reminder_pick_up">जहाँ छोड़ा था वहीं से शुरू करें: अध्याय %1$d, श्लोक %2$d।</string>
@@ -331,7 +331,7 @@
 
     <!-- About: credits, privacy, terms, keyboard shortcuts -->
     <string name="about_shortcuts">कीबोर्ड शॉर्टकट</string>
-    <string name="about_shortcuts_help">घूमने और पढ़ने की कुंजियाँ</string>
+    <string name="about_shortcuts_help">ऐप में आने-जाने और पढ़ने की कुंजियाँ</string>
     <string name="about_credits">श्रेय और लाइसेंस</string>
     <string name="about_credits_help">पाठ, फ़ॉन्ट और लाइब्रेरी किसने बनाई</string>
     <string name="about_privacy">गोपनीयता नीति</string>
@@ -356,11 +356,11 @@
     <string name="privacy_h_collect">हम क्या इकट्ठा करते हैं</string>
     <string name="privacy_b_collect">कुछ भी नहीं। GitaVerse में कोई खाता, विज्ञापन, एनालिटिक्स या क्रैश रिपोर्टिंग नहीं है, और ऐप को इंटरनेट इस्तेमाल करने की अनुमति ही नहीं है। आप जो पढ़ते, सहेजते या लिखते हैं, वह हमें कभी नहीं मिलता।</string>
     <string name="privacy_h_device">आपके फ़ोन पर क्या रहता है</string>
-    <string name="privacy_b_device">आपका नाम (यदि आपने जोड़ा हो), पढ़ने की प्रगति, लगातार दिन, सहेजे श्लोक, संग्रह, टिप्पणियाँ और सेटिंग केवल आपके फ़ोन में, ऐप के भीतर रहती हैं। ऐप हटाने या उसका स्टोरेज साफ़ करने पर ये हट जाती हैं, और ये Android के क्लाउड बैकअप में शामिल नहीं हैं।</string>
+    <string name="privacy_b_device">आपका नाम (यदि आपने जोड़ा हो), पढ़ने की प्रगति, लगातार दिन, सहेजे श्लोक, संग्रह, नोट और सेटिंग केवल आपके फ़ोन में, ऐप के भीतर रहते हैं। ऐप हटाने या उसका स्टोरेज साफ़ करने पर ये हट जाते हैं, और ये Android के क्लाउड बैकअप में शामिल नहीं हैं।</string>
     <string name="privacy_h_notifications">सूचनाएँ</string>
     <string name="privacy_b_notifications">यदि आप दैनिक याद दिलाना चालू करते हैं, तो ऐप सूचनाएँ दिखाने की अनुमति माँगता है। याद दिलाना आपके फ़ोन पर ही तय होता है और कुछ भी कहीं नहीं भेजा जाता।</string>
     <string name="privacy_h_sharing">साझा करना, बैकअप और निर्यात</string>
-    <string name="privacy_b_sharing">जब आप कोई श्लोक या अपनी टिप्पणियाँ साझा करते हैं, या बैकअप फ़ाइल सहेजते हैं, तो पाठ केवल उसी ऐप या जगह जाता है जो आप चुनते हैं। GitaVerse उसकी कोई प्रति न देखता है, न रखता है। बैकअप फ़ाइलें सुरक्षित रखें: उनमें आपकी टिप्पणियाँ सादे पाठ में होती हैं।</string>
+    <string name="privacy_b_sharing">जब आप कोई श्लोक या अपने नोट साझा करते हैं, या बैकअप फ़ाइल सहेजते हैं, तो पाठ केवल उसी ऐप या जगह जाता है जो आप चुनते हैं। GitaVerse उसकी कोई प्रति न देखता है, न रखता है। बैकअप फ़ाइलें सुरक्षित रखें: पासवर्ड न लगाया हो, तो उनमें आपके नोट सादे पाठ में होते हैं।</string>
     <string name="privacy_h_children">बच्चे</string>
     <string name="privacy_b_children">GitaVerse किसी से भी, बच्चों से भी, कोई निजी जानकारी इकट्ठा नहीं करता।</string>
     <string name="privacy_h_changes">बदलाव</string>
