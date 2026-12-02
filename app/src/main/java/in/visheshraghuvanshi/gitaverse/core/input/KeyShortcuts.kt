@@ -13,6 +13,8 @@ enum class AppShortcut {
     NewWindow,
     /** Ctrl+C with nothing selected: copy the verse on screen. */
     Copy,
+    /** Ctrl+P: print the chapter on screen, or save it as a PDF. */
+    Print,
     /** F11: full screen and back. */
     FullScreen,
 }
@@ -31,6 +33,7 @@ enum class AppShortcut {
  *  T                  change the text size (in the reader)
  *  Ctrl+= Ctrl+- Ctrl+0  text bigger, smaller, default (Ctrl+scroll does the same in the reader)
  *  Ctrl+N             new window
+ *  Ctrl+P             print the chapter, or save it as a PDF (on a chapter)
  *  Ctrl+C             copy the verse (in the reader; a focused text field keeps its own Ctrl+C)
  *  F11                full screen
  *  Alt+Left           Back, as in a browser
@@ -50,6 +53,7 @@ object ShortcutKeys {
                 KeyEvent.KEYCODE_MINUS, KeyEvent.KEYCODE_NUMPAD_SUBTRACT -> AppShortcut.TextSmaller
                 KeyEvent.KEYCODE_0, KeyEvent.KEYCODE_NUMPAD_0 -> AppShortcut.TextDefault
                 KeyEvent.KEYCODE_N -> AppShortcut.NewWindow
+                KeyEvent.KEYCODE_P -> AppShortcut.Print
                 KeyEvent.KEYCODE_C -> AppShortcut.Copy
                 KeyEvent.KEYCODE_1, KeyEvent.KEYCODE_NUMPAD_1 -> AppShortcut.GoHome
                 KeyEvent.KEYCODE_2, KeyEvent.KEYCODE_NUMPAD_2 -> AppShortcut.GoRead

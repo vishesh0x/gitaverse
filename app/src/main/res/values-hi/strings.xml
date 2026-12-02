@@ -442,4 +442,6 @@
     <string name="backup_wrong_password">यह पासवर्ड इस बैकअप को नहीं खोलता</string>
     <string name="pane_hide_list">अध्याय सूची छिपाएँ</string>
     <string name="pane_show_list">अध्याय सूची दिखाएँ</string>
+    <string name="chapter_print">प्रिंट करें या PDF सहेजें</string>
+    <string name="shortcuts_print">अध्याय प्रिंट करें या PDF सहेजें</string>
 </resources>

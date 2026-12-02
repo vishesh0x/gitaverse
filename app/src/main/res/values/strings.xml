@@ -496,4 +496,7 @@
     <string name="backup_wrong_password">That password does not open this backup</string>
     <string name="pane_hide_list">Hide chapter list</string>
     <string name="pane_show_list">Show chapter list</string>
+    <string name="chapter_print">Print or save as PDF</string>
+    <string name="shortcuts_print">Print a chapter or save it as PDF</string>
+    <string name="shortcuts_print_keys" translatable="false">Ctrl+P</string>
 </resources>

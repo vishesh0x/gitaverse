@@ -3,6 +3,12 @@ package `in`.visheshraghuvanshi.gitaverse.feature.chapter
 import `in`.visheshraghuvanshi.gitaverse.ui.components.asHeading
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import `in`.visheshraghuvanshi.gitaverse.core.print.ChapterPrint
+import `in`.visheshraghuvanshi.gitaverse.core.input.LocalKeyShortcuts
+import `in`.visheshraghuvanshi.gitaverse.core.input.KeyShortcuts
+import `in`.visheshraghuvanshi.gitaverse.core.input.AppShortcut
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.animation.scaleOut
@@ -111,6 +117,20 @@ private fun ChapterDetailContent(
     val scope = rememberCoroutineScope()
     val motion = MaterialTheme.motionScheme
     val listState = rememberLazyListState() // kept, so closing the reader returns to the same spot
+    val print = {
+        ChapterPrint.print(
+            context, data.chapter, data.verses, data.languages,
+            jobName = "GitaVerse ${data.chapter.number} ${data.chapter.englishName}",
+        )
+    }
+    val latestPrint by rememberUpdatedState(print)
+    val shortcuts = LocalKeyShortcuts.current
+    DisposableEffect(shortcuts) {
+        val registration = shortcuts.register(KeyShortcuts.SCREEN) { shortcut ->
+            if (shortcut == AppShortcut.Print) { latestPrint(); true } else false
+        }
+        onDispose { registration.unregister() }
+    }
 
     Box(Modifier.fillMaxSize()) {
         AnimatedContent(
@@ -125,6 +145,7 @@ private fun ChapterDetailContent(
                 ReadingMode(
                     data = data,
                     onClose = { reading = false },
+                    onPrint = print,
                     onTextSize = {
                         val next = nextTextScale(data.textScale)
                         viewModel.setTextScale(next)
@@ -134,7 +155,7 @@ private fun ChapterDetailContent(
                     onBlocked = { scope.launch { toast.show(context.getString(R.string.common_keep_at_least_one_language)) } },
                 )
             } else {
-                ListMode(data, listState, onBack, onRead = { reading = true }, onOpenVerse = onOpenVerse)
+                ListMode(data, listState, onBack, onRead = { reading = true }, onPrint = print, onOpenVerse = onOpenVerse)
             }
         }
         ToastHost(toast, bottomPadding = 24.dp)
@@ -147,6 +168,7 @@ private fun ListMode(
     listState: LazyListState,
     onBack: () -> Unit,
     onRead: () -> Unit,
+    onPrint: () -> Unit,
     onOpenVerse: (VerseId) -> Unit,
 ) {
     val context = LocalContext.current
@@ -160,6 +182,7 @@ private fun ListMode(
                 title = stringResource(R.string.common_chapter, chapter.number),
                 subtitle = chapter.englishName,
                 onNavigate = onBack,
+                trailing = { GitaIconButton(GitaIcons.Print, stringResource(R.string.chapter_print), onPrint) },
             )
             LazyScreenContainer(state = listState, topInset = false, extraBottom = 96.dp, verticalSpacing = 12.dp) {
                 item(key = "hero") {
@@ -225,6 +248,7 @@ private fun ListMode(
 private fun ReadingMode(
     data: ChapterDetailData,
     onClose: () -> Unit,
+    onPrint: () -> Unit,
     onTextSize: () -> Unit,
     onLanguages: (Set<`in`.visheshraghuvanshi.gitaverse.domain.model.VerseLanguage>) -> Unit,
     onBlocked: () -> Unit,
@@ -238,7 +262,12 @@ private fun ReadingMode(
             onNavigate = onClose,
             navIcon = GitaIcons.Close,
             navDescription = stringResource(R.string.chapter_close_reader),
-            trailing = { GitaIconButton(GitaIcons.TextSize, stringResource(R.string.common_change_text_size), onTextSize) },
+            trailing = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    GitaIconButton(GitaIcons.Print, stringResource(R.string.chapter_print), onPrint)
+                    GitaIconButton(GitaIcons.TextSize, stringResource(R.string.common_change_text_size), onTextSize)
+                }
+            },
             below = { LanguageFilterRow(data.languages, onLanguages, Modifier.fillMaxWidth(), onLastSelectedBlocked = onBlocked) },
         )
         if (data.verses.isEmpty()) {
