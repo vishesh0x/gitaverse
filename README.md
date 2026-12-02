@@ -19,7 +19,7 @@
 
 ---
 
-**Version 2.2.0** (versionCode 7) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
+**Version 2.2.1** (versionCode 8) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
 
 Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Terms](https://gitaverse.visheshraghuvanshi.in/terms) · [Source code](https://github.com/vishesh0x/gitaverse) · Feedback: [mail@visheshraghuvanshi.in](mailto:mail@visheshraghuvanshi.in)
 
