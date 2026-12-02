@@ -1,0 +1,10 @@
+# Baseline Profile: code that Android compiles ahead of time at install, so the first launch is not spent interpreting
+# it. The libraries (Compose, Navigation, DataStore...) ship their own profiles; these rules add the app's own code and
+# the JSON decoding that reading the bundled content needs on every cold start.
+#
+# Written by hand (wildcards) because generating one needs a real device. To generate a precise one later, add a
+# :baselineprofile module with the androidx.baselineprofile plugin and run its generator on a device.
+HSPLin/visheshraghuvanshi/gitaverse/**->**(**)**
+Lin/visheshraghuvanshi/gitaverse/**;
+HSPLkotlinx/serialization/json/**->**(**)**
+Lkotlinx/serialization/json/**;
