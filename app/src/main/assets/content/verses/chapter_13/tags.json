@@ -9,7 +9,9 @@
       ],
       "featured": true,
       "takeaway": "The body is the field; the one who knows the field is the Self.",
-      "reflection": "When you watch your thoughts and feelings, who is doing the watching?"
+      "reflection": "When you watch your thoughts and feelings, who is doing the watching?",
+      "takeawayHi": "शरीर क्षेत्र है; उसे जानने वाला आत्मा क्षेत्रज्ञ है।",
+      "reflectionHi": "जब आप अपने विचारों और भावों को देखते हैं, तो देखने वाला कौन है?"
     },
     "2": {
       "tags": [
@@ -219,7 +221,9 @@
       ],
       "featured": true,
       "takeaway": "One who sees the Imperishable in all perishing beings truly sees.",
-      "reflection": "Can you look at someone you dislike and see what is lasting in them?"
+      "reflection": "Can you look at someone you dislike and see what is lasting in them?",
+      "takeawayHi": "जो सब नश्वर प्राणियों में अविनाशी परमात्मा को देखता है, वही सच में देखता है।",
+      "reflectionHi": "क्या आप किसी अप्रिय व्यक्ति में भी उस स्थायी तत्त्व को देख सकते हैं?"
     },
     "28": {
       "tags": [
@@ -229,7 +233,9 @@
       ],
       "featured": true,
       "takeaway": "Seeing the same Lord everywhere, one does not harm oneself and reaches the highest.",
-      "reflection": "How does harming another also harm yourself?"
+      "reflection": "How does harming another also harm yourself?",
+      "takeawayHi": "सर्वत्र एक ही ईश्वर को देखने वाला अपने आप को नष्ट नहीं करता और परम गति पाता है।",
+      "reflectionHi": "दूसरे को हानि पहुँचाना अपने आप को भी कैसे हानि पहुँचाता है?"
     },
     "29": {
       "tags": [

@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.chapters
 
+import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.withScriptFonts
 import `in`.visheshraghuvanshi.gitaverse.ui.components.asHeading
 import androidx.compose.foundation.layout.Arrangement
@@ -117,7 +118,7 @@ private fun ChaptersContent(data: ChaptersData, viewModel: ChaptersViewModel, on
 
         data.sections.filter { it.items.isNotEmpty() }.forEach { section ->
             item(key = "part-${section.part.id}") {
-                PartHeader(section.part.title, section.part.subtitle, Modifier.animateItem())
+                PartHeader(section.part.title(isHindiInterface()), section.part.subtitle, Modifier.animateItem())
             }
             // Rows of 1 (phone) or 2 (tablet) cards. Rows slide into place when the filter changes.
             items(section.items.chunked(columns), key = { row -> "row-${row.first().chapter.number}" }) { row ->

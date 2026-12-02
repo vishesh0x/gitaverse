@@ -86,7 +86,7 @@ class AssetContentRepository(
 
         val chapterHits = if (scope == SearchScope.Verses) emptyList() else
             chapters().filter {
-                "${it.number} ${it.englishName} ${it.summary}".foldDiacritics().contains(folded) ||
+                "${it.number} ${it.englishName} ${it.summary} ${it.summaryHi.orEmpty()}".foldDiacritics().contains(folded) ||
                     it.sanskritName.contains(raw)
             }
 

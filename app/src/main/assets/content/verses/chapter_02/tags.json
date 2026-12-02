@@ -57,7 +57,9 @@
       ],
       "featured": true,
       "takeaway": "Arjuna admits he is confused and asks for guidance: humility opens the door to wisdom.",
-      "reflection": "Where do you need to admit \"I do not know\" and ask for help?"
+      "reflection": "Where do you need to admit \"I do not know\" and ask for help?",
+      "takeawayHi": "अर्जुन मानते हैं कि वे उलझन में हैं और मार्गदर्शन माँगते हैं: विनम्रता ही ज्ञान का द्वार खोलती है।",
+      "reflectionHi": "कहाँ आपको \"मैं नहीं जानता\" स्वीकार करके सहायता माँगनी चाहिए?"
     },
     "8": {
       "tags": [
@@ -91,7 +93,9 @@
       ],
       "featured": true,
       "takeaway": "The wise do not grieve for what is passing, whether the living or the dead.",
-      "reflection": "What loss are you holding on to that the wise in you could let rest?"
+      "reflection": "What loss are you holding on to that the wise in you could let rest?",
+      "takeawayHi": "ज्ञानी उन चीज़ों के लिए शोक नहीं करते जो बीत रही हैं, न जीवितों के लिए, न मृतों के लिए।",
+      "reflectionHi": "कौन-सी हानि आप थामे हुए हैं, जिसे आपके भीतर का ज्ञानी विश्राम दे सकता है?"
     },
     "12": {
       "tags": [
@@ -109,7 +113,9 @@
       ],
       "featured": true,
       "takeaway": "As the body moves from childhood to old age, the Self moves on to another body; the steady are not shaken.",
-      "reflection": "Which changes in your life have you resisted that were simply part of growing?"
+      "reflection": "Which changes in your life have you resisted that were simply part of growing?",
+      "takeawayHi": "जैसे इस शरीर में बचपन से बुढ़ापा आता है, वैसे ही आत्मा दूसरा शरीर पाता है; धीर पुरुष विचलित नहीं होता।",
+      "reflectionHi": "आपके जीवन के कौन-से बदलाव, जिनका आपने विरोध किया, केवल बढ़ने का हिस्सा थे?"
     },
     "14": {
       "tags": [
@@ -167,7 +173,9 @@
       ],
       "featured": true,
       "takeaway": "The Self is never born and never dies; it is not destroyed when the body is.",
-      "reflection": "How would you live today if you were sure the deepest part of you cannot be harmed?"
+      "reflection": "How would you live today if you were sure the deepest part of you cannot be harmed?",
+      "takeawayHi": "आत्मा न कभी जन्मता है, न मरता है; शरीर के नष्ट होने पर भी वह नष्ट नहीं होता।",
+      "reflectionHi": "यदि आपको विश्वास हो कि आपका गहनतम स्वरूप कभी आहत नहीं हो सकता, तो आज आप कैसे जिएँगे?"
     },
     "21": {
       "tags": [
@@ -185,7 +193,9 @@
       ],
       "featured": true,
       "takeaway": "The Self changes bodies as a person changes worn-out clothes.",
-      "reflection": "What would you stop fearing if you saw the body as a garment rather than who you are?"
+      "reflection": "What would you stop fearing if you saw the body as a garment rather than who you are?",
+      "takeawayHi": "जैसे मनुष्य पुराने वस्त्र उतारकर नए पहनता है, वैसे ही आत्मा पुराने शरीर छोड़कर नए धारण करता है।",
+      "reflectionHi": "यदि आप शरीर को वस्त्र मानें, अपना स्वरूप नहीं, तो किस बात का डर छूट जाएगा?"
     },
     "23": {
       "tags": [
@@ -387,7 +397,9 @@
       ],
       "featured": true,
       "takeaway": "Do your work fully, but do not make its results your reason for working, and do not slip into doing nothing.",
-      "reflection": "Which task would you do differently if you cared only about doing it well, not about the reward?"
+      "reflection": "Which task would you do differently if you cared only about doing it well, not about the reward?",
+      "takeawayHi": "अपना कर्म पूरे मन से करें, पर उसके फल को कर्म का कारण न बनाएँ, और कर्म न करने में भी आसक्ति न हो।",
+      "reflectionHi": "यदि आपको केवल अच्छे से करने की परवाह हो, पुरस्कार की नहीं, तो कौन-सा काम आप अलग ढंग से करेंगे?"
     },
     "48": {
       "tags": [
@@ -397,7 +409,9 @@
       ],
       "featured": true,
       "takeaway": "Act steadily, free of attachment, the same in success and failure; that evenness is yoga.",
-      "reflection": "How do you usually react to failure, and what would \"even-minded\" look like next time?"
+      "reflection": "How do you usually react to failure, and what would \"even-minded\" look like next time?",
+      "takeawayHi": "आसक्ति छोड़कर, सफलता और असफलता में समान रहकर स्थिरता से कर्म करें; यही समता योग है।",
+      "reflectionHi": "असफलता पर आप सामान्यतः कैसे प्रतिक्रिया करते हैं, और अगली बार \"सम\" रहना कैसा दिखेगा?"
     },
     "49": {
       "tags": [
@@ -415,7 +429,9 @@
       ],
       "featured": true,
       "takeaway": "Wisdom with an even mind frees you from the hold of good and bad results: yoga is skill in action.",
-      "reflection": "Where could you bring more skill and calm, rather than more worry, to your work?"
+      "reflection": "Where could you bring more skill and calm, rather than more worry, to your work?",
+      "takeawayHi": "सम बुद्धि वाला पुरुष अच्छे-बुरे फलों के बन्धन से छूट जाता है: कर्मों में कुशलता ही योग है।",
+      "reflectionHi": "अपने काम में आप कहाँ अधिक चिन्ता के बजाय अधिक कुशलता और शान्ति ला सकते हैं?"
     },
     "51": {
       "tags": [
@@ -457,7 +473,9 @@
       ],
       "featured": true,
       "takeaway": "Steady wisdom is being content within, having let go of every craving of the mind.",
-      "reflection": "What would remain if you dropped one desire that keeps you restless?"
+      "reflection": "What would remain if you dropped one desire that keeps you restless?",
+      "takeawayHi": "मन की सारी कामनाएँ छोड़कर अपने भीतर सन्तुष्ट रहना ही स्थिर बुद्धि है।",
+      "reflectionHi": "बेचैन करने वाली एक कामना छोड़ दें, तो क्या शेष रहेगा?"
     },
     "56": {
       "tags": [
@@ -515,7 +533,9 @@
       ],
       "featured": true,
       "takeaway": "Dwelling on things breeds attachment; attachment breeds desire, and frustrated desire turns to anger.",
-      "reflection": "Which thought, if you stopped feeding it, would save you from a chain that ends in anger?"
+      "reflection": "Which thought, if you stopped feeding it, would save you from a chain that ends in anger?",
+      "takeawayHi": "विषयों का चिन्तन आसक्ति पैदा करता है; आसक्ति से कामना और अधूरी कामना से क्रोध उत्पन्न होता है।",
+      "reflectionHi": "किस विचार को पोषण देना छोड़ दें, तो आप क्रोध तक पहुँचने वाली इस श्रृंखला से बच जाएँगे?"
     },
     "63": {
       "tags": [
@@ -525,7 +545,9 @@
       ],
       "featured": true,
       "takeaway": "Anger clouds the mind, memory fails, judgement is lost, and with it one is ruined.",
-      "reflection": "Think of a recent moment of anger: at which step could you have stopped the chain?"
+      "reflection": "Think of a recent moment of anger: at which step could you have stopped the chain?",
+      "takeawayHi": "क्रोध से मोह, मोह से स्मृति-भ्रम, उससे बुद्धि का नाश और बुद्धि के नाश से पतन होता है।",
+      "reflectionHi": "हाल के किसी क्रोध के क्षण को याद करें: किस कड़ी पर आप उस श्रृंखला को रोक सकते थे?"
     },
     "64": {
       "tags": [

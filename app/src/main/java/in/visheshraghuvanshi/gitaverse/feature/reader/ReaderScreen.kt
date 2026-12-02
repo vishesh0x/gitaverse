@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.reader
 
+import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import android.content.ClipData
 import android.view.View
 import androidx.compose.material3.DropdownMenu
@@ -407,7 +408,8 @@ private fun ColumnScope.ReaderBody(
     RevealBox(VerseLanguage.Hindi in data.languages) { SelectionContainer { HindiBox(verse.hindi, scale) } }
     RevealBox(VerseLanguage.English in data.languages) { SelectionContainer { EnglishBox(verse.english, scale) } }
     if (verse.words.isNotEmpty()) Box(Modifier.padding(bottom = 16.dp)) { WordsBox(verse.words, scale, data.wordLanguage, onWordLanguage) }
-    verse.takeaway?.let { Box(Modifier.padding(bottom = 16.dp)) { TakeawayBox(it, scale) } }
-    ReflectionBox(verse.reflection, data.notes[verse.id].orEmpty(), scale, onSaveNote)
+    val hindi = isHindiInterface()
+    verse.takeaway(hindi)?.let { Box(Modifier.padding(bottom = 16.dp)) { TakeawayBox(it, scale) } }
+    ReflectionBox(verse.reflection(hindi), data.notes[verse.id].orEmpty(), scale, onSaveNote)
     Spacer(Modifier.height(8.dp))
 }

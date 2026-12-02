@@ -2,21 +2,29 @@
   {
     "title": "Karma",
     "subtitle": "Action & its fruits",
-    "tag": "karma"
+    "tag": "karma",
+    "titleHi": "कर्म",
+    "subtitleHi": "कर्म और उसके फल"
   },
   {
     "title": "Duty",
     "subtitle": "Dharma in daily life",
-    "tag": "duty"
+    "tag": "duty",
+    "titleHi": "कर्तव्य",
+    "subtitleHi": "रोज़ के जीवन में धर्म"
   },
   {
     "title": "Detachment",
     "subtitle": "Letting go of results",
-    "tag": "detachment"
+    "tag": "detachment",
+    "titleHi": "वैराग्य",
+    "subtitleHi": "फल की चिन्ता छोड़ना"
   },
   {
     "title": "Doubt",
     "subtitle": "When the mind is confused",
-    "tag": "doubt"
+    "tag": "doubt",
+    "titleHi": "संशय",
+    "subtitleHi": "जब मन उलझा हो"
   }
 ]

@@ -25,7 +25,9 @@
       ],
       "featured": true,
       "takeaway": "Each person's faith matches their nature; as one's faith is, so one is.",
-      "reflection": "What do you truly have faith in, judging by how you live?"
+      "reflection": "What do you truly have faith in, judging by how you live?",
+      "takeawayHi": "हर व्यक्ति की श्रद्धा उसके स्वभाव के अनुसार होती है; जैसी श्रद्धा, वैसा ही वह मनुष्य।",
+      "reflectionHi": "आपके जीने के ढंग को देखें, तो आपकी सच्ची श्रद्धा किसमें है?"
     },
     "4": {
       "tags": [
@@ -123,7 +125,9 @@
       ],
       "featured": true,
       "takeaway": "Austerity of speech is speaking truthfully, kindly and helpfully, without upsetting others.",
-      "reflection": "Before you speak today, can you ask: is it true, is it kind, does it help?"
+      "reflection": "Before you speak today, can you ask: is it true, is it kind, does it help?",
+      "takeawayHi": "वाणी का तप है: सत्य, प्रिय और हितकारी बोलना, जिससे किसी को उद्वेग न हो।",
+      "reflectionHi": "आज बोलने से पहले क्या आप पूछ सकते हैं: क्या यह सत्य है, प्रिय है और हितकारी है?"
     },
     "16": {
       "tags": [
@@ -189,7 +193,9 @@
       ],
       "featured": true,
       "takeaway": "\"Om Tat Sat\" names the Absolute, and sanctifies every sacred act.",
-      "reflection": "What would make your actions today feel sacred?"
+      "reflection": "What would make your actions today feel sacred?",
+      "takeawayHi": "\"ॐ तत् सत्\" परब्रह्म का नाम है, जो हर पवित्र कर्म को पवित्र बनाता है।",
+      "reflectionHi": "आज आपके कर्मों को पवित्र क्या बनाएगा?"
     },
     "24": {
       "tags": [

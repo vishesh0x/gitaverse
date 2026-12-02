@@ -9,7 +9,9 @@
       ],
       "featured": true,
       "takeaway": "The world is like an ashvattha tree with roots above and branches below; to know it is to know the Vedas.",
-      "reflection": "What are the \"roots\" of the things you are attached to?"
+      "reflection": "What are the \"roots\" of the things you are attached to?",
+      "takeawayHi": "संसार ऊपर जड़ और नीचे शाखाओं वाले अश्वत्थ वृक्ष के समान है; इसे जानने वाला वेद को जानता है।",
+      "reflectionHi": "जिन चीज़ों से आप आसक्त हैं, उनकी \"जड़ें\" क्या हैं?"
     },
     "2": {
       "tags": [
@@ -123,7 +125,9 @@
       ],
       "featured": true,
       "takeaway": "The Divine sits in every heart; memory, knowledge and their loss all come from there.",
-      "reflection": "What would you ask the one who sits in your heart?"
+      "reflection": "What would you ask the one who sits in your heart?",
+      "takeawayHi": "परमात्मा सबके हृदय में स्थित हैं; स्मृति, ज्ञान और उनका अभाव, सब वहीं से आते हैं।",
+      "reflectionHi": "आपके हृदय में बैठे उस परमात्मा से आप क्या पूछना चाहेंगे?"
     },
     "16": {
       "tags": [
@@ -149,7 +153,9 @@
       ],
       "featured": true,
       "takeaway": "The Divine is beyond both the perishable and the imperishable: the Supreme Person.",
-      "reflection": "How do you picture what is beyond everything you know?"
+      "reflection": "How do you picture what is beyond everything you know?",
+      "takeawayHi": "परमात्मा नश्वर और अविनाशी दोनों से परे पुरुषोत्तम हैं।",
+      "reflectionHi": "जो आपकी जानी हुई हर चीज़ से परे है, उसकी आप कैसी कल्पना करते हैं?"
     },
     "19": {
       "tags": [

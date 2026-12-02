@@ -6,7 +6,9 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.content.edit
 import java.util.Locale
 
@@ -93,3 +95,7 @@ class ActivityAppLanguage(private val activity: Activity) : AppLanguageControlle
         }
     }
 }
+
+/** True when the interface is in Hindi, so content with a Hindi version (chapter intros, study aids) shows it. */
+@Composable
+fun isHindiInterface(): Boolean = AppLanguages.of(LocalConfiguration.current) == AppLanguages.HINDI

@@ -53,6 +53,8 @@ class AssetContentDataSource(
                 words = wd?.verses?.get(key).orEmpty(),
                 takeaway = meta?.takeaway,
                 reflection = meta?.reflection,
+                takeawayHi = meta?.takeawayHi,
+                reflectionHi = meta?.reflectionHi,
                 tags = meta?.tags.orEmpty(),
                 featured = meta?.featured ?: false,
             )

@@ -5,21 +5,24 @@
       "title": "Part 1: Action",
       "subtitle": "कर्म · Action",
       "fromChapter": 1,
-      "toChapter": 6
+      "toChapter": 6,
+      "titleHi": "भाग 1: कर्म"
     },
     {
       "id": 2,
       "title": "Part 2: Devotion",
       "subtitle": "भक्ति · Devotion",
       "fromChapter": 7,
-      "toChapter": 12
+      "toChapter": 12,
+      "titleHi": "भाग 2: भक्ति"
     },
     {
       "id": 3,
       "title": "Part 3: Knowledge",
       "subtitle": "ज्ञान · Knowledge",
       "fromChapter": 13,
-      "toChapter": 18
+      "toChapter": 18,
+      "titleHi": "भाग 3: ज्ञान"
     }
   ],
   "chapters": [
@@ -29,7 +32,9 @@
       "englishName": "Arjuna’s Dilemma",
       "verseCount": 47,
       "summary": "On the battlefield, Arjuna is overcome by grief and drops his bow.",
-      "overview": "The two armies face each other at Kurukshetra. Seeing his teachers, cousins and friends on the other side, Arjuna is overcome by grief, lays down his bow and refuses to fight."
+      "overview": "The two armies face each other at Kurukshetra. Seeing his teachers, cousins and friends on the other side, Arjuna is overcome by grief, lays down his bow and refuses to fight.",
+      "summaryHi": "युद्धभूमि में अर्जुन शोक से व्याकुल होकर अपना धनुष छोड़ देते हैं।",
+      "overviewHi": "कुरुक्षेत्र में दोनों सेनाएँ आमने-सामने खड़ी हैं। सामने अपने गुरुजनों, भाइयों और मित्रों को देखकर अर्जुन शोक से भर जाते हैं, धनुष रख देते हैं और युद्ध करने से मना कर देते हैं।"
     },
     {
       "number": 2,
@@ -37,7 +42,9 @@
       "englishName": "Path of Knowledge",
       "verseCount": 72,
       "summary": "Krishna reveals the eternal self and the idea of steady wisdom.",
-      "overview": "Krishna begins his teaching: the Self is eternal and cannot be slain, so grieving for the body is misplaced. He introduces acting without attachment to results and describes the person of steady wisdom."
+      "overview": "Krishna begins his teaching: the Self is eternal and cannot be slain, so grieving for the body is misplaced. He introduces acting without attachment to results and describes the person of steady wisdom.",
+      "summaryHi": "श्रीकृष्ण नित्य आत्मा और स्थिर बुद्धि का उपदेश देते हैं।",
+      "overviewHi": "श्रीकृष्ण उपदेश आरम्भ करते हैं: आत्मा नित्य है, उसे कोई मार नहीं सकता, इसलिए शरीर के लिए शोक करना उचित नहीं। वे फल की आसक्ति छोड़कर कर्म करने की बात बताते हैं और स्थितप्रज्ञ (स्थिर बुद्धि वाले) का वर्णन करते हैं।"
     },
     {
       "number": 3,
@@ -45,7 +52,9 @@
       "englishName": "Path of Action",
       "verseCount": 43,
       "summary": "Act selflessly, without attachment to the results.",
-      "overview": "Arjuna asks why he must act if knowledge is greater. Krishna explains how to act selflessly, without attachment to results."
+      "overview": "Arjuna asks why he must act if knowledge is greater. Krishna explains how to act selflessly, without attachment to results.",
+      "summaryHi": "फल की आसक्ति छोड़कर निःस्वार्थ भाव से कर्म करें।",
+      "overviewHi": "अर्जुन पूछते हैं कि यदि ज्ञान श्रेष्ठ है तो उन्हें कर्म क्यों करना चाहिए। श्रीकृष्ण समझाते हैं कि फल की आसक्ति छोड़कर, निःस्वार्थ भाव से कर्म कैसे किया जाए।"
     },
     {
       "number": 4,
@@ -53,7 +62,9 @@
       "englishName": "Wisdom in Action",
       "verseCount": 42,
       "summary": "Knowledge, sacrifice and the divine purpose of incarnation.",
-      "overview": "Krishna reveals that he has taught this yoga since ancient times and comes age after age to protect dharma. Action offered without selfish desire and guided by knowledge does not bind."
+      "overview": "Krishna reveals that he has taught this yoga since ancient times and comes age after age to protect dharma. Action offered without selfish desire and guided by knowledge does not bind.",
+      "summaryHi": "ज्ञान, यज्ञ और अवतार का दिव्य प्रयोजन।",
+      "overviewHi": "श्रीकृष्ण बताते हैं कि यह योग वे प्राचीन काल से सिखाते आए हैं और धर्म की रक्षा के लिए युग-युग में प्रकट होते हैं। स्वार्थ रहित, ज्ञान से युक्त होकर अर्पण भाव से किया गया कर्म बाँधता नहीं।"
     },
     {
       "number": 5,
@@ -61,7 +72,9 @@
       "englishName": "Renunciation of Action",
       "verseCount": 29,
       "summary": "Renouncing action and acting with detachment, compared.",
-      "overview": "Arjuna asks which is better, giving up action or acting selflessly. Krishna says both lead to freedom but selfless action is easier, and describes the peace of one who sees the same Self in all."
+      "overview": "Arjuna asks which is better, giving up action or acting selflessly. Krishna says both lead to freedom but selfless action is easier, and describes the peace of one who sees the same Self in all.",
+      "summaryHi": "कर्म का त्याग और अनासक्त होकर कर्म करना: दोनों की तुलना।",
+      "overviewHi": "अर्जुन पूछते हैं कि कर्म छोड़ देना श्रेष्ठ है या निःस्वार्थ कर्म करना। श्रीकृष्ण कहते हैं कि दोनों मुक्ति देते हैं, पर निःस्वार्थ कर्म सरल है, और सबमें एक ही आत्मा देखने वाले की शान्ति का वर्णन करते हैं।"
     },
     {
       "number": 6,
@@ -69,7 +82,9 @@
       "englishName": "Path of Meditation",
       "verseCount": 47,
       "summary": "The discipline of the mind and the practice of meditation.",
-      "overview": "Krishna teaches meditation: a quiet seat, moderation in food and sleep, and a restless mind steadied by practice and detachment. No sincere effort on this path is ever lost."
+      "overview": "Krishna teaches meditation: a quiet seat, moderation in food and sleep, and a restless mind steadied by practice and detachment. No sincere effort on this path is ever lost.",
+      "summaryHi": "मन का अनुशासन और ध्यान का अभ्यास।",
+      "overviewHi": "श्रीकृष्ण ध्यान सिखाते हैं: शान्त आसन, भोजन और नींद में संयम, और अभ्यास तथा वैराग्य से चंचल मन को स्थिर करना। इस मार्ग पर किया गया कोई भी सच्चा प्रयास व्यर्थ नहीं जाता।"
     },
     {
       "number": 7,
@@ -77,7 +92,9 @@
       "englishName": "Knowledge & Realization",
       "verseCount": 30,
       "summary": "The nature of the Divine and who turns toward it.",
-      "overview": "Krishna explains his lower and higher nature: everything rests on him like pearls on a thread. He describes those who turn to him, and how his illusion (maya) is crossed by taking refuge in him."
+      "overview": "Krishna explains his lower and higher nature: everything rests on him like pearls on a thread. He describes those who turn to him, and how his illusion (maya) is crossed by taking refuge in him.",
+      "summaryHi": "परमात्मा का स्वरूप, और कौन उसकी ओर मुड़ता है।",
+      "overviewHi": "श्रीकृष्ण अपनी अपरा और परा प्रकृति बताते हैं: सब कुछ उनमें वैसे ही पिरोया है जैसे धागे में मणियाँ। वे बताते हैं कि कौन-कौन उन्हें भजते हैं, और उनकी शरण लेकर माया से कैसे पार हुआ जाता है।"
     },
     {
       "number": 8,
@@ -85,7 +102,9 @@
       "englishName": "The Imperishable Brahman",
       "verseCount": 28,
       "summary": "What happens at the time of death, and the eternal path.",
-      "overview": "Arjuna asks about Brahman, the Self, action and the moment of death. Krishna teaches that what one remembers at the end, one reaches, and urges remembering him at all times."
+      "overview": "Arjuna asks about Brahman, the Self, action and the moment of death. Krishna teaches that what one remembers at the end, one reaches, and urges remembering him at all times.",
+      "summaryHi": "मृत्यु के समय क्या होता है, और सनातन मार्ग।",
+      "overviewHi": "अर्जुन ब्रह्म, अध्यात्म, कर्म और मृत्यु के क्षण के बारे में पूछते हैं। श्रीकृष्ण सिखाते हैं कि अन्त समय मनुष्य जिसका स्मरण करता है, उसी को प्राप्त होता है, इसलिए सदा उनका स्मरण करते रहो।"
     },
     {
       "number": 9,
@@ -93,7 +112,9 @@
       "englishName": "Royal Knowledge",
       "verseCount": 34,
       "summary": "The most secret knowledge: devotion as the simplest path.",
-      "overview": "The royal secret: Krishna pervades the whole universe, yet is not contained by it. Anything offered with love, even a leaf, a flower, fruit or water, he accepts, and his devotee never perishes."
+      "overview": "The royal secret: Krishna pervades the whole universe, yet is not contained by it. Anything offered with love, even a leaf, a flower, fruit or water, he accepts, and his devotee never perishes.",
+      "summaryHi": "सबसे गोपनीय ज्ञान: भक्ति सबसे सरल मार्ग है।",
+      "overviewHi": "राजविद्या, राजगुह्य: श्रीकृष्ण सम्पूर्ण जगत में व्याप्त हैं, फिर भी उसमें सीमित नहीं। प्रेम से अर्पित पत्र, पुष्प, फल या जल भी वे स्वीकार करते हैं, और उनका भक्त कभी नष्ट नहीं होता।"
     },
     {
       "number": 10,
@@ -101,7 +122,9 @@
       "englishName": "Divine Glories",
       "verseCount": 42,
       "summary": "Krishna describes how the Divine shines in all things.",
-      "overview": "Krishna describes his divine glories: among lights he is the sun, among rivers the Ganga. Whatever is glorious, beautiful or powerful springs from a spark of his splendour."
+      "overview": "Krishna describes his divine glories: among lights he is the sun, among rivers the Ganga. Whatever is glorious, beautiful or powerful springs from a spark of his splendour.",
+      "summaryHi": "श्रीकृष्ण बताते हैं कि परमात्मा सब वस्तुओं में कैसे प्रकाशित है।",
+      "overviewHi": "श्रीकृष्ण अपनी दिव्य विभूतियों का वर्णन करते हैं: ज्योतियों में वे सूर्य हैं, नदियों में गंगा। जो कुछ भी महिमामय, सुन्दर या शक्तिशाली है, वह उनके तेज के एक अंश से उत्पन्न है।"
     },
     {
       "number": 11,
@@ -109,7 +132,9 @@
       "englishName": "The Universal Form",
       "verseCount": 55,
       "summary": "Arjuna beholds the cosmic form of Krishna.",
-      "overview": "At Arjuna's request Krishna gives him divine sight and shows his cosmic form, holding all worlds and all time. Awed and afraid, Arjuna asks to see his gentle, familiar form again."
+      "overview": "At Arjuna's request Krishna gives him divine sight and shows his cosmic form, holding all worlds and all time. Awed and afraid, Arjuna asks to see his gentle, familiar form again.",
+      "summaryHi": "अर्जुन श्रीकृष्ण के विश्वरूप का दर्शन करते हैं।",
+      "overviewHi": "अर्जुन की प्रार्थना पर श्रीकृष्ण उन्हें दिव्य दृष्टि देकर अपना विश्वरूप दिखाते हैं, जिसमें सारे लोक और सारा काल समाया है। विस्मित और भयभीत अर्जुन उनका सौम्य, परिचित रूप फिर से देखने की विनती करते हैं।"
     },
     {
       "number": 12,
@@ -117,7 +142,9 @@
       "englishName": "Path of Devotion",
       "verseCount": 20,
       "summary": "Qualities of a true devotee, dear to the Divine.",
-      "overview": "Arjuna asks whether devotion to the personal God or to the formless is better. Krishna praises loving devotion and lists the qualities of a devotee dear to him: free of hatred, kind, content and steady."
+      "overview": "Arjuna asks whether devotion to the personal God or to the formless is better. Krishna praises loving devotion and lists the qualities of a devotee dear to him: free of hatred, kind, content and steady.",
+      "summaryHi": "सच्चे भक्त के गुण, जो परमात्मा को प्रिय है।",
+      "overviewHi": "अर्जुन पूछते हैं कि साकार की भक्ति श्रेष्ठ है या निराकार की उपासना। श्रीकृष्ण प्रेमपूर्ण भक्ति की प्रशंसा करते हैं और अपने प्रिय भक्त के गुण बताते हैं: द्वेष रहित, करुणामय, सन्तुष्ट और स्थिर।"
     },
     {
       "number": 13,
@@ -125,7 +152,9 @@
       "englishName": "Field & Knower",
       "verseCount": 34,
       "summary": "The body as the field, and the self that knows it.",
-      "overview": "Krishna distinguishes the field, the body and mind, from the knower of the field, the Self. He lists the qualities that make up true knowledge and explains nature (prakriti) and spirit (purusha)."
+      "overview": "Krishna distinguishes the field, the body and mind, from the knower of the field, the Self. He lists the qualities that make up true knowledge and explains nature (prakriti) and spirit (purusha).",
+      "summaryHi": "शरीर क्षेत्र है, और उसे जानने वाला आत्मा।",
+      "overviewHi": "श्रीकृष्ण क्षेत्र (शरीर और मन) को क्षेत्रज्ञ (आत्मा) से अलग करके समझाते हैं। वे सच्चे ज्ञान के लक्षण बताते हैं और प्रकृति तथा पुरुष का स्वरूप समझाते हैं।"
     },
     {
       "number": 14,
@@ -133,7 +162,9 @@
       "englishName": "The Three Gunas",
       "verseCount": 27,
       "summary": "Sattva, rajas and tamas, and how to rise beyond them.",
-      "overview": "Krishna explains the three qualities of nature: sattva (goodness), rajas (passion) and tamas (inertia), and how each binds the soul. He describes the person who rises above all three."
+      "overview": "Krishna explains the three qualities of nature: sattva (goodness), rajas (passion) and tamas (inertia), and how each binds the soul. He describes the person who rises above all three.",
+      "summaryHi": "सत्त्व, रज और तम, और उनसे ऊपर कैसे उठें।",
+      "overviewHi": "श्रीकृष्ण प्रकृति के तीन गुण समझाते हैं: सत्त्व, रज और तम, और यह कि प्रत्येक जीव को कैसे बाँधता है। वे तीनों गुणों से ऊपर उठे हुए गुणातीत मनुष्य का वर्णन करते हैं।"
     },
     {
       "number": 15,
@@ -141,7 +172,9 @@
       "englishName": "The Supreme Person",
       "verseCount": 20,
       "summary": "The cosmic tree and the highest reality.",
-      "overview": "The world is pictured as an upside-down ashvattha tree, to be cut down with the axe of detachment. Krishna explains the perishable and the imperishable, and himself as the Supreme Person beyond both."
+      "overview": "The world is pictured as an upside-down ashvattha tree, to be cut down with the axe of detachment. Krishna explains the perishable and the imperishable, and himself as the Supreme Person beyond both.",
+      "summaryHi": "संसार-वृक्ष और परम सत्य।",
+      "overviewHi": "संसार को उलटे पीपल (अश्वत्थ) के वृक्ष के रूप में बताया गया है, जिसे वैराग्य के शस्त्र से काटना है। श्रीकृष्ण क्षर और अक्षर पुरुष को समझाते हैं, और स्वयं को दोनों से परे पुरुषोत्तम बताते हैं।"
     },
     {
       "number": 16,
@@ -149,7 +182,9 @@
       "englishName": "Divine & Demonic Natures",
       "verseCount": 24,
       "summary": "Virtues that uplift and tendencies that bind.",
-      "overview": "Krishna contrasts divine qualities such as fearlessness, truthfulness and compassion with demonic ones such as pride, anger and greed. Desire, anger and greed are the three gates to ruin."
+      "overview": "Krishna contrasts divine qualities such as fearlessness, truthfulness and compassion with demonic ones such as pride, anger and greed. Desire, anger and greed are the three gates to ruin.",
+      "summaryHi": "ऊपर उठाने वाले गुण और बाँधने वाली प्रवृत्तियाँ।",
+      "overviewHi": "श्रीकृष्ण निर्भयता, सत्य और दया जैसे दैवी गुणों की तुलना दम्भ, क्रोध और लोभ जैसे आसुरी स्वभाव से करते हैं। काम, क्रोध और लोभ नरक के तीन द्वार हैं।"
     },
     {
       "number": 17,
@@ -157,7 +192,9 @@
       "englishName": "Three Kinds of Faith",
       "verseCount": 28,
       "summary": "How faith, food, and worship take different forms.",
-      "overview": "Faith takes three forms according to the three qualities, and shows in food, sacrifice, austerity and charity. The chapter closes with the meaning of Om Tat Sat."
+      "overview": "Faith takes three forms according to the three qualities, and shows in food, sacrifice, austerity and charity. The chapter closes with the meaning of Om Tat Sat.",
+      "summaryHi": "श्रद्धा, आहार और पूजा के तीन अलग-अलग रूप।",
+      "overviewHi": "तीन गुणों के अनुसार श्रद्धा तीन प्रकार की होती है, और वह आहार, यज्ञ, तप और दान में दिखती है। अध्याय \"ॐ तत् सत्\" के अर्थ के साथ समाप्त होता है।"
     },
     {
       "number": 18,
@@ -165,7 +202,9 @@
       "englishName": "Liberation Through Surrender",
       "verseCount": 78,
       "summary": "The summary of the teaching and the final call to surrender.",
-      "overview": "Krishna sums up the teaching: true renunciation is giving up attachment to results, not action itself. He asks Arjuna to take refuge in him alone; Arjuna's doubts are gone and he is ready to act."
+      "overview": "Krishna sums up the teaching: true renunciation is giving up attachment to results, not action itself. He asks Arjuna to take refuge in him alone; Arjuna's doubts are gone and he is ready to act.",
+      "summaryHi": "उपदेश का सार और पूर्ण शरणागति का अन्तिम आह्वान।",
+      "overviewHi": "श्रीकृष्ण उपदेश का सार बताते हैं: सच्चा संन्यास कर्म का नहीं, फल की आसक्ति का त्याग है। वे अर्जुन से केवल अपनी शरण में आने को कहते हैं; अर्जुन का मोह नष्ट हो जाता है और वे कर्म के लिए तैयार हो जाते हैं।"
     }
   ]
 }
