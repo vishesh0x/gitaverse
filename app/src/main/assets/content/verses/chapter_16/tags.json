@@ -9,7 +9,9 @@
       ],
       "featured": true,
       "takeaway": "Fearlessness, a pure heart, steadiness, generosity and self-control are divine qualities.",
-      "reflection": "Which divine quality would you most like to grow this year?"
+      "reflection": "Which divine quality would you most like to grow this year?",
+      "takeawayHi": "निर्भयता, शुद्ध हृदय, स्थिरता, दान और इन्द्रिय-संयम दैवी गुण हैं।",
+      "reflectionHi": "इस वर्ष आप कौन-सा दैवी गुण सबसे अधिक बढ़ाना चाहेंगे?"
     },
     "2": {
       "tags": [
@@ -171,7 +173,9 @@
       ],
       "featured": true,
       "takeaway": "Lust, anger and greed are the three gates to self-destruction; give them up.",
-      "reflection": "Which of the three gates do you find yourself standing near most often?"
+      "reflection": "Which of the three gates do you find yourself standing near most often?",
+      "takeawayHi": "काम, क्रोध और लोभ आत्म-विनाश के तीन द्वार हैं; इन्हें त्याग दें।",
+      "reflectionHi": "इन तीन द्वारों में से आप सबसे अधिक किसके पास खड़े पाते हैं स्वयं को?"
     },
     "22": {
       "tags": [

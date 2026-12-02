@@ -41,7 +41,9 @@
       ],
       "featured": true,
       "takeaway": "No one can stay without acting even for a moment; nature keeps everyone in motion.",
-      "reflection": "Since you will act anyway, what would make today's actions worth doing?"
+      "reflection": "Since you will act anyway, what would make today's actions worth doing?",
+      "takeawayHi": "कोई भी एक क्षण भी कर्म किए बिना नहीं रह सकता; प्रकृति सबको कर्म में लगाए रखती है।",
+      "reflectionHi": "जब आप कर्म तो करेंगे ही, तो आज के कर्मों को सार्थक क्या बनाएगा?"
     },
     "6": {
       "tags": [
@@ -67,7 +69,9 @@
       ],
       "featured": true,
       "takeaway": "Doing your duty is better than doing nothing; even caring for the body needs action.",
-      "reflection": "Which responsibility have you been avoiding by staying busy with nothing?"
+      "reflection": "Which responsibility have you been avoiding by staying busy with nothing?",
+      "takeawayHi": "कर्म न करने से कर्तव्य करना श्रेष्ठ है; शरीर का निर्वाह भी कर्म से ही होता है।",
+      "reflectionHi": "किस ज़िम्मेदारी से आप व्यर्थ के कामों में व्यस्त रहकर बच रहे हैं?"
     },
     "9": {
       "tags": [
@@ -173,7 +177,9 @@
       ],
       "featured": true,
       "takeaway": "Others follow the example of those they look up to.",
-      "reflection": "Who is watching your example, and what are you teaching them without words?"
+      "reflection": "Who is watching your example, and what are you teaching them without words?",
+      "takeawayHi": "लोग उन्हीं के उदाहरण पर चलते हैं जिन्हें वे आदर्श मानते हैं।",
+      "reflectionHi": "कौन आपके उदाहरण को देख रहा है, और आप बिना शब्दों के उसे क्या सिखा रहे हैं?"
     },
     "22": {
       "tags": [
@@ -223,7 +229,9 @@
       ],
       "featured": true,
       "takeaway": "Nature does the acting; only ego believes \"I alone am the doer.\"",
-      "reflection": "Which success or failure could you hold more lightly if it were not all about \"me\"?"
+      "reflection": "Which success or failure could you hold more lightly if it were not all about \"me\"?",
+      "takeawayHi": "कर्म प्रकृति करती है; केवल अहंकार मानता है कि \"मैं ही कर्ता हूँ\"।",
+      "reflectionHi": "कौन-सी सफलता या असफलता आप हल्के से थाम सकते, यदि वह केवल \"मेरे\" बारे में न होती?"
     },
     "28": {
       "tags": [
@@ -289,7 +297,9 @@
       ],
       "featured": true,
       "takeaway": "Your own path, done imperfectly, is better than someone else's path done well.",
-      "reflection": "Whose path are you trying to walk instead of your own?"
+      "reflection": "Whose path are you trying to walk instead of your own?",
+      "takeawayHi": "अपना धर्म, अपूर्ण रूप से किया हुआ भी, अच्छे से निभाए गए दूसरे के धर्म से श्रेष्ठ है।",
+      "reflectionHi": "आप अपने मार्ग के बजाय किसके मार्ग पर चलने का प्रयास कर रहे हैं?"
     },
     "36": {
       "tags": [
@@ -307,7 +317,9 @@
       ],
       "featured": true,
       "takeaway": "Desire and anger, born of restlessness, are the real enemy within.",
-      "reflection": "Where does desire or anger quietly steer your choices?"
+      "reflection": "Where does desire or anger quietly steer your choices?",
+      "takeawayHi": "रजोगुण से उत्पन्न काम और क्रोध ही भीतर का असली शत्रु है।",
+      "reflectionHi": "काम या क्रोध चुपचाप आपके निर्णयों को कहाँ मोड़ता है?"
     },
     "38": {
       "tags": [

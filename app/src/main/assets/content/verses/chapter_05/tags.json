@@ -81,7 +81,9 @@
       ],
       "featured": true,
       "takeaway": "Act as an offering, without clinging, and you stay untouched, like a lotus leaf on water.",
-      "reflection": "What would change if you offered your work instead of owning its outcome?"
+      "reflection": "What would change if you offered your work instead of owning its outcome?",
+      "takeawayHi": "आसक्ति छोड़कर अर्पण भाव से कर्म करें, तो आप वैसे ही अलिप्त रहते हैं जैसे जल में कमल का पत्ता।",
+      "reflectionHi": "यदि आप अपने काम के परिणाम को अपना मानने के बजाय अर्पित कर दें, तो क्या बदलेगा?"
     },
     "11": {
       "tags": [
@@ -147,7 +149,9 @@
       ],
       "featured": true,
       "takeaway": "The wise look with an equal eye on the learned and the outcast, the cow and the dog alike.",
-      "reflection": "Whom do you find it hardest to see as an equal, and why?"
+      "reflection": "Whom do you find it hardest to see as an equal, and why?",
+      "takeawayHi": "ज्ञानी विद्वान ब्राह्मण, गाय, हाथी, कुत्ते और चाण्डाल, सबको समान दृष्टि से देखते हैं।",
+      "reflectionHi": "किसे बराबर मानना आपके लिए सबसे कठिन है, और क्यों?"
     },
     "19": {
       "tags": [
@@ -237,7 +241,9 @@
       ],
       "featured": true,
       "takeaway": "Peace comes to one who knows the Divine as the friend of all beings.",
-      "reflection": "How does it feel to think of the Divine as your friend, not only your judge?"
+      "reflection": "How does it feel to think of the Divine as your friend, not only your judge?",
+      "takeawayHi": "जो परमात्मा को सब प्राणियों का सुहृद् जानता है, उसे शान्ति मिलती है।",
+      "reflectionHi": "परमात्मा को केवल न्यायाधीश नहीं, अपना मित्र मानना कैसा लगता है?"
     }
   }
 }

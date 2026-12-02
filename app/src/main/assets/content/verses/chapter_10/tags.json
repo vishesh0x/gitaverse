@@ -65,7 +65,9 @@
       ],
       "featured": true,
       "takeaway": "Everything comes from the Divine; the wise who understand this worship with love.",
-      "reflection": "When did you last feel that everything is connected to one source?"
+      "reflection": "When did you last feel that everything is connected to one source?",
+      "takeawayHi": "सब कुछ परमात्मा से उत्पन्न होता है; यह जानकर ज्ञानी प्रेम से उनका भजन करते हैं।",
+      "reflectionHi": "आपने कब अनुभव किया कि सब कुछ एक ही स्रोत से जुड़ा है?"
     },
     "9": {
       "tags": [
@@ -163,7 +165,9 @@
       ],
       "featured": true,
       "takeaway": "The Divine is the Self in every heart, the beginning, middle and end of all beings.",
-      "reflection": "How would you treat others if you saw the same Self seated in their hearts?"
+      "reflection": "How would you treat others if you saw the same Self seated in their hearts?",
+      "takeawayHi": "परमात्मा सब प्राणियों के हृदय में स्थित आत्मा हैं, सबका आदि, मध्य और अन्त।",
+      "reflectionHi": "यदि आप सबके हृदय में वही आत्मा देखें, तो दूसरों से कैसा व्यवहार करेंगे?"
     },
     "21": {
       "tags": [
@@ -333,7 +337,9 @@
       ],
       "featured": true,
       "takeaway": "Whatever is glorious, beautiful or powerful is a spark of the Divine's splendour.",
-      "reflection": "Where did you see a spark of that splendour today?"
+      "reflection": "Where did you see a spark of that splendour today?",
+      "takeawayHi": "जो कुछ भी महिमामय, सुन्दर या शक्तिशाली है, वह परमात्मा के तेज का एक अंश है।",
+      "reflectionHi": "आज आपने उस तेज का कोई अंश कहाँ देखा?"
     },
     "42": {
       "tags": [

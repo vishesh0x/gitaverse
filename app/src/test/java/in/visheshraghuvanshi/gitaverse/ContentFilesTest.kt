@@ -58,6 +58,27 @@ class ContentFilesTest {
         }
     }
 
+    @Test fun theHindiInterfaceHasHindiChapterTexts() {
+        val devanagari = Regex("[\\u0900-\\u097F]")
+        val file = read<ChaptersFileDto>(File(content, "chapters.json"))
+        for (chapter in file.chapters) {
+            assertTrue("chapter ${chapter.number} has no Hindi summary", devanagari.containsMatchIn(chapter.summaryHi.orEmpty()))
+            assertTrue("chapter ${chapter.number} has no Hindi overview", devanagari.containsMatchIn(chapter.overviewHi.orEmpty()))
+        }
+        for (part in file.parts) assertTrue("part ${part.id} has no Hindi title", devanagari.containsMatchIn(part.titleHi.orEmpty()))
+    }
+
+    @Test fun everyTakeawayAndReflectionHasAHindiVersion() {
+        val devanagari = Regex("[\\u0900-\\u097F]")
+        for (dir in chapterDirs) {
+            val file = File(dir, "tags.json").takeIf { it.exists() } ?: continue
+            for ((verse, meta) in read<TagsLayerDto>(file).verses) {
+                if (meta.takeaway != null) assertTrue("${dir.name} verse $verse: no Hindi takeaway", devanagari.containsMatchIn(meta.takeawayHi.orEmpty()))
+                if (meta.reflection != null) assertTrue("${dir.name} verse $verse: no Hindi reflection", devanagari.containsMatchIn(meta.reflectionHi.orEmpty()))
+            }
+        }
+    }
+
     @Test fun everyWordHasAHindiMeaning() {
         for (dir in chapterDirs) {
             val file = File(dir, "words.json").takeIf { it.exists() } ?: continue

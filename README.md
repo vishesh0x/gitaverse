@@ -99,6 +99,8 @@ content/
     chapter_02/ ...
 ```
 
+Where Swami Ramsukhdas translated several verses as one passage (35 places, e.g. 1.4–1.6), each of those verses shows that passage with a note such as "(श्लोक 1.4–1.6 का संयुक्त अनुवाद)". Chapter intros, part titles, search topics and the study aids have Hindi versions (`summaryHi`, `overviewHi`, `titleHi`, `subtitleHi`, `takeawayHi`, `reflectionHi`), shown when the interface is in Hindi.
+
 Verses use the standard 700-verse numbering (chapter 13 has 34 verses; Arjuna's opening question is not counted as a verse). Version 2.1.0 moved chapter 13 to this numbering and moves each reader's saved verses, notes and progress along with it, once.
 
 One folder per chapter and one file per layer, each keyed by verse number, so a single translation is easy to edit or replace. Only `sanskrit.json` is required. `./gradlew test` checks the files (misnamed folders, verse numbers out of range, layers that skip a verse, chapter counts).

@@ -9,7 +9,9 @@
       ],
       "featured": true,
       "takeaway": "The Gita opens with a question about what happened on the field of duty, Kurukshetra.",
-      "reflection": "What \"battlefield\" in your own life are you being asked to face right now?"
+      "reflection": "What \"battlefield\" in your own life are you being asked to face right now?",
+      "takeawayHi": "गीता का आरम्भ धर्मक्षेत्र कुरुक्षेत्र में हुई घटनाओं के प्रश्न से होता है।",
+      "reflectionHi": "आपके अपने जीवन का कौन-सा \"कुरुक्षेत्र\" आपको अभी पुकार रहा है?"
     },
     "2": {
       "tags": [
@@ -227,7 +229,9 @@
       ],
       "featured": true,
       "takeaway": "Arjuna's courage gives way when he sees loved ones on the other side.",
-      "reflection": "When has caring for someone made a clear duty feel impossible?"
+      "reflection": "When has caring for someone made a clear duty feel impossible?",
+      "takeawayHi": "दूसरी ओर अपने प्रियजनों को देखकर अर्जुन का साहस डगमगा जाता है।",
+      "reflectionHi": "कब किसी के प्रति स्नेह ने आपके स्पष्ट कर्तव्य को कठिन बना दिया?"
     },
     "29": {
       "tags": [
@@ -381,7 +385,9 @@
       ],
       "featured": true,
       "takeaway": "Overwhelmed by sorrow, Arjuna lays down his bow: the teaching begins at the point of despair.",
-      "reflection": "What do you do when grief or doubt makes you want to put everything down?"
+      "reflection": "What do you do when grief or doubt makes you want to put everything down?",
+      "takeawayHi": "शोक से भरकर अर्जुन धनुष रख देते हैं: उपदेश वहीं से आरम्भ होता है जहाँ निराशा चरम पर है।",
+      "reflectionHi": "जब दुःख या संशय सब कुछ छोड़ देने को कहे, तब आप क्या करते हैं?"
     }
   }
 }

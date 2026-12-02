@@ -377,7 +377,9 @@
       ],
       "featured": true,
       "takeaway": "Your own duty, even imperfect, is better than another's done well; doing your nature's work brings no sin.",
-      "reflection": "What work is truly yours to do?"
+      "reflection": "What work is truly yours to do?",
+      "takeawayHi": "अपना धर्म, अपूर्ण भी, अच्छे से किए गए दूसरे के धर्म से श्रेष्ठ है; स्वभाव से नियत कर्म में पाप नहीं।",
+      "reflectionHi": "कौन-सा काम सच में आपका अपना है?"
     },
     "48": {
       "tags": [
@@ -491,7 +493,9 @@
       ],
       "featured": true,
       "takeaway": "The Lord dwells in every heart and moves all beings by divine power.",
-      "reflection": "Where do you feel moved by something greater than yourself?"
+      "reflection": "Where do you feel moved by something greater than yourself?",
+      "takeawayHi": "ईश्वर सबके हृदय में स्थित है और अपनी शक्ति से सब प्राणियों को घुमाता है।",
+      "reflectionHi": "आप कहाँ किसी अपने से बड़ी शक्ति से प्रेरित अनुभव करते हैं?"
     },
     "62": {
       "tags": [
@@ -509,7 +513,9 @@
       ],
       "featured": true,
       "takeaway": "Having heard the whole teaching, reflect on it fully and then choose.",
-      "reflection": "After reflecting, what will you choose to do?"
+      "reflection": "After reflecting, what will you choose to do?",
+      "takeawayHi": "पूरा उपदेश सुनकर उस पर भली-भाँति विचार करें, फिर चुनें।",
+      "reflectionHi": "विचार करने के बाद आप क्या करने का चुनाव करेंगे?"
     },
     "64": {
       "tags": [
@@ -527,7 +533,9 @@
       ],
       "featured": true,
       "takeaway": "Fix your mind on the Divine with devotion and reverence; you are dear, and you will arrive.",
-      "reflection": "What would it mean to believe you are truly dear to the Divine?"
+      "reflection": "What would it mean to believe you are truly dear to the Divine?",
+      "takeawayHi": "प्रेम और श्रद्धा से मन परमात्मा में लगाएँ; आप उन्हें प्रिय हैं, और आप उन तक पहुँचेंगे।",
+      "reflectionHi": "यह मानना कैसा होगा कि आप सचमुच परमात्मा को प्रिय हैं?"
     },
     "66": {
       "tags": [
@@ -537,7 +545,9 @@
       ],
       "featured": true,
       "takeaway": "Let go of every other support and take refuge in the Divine alone; do not grieve.",
-      "reflection": "What would you put down if you truly felt safe?"
+      "reflection": "What would you put down if you truly felt safe?",
+      "takeawayHi": "और सब आश्रय छोड़कर केवल परमात्मा की शरण लें; शोक न करें।",
+      "reflectionHi": "यदि आप सचमुच सुरक्षित अनुभव करें, तो क्या नीचे रख देंगे?"
     },
     "67": {
       "tags": [
@@ -635,7 +645,9 @@
       ],
       "featured": true,
       "takeaway": "Where wisdom and right action meet, there are prosperity, victory and steady goodness.",
-      "reflection": "Where in your life could wisdom and action come together?"
+      "reflection": "Where in your life could wisdom and action come together?",
+      "takeawayHi": "जहाँ ज्ञान और सही कर्म मिलते हैं, वहाँ श्री, विजय, विभूति और अचल नीति रहती है।",
+      "reflectionHi": "आपके जीवन में कहाँ ज्ञान और कर्म एक साथ आ सकते हैं?"
     }
   }
 }

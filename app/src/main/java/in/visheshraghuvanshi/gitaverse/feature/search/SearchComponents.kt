@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.search
 
+import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -52,8 +53,8 @@ fun RecentRow(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) 
 fun TopicTile(topic: Topic, onClick: () -> Unit, modifier: Modifier = Modifier) {
     SurfaceCard(onClick = onClick, modifier = modifier, contentPadding = PaddingValues(20.dp)) {
         Column(Modifier.heightIn(min = 56.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            Text(topic.title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp), color = MaterialTheme.colorScheme.primary)
-            Text(topic.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
+            Text(topic.title(isHindiInterface()), style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp), color = MaterialTheme.colorScheme.primary)
+            Text(topic.subtitle(isHindiInterface()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
         }
     }
 }

@@ -41,7 +41,9 @@
       ],
       "featured": true,
       "takeaway": "Whoever remembers the Divine at the end reaches the Divine.",
-      "reflection": "What do you want to be remembering at the end of your life, and are you practising it now?"
+      "reflection": "What do you want to be remembering at the end of your life, and are you practising it now?",
+      "takeawayHi": "जो अन्त समय परमात्मा का स्मरण करता है, वह परमात्मा को प्राप्त होता है।",
+      "reflectionHi": "जीवन के अन्त में आप किसका स्मरण करना चाहेंगे, और क्या अभी उसका अभ्यास कर रहे हैं?"
     },
     "6": {
       "tags": [
@@ -51,7 +53,9 @@
       ],
       "featured": true,
       "takeaway": "What we think of most in life fills the mind at its end.",
-      "reflection": "What does your mind return to most often when it is free?"
+      "reflection": "What does your mind return to most often when it is free?",
+      "takeawayHi": "जीवन भर जिसका सबसे अधिक चिन्तन होता है, अन्त में मन उसी से भरा रहता है।",
+      "reflectionHi": "जब मन खाली होता है, तो वह सबसे अधिक किस ओर लौटता है?"
     },
     "7": {
       "tags": [
@@ -133,7 +137,9 @@
       ],
       "featured": true,
       "takeaway": "Every world, even the highest heaven, is passing; reaching the Divine is beyond return.",
-      "reflection": "Which goals of yours are passing, and which would last?"
+      "reflection": "Which goals of yours are passing, and which would last?",
+      "takeawayHi": "ब्रह्मलोक तक सभी लोक नश्वर हैं; परमात्मा को पाने वाला फिर लौटता नहीं।",
+      "reflectionHi": "आपके कौन-से लक्ष्य नश्वर हैं, और कौन-से टिकने वाले?"
     },
     "17": {
       "tags": [

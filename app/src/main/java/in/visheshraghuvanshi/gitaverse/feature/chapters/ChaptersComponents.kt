@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.chapters
 
+import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -137,7 +138,7 @@ fun ChapterCard(
             exit = shrinkVertically(motion.defaultSpatialSpec()) + fadeOut(motion.defaultEffectsSpec()),
         ) {
             Column {
-                Text(chapter.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 12.dp))
+                Text(chapter.summary(isHindiInterface()), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 12.dp))
                 GitaProgressBar(item.fraction, description = stringResource(R.string.common_chapter_read, chapter.number), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f), modifier = Modifier.padding(horizontal = 8.dp))
                 Spacer(Modifier.height(16.dp))
                 GitaButton(goLabel, onGo, modifier = Modifier.fillMaxWidth(), icon = GitaIcons.ArrowForward)

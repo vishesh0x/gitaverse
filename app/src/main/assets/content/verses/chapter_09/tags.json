@@ -177,7 +177,9 @@
       ],
       "featured": true,
       "takeaway": "To those who turn to the Divine alone, the Divine brings what they lack and keeps what they have.",
-      "reflection": "What worry could you hand over with trust today?"
+      "reflection": "What worry could you hand over with trust today?",
+      "takeawayHi": "जो अनन्य भाव से परमात्मा का भजन करते हैं, परमात्मा उनकी कमी पूरी करते हैं और जो है उसकी रक्षा करते हैं।",
+      "reflectionHi": "आज कौन-सी चिन्ता आप भरोसे के साथ सौंप सकते हैं?"
     },
     "23": {
       "tags": [
@@ -211,7 +213,9 @@
       ],
       "featured": true,
       "takeaway": "A leaf, a flower, a fruit or water offered with love is gladly accepted.",
-      "reflection": "What simple thing could you offer today, with love, to someone or to the Divine?"
+      "reflection": "What simple thing could you offer today, with love, to someone or to the Divine?",
+      "takeawayHi": "प्रेम से अर्पित पत्र, पुष्प, फल या जल भी परमात्मा प्रसन्नता से स्वीकार करते हैं।",
+      "reflectionHi": "आज आप प्रेम से किसी को या परमात्मा को कौन-सी सरल चीज़ अर्पित कर सकते हैं?"
     },
     "27": {
       "tags": [
@@ -221,7 +225,9 @@
       ],
       "featured": true,
       "takeaway": "Whatever you do, eat, give or endure, do it as an offering.",
-      "reflection": "Which ordinary task today could become an offering?"
+      "reflection": "Which ordinary task today could become an offering?",
+      "takeawayHi": "जो कुछ करें, खाएँ, दान दें या तप करें, सब अर्पण भाव से करें।",
+      "reflectionHi": "आज का कौन-सा साधारण काम अर्पण बन सकता है?"
     },
     "28": {
       "tags": [
@@ -279,7 +285,9 @@
       ],
       "featured": true,
       "takeaway": "Fix your mind on the Divine with love and reverence, and you will reach the Divine.",
-      "reflection": "What helps your mind rest on what you hold most sacred?"
+      "reflection": "What helps your mind rest on what you hold most sacred?",
+      "takeawayHi": "प्रेम और श्रद्धा से मन परमात्मा में लगाएँ, तो आप परमात्मा को प्राप्त होंगे।",
+      "reflectionHi": "जो आपके लिए सबसे पवित्र है, उस पर मन टिकाने में आपको क्या सहायता करता है?"
     }
   }
 }

@@ -153,7 +153,7 @@
     <string name="me_for_word_by_word_in">For word by word in the reader, and the glossary</string>
     <string name="me_verse_of_the_day">Verse of the day</string>
     <string name="me_choose_from">Choose from</string>
-    <string name="me_featured_verses_are_the_ones">Featured verses are the ones marked as favourites in the content. If there are none, all verses are used.</string>
+    <string name="me_featured_verses_are_the_ones">Featured verses are 74 well-known verses, each with a key takeaway and a question to reflect on.</string>
     <string name="me_featured_only">Featured only</string>
     <string name="me_all_verses">All verses</string>
     <string name="me_reminder_time">Reminder time</string>
@@ -408,7 +408,7 @@
     <string name="privacy_h_notifications">Notifications</string>
     <string name="privacy_b_notifications">If you turn on the daily reminder, the app asks for permission to show notifications. The reminder is scheduled on your phone and nothing is sent anywhere.</string>
     <string name="privacy_h_sharing">Sharing, backups and exports</string>
-    <string name="privacy_b_sharing">When you share a verse or your notes, or save a backup file, the text goes only to the app or place you choose. GitaVerse does not see or keep a copy. Keep backup files safe: they hold your notes as plain text.</string>
+    <string name="privacy_b_sharing">When you share a verse or your notes, or save a backup file, the text goes only to the app or place you choose. GitaVerse does not see or keep a copy. Keep backup files safe: unless you protect them with a password, they hold your notes as plain text.</string>
     <string name="privacy_h_children">Children</string>
     <string name="privacy_b_children">GitaVerse does not collect personal information from anyone, including children.</string>
     <string name="privacy_h_changes">Changes</string>

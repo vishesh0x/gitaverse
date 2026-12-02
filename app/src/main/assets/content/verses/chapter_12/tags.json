@@ -65,7 +65,9 @@
       ],
       "featured": true,
       "takeaway": "Fix your mind and understanding on the Divine, and you will live in the Divine.",
-      "reflection": "Where does your mind live most of the day?"
+      "reflection": "Where does your mind live most of the day?",
+      "takeawayHi": "मन और बुद्धि परमात्मा में लगाएँ, तो आप परमात्मा में ही निवास करेंगे।",
+      "reflectionHi": "दिन भर आपका मन अधिकतर कहाँ रहता है?"
     },
     "9": {
       "tags": [
@@ -107,7 +109,9 @@
       ],
       "featured": true,
       "takeaway": "The beloved devotee hates no one, is friendly and kind, humble, steady in joy and pain, and forgiving.",
-      "reflection": "Whom could you forgive, or be a little kinder to, this week?"
+      "reflection": "Whom could you forgive, or be a little kinder to, this week?",
+      "takeawayHi": "प्रिय भक्त किसी से द्वेष नहीं करता, सबका मित्र और दयालु है, विनम्र है, सुख-दुःख में सम और क्षमाशील है।",
+      "reflectionHi": "इस सप्ताह आप किसे क्षमा कर सकते हैं, या किसके प्रति थोड़ा अधिक दयालु हो सकते हैं?"
     },
     "14": {
       "tags": [
@@ -125,7 +129,9 @@
       ],
       "featured": true,
       "takeaway": "Dear is one who does not disturb the world and is not disturbed by it, free of fear and anxiety.",
-      "reflection": "Do you more often disturb others, or let others disturb you?"
+      "reflection": "Do you more often disturb others, or let others disturb you?",
+      "takeawayHi": "प्रिय वह है जिससे संसार उद्विग्न नहीं होता और जो संसार से उद्विग्न नहीं होता, जो भय और चिन्ता से मुक्त है।",
+      "reflectionHi": "आप दूसरों को अधिक विचलित करते हैं, या दूसरों से अधिक विचलित होते हैं?"
     },
     "16": {
       "tags": [

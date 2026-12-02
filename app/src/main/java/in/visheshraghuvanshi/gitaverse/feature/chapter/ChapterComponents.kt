@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.chapter
 
+import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -75,7 +76,7 @@ fun ChapterHero(chapter: Chapter, versesRead: Int, progress: Float, modifier: Mo
                 Text(chapter.englishName, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = onC.copy(alpha = 0.85f), modifier = Modifier.padding(top = 4.dp))
             }
         }
-        Text(chapter.introText, style = MaterialTheme.typography.bodyMedium, color = onC)
+        Text(chapter.introText(isHindiInterface()), style = MaterialTheme.typography.bodyMedium, color = onC)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             HeroTag(stringResource(R.string.common_verses, chapter.verseCount))
             HeroTag(stringResource(R.string.chapter_min, chapter.estimatedMinutes))

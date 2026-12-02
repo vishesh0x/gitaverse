@@ -41,7 +41,9 @@
       ],
       "featured": true,
       "takeaway": "Lift yourself by your own effort; your mind can be your best friend or your worst enemy.",
-      "reflection": "Was your mind more your friend or your enemy today, and what tipped the balance?"
+      "reflection": "Was your mind more your friend or your enemy today, and what tipped the balance?",
+      "takeawayHi": "अपने प्रयास से अपना उद्धार करें; आपका मन ही आपका सबसे अच्छा मित्र या सबसे बड़ा शत्रु हो सकता है।",
+      "reflectionHi": "आज आपका मन आपका मित्र अधिक था या शत्रु, और किस बात ने पलड़ा झुकाया?"
     },
     "6": {
       "tags": [
@@ -139,7 +141,9 @@
       ],
       "featured": true,
       "takeaway": "Yoga ends sorrow for one who is moderate in food, rest, work, sleep and waking.",
-      "reflection": "Which part of your daily rhythm most needs balance right now?"
+      "reflection": "Which part of your daily rhythm most needs balance right now?",
+      "takeawayHi": "जिसका आहार, विहार, कर्म, सोना और जागना संतुलित है, उसके लिए योग दुःखों का नाश करता है।",
+      "reflectionHi": "आपकी दिनचर्या के किस हिस्से को अभी संतुलन की सबसे अधिक आवश्यकता है?"
     },
     "18": {
       "tags": [
@@ -157,7 +161,9 @@
       ],
       "featured": true,
       "takeaway": "A disciplined mind in meditation is like a lamp in a windless place that does not flicker.",
-      "reflection": "What are the \"winds\" that make your mind flicker, and can you shelter from one of them?"
+      "reflection": "What are the \"winds\" that make your mind flicker, and can you shelter from one of them?",
+      "takeawayHi": "ध्यान में स्थिर मन वायुरहित स्थान में रखे दीपक के समान होता है, जो काँपता नहीं।",
+      "reflectionHi": "कौन-सी \"हवाएँ\" आपके मन को डगमगाती हैं, और क्या आप उनमें से एक से बच सकते हैं?"
     },
     "20": {
       "tags": [
@@ -215,7 +221,9 @@
       ],
       "featured": true,
       "takeaway": "Wherever the restless mind wanders, gently bring it back to the Self.",
-      "reflection": "Can you notice the next time your mind wanders and simply bring it back, without blame?"
+      "reflection": "Can you notice the next time your mind wanders and simply bring it back, without blame?",
+      "takeawayHi": "चंचल मन जहाँ-जहाँ भटके, उसे धीरे से वहाँ से लौटाकर आत्मा में लगाएँ।",
+      "reflectionHi": "अगली बार मन भटके तो क्या आप बिना स्वयं को दोष दिए उसे वापस ला सकते हैं?"
     },
     "27": {
       "tags": [
@@ -289,7 +297,9 @@
       ],
       "featured": true,
       "takeaway": "The mind is restless and hard to control, but practice and detachment tame it.",
-      "reflection": "What small daily practice could you keep up for a month?"
+      "reflection": "What small daily practice could you keep up for a month?",
+      "takeawayHi": "मन चंचल है और उसे वश में करना कठिन है, पर अभ्यास और वैराग्य से वह वश में होता है।",
+      "reflectionHi": "कौन-सा छोटा दैनिक अभ्यास आप एक महीने तक निभा सकते हैं?"
     },
     "36": {
       "tags": [
@@ -387,7 +397,9 @@
       ],
       "featured": true,
       "takeaway": "The highest yogi is the one who turns to the Divine with faith and love.",
-      "reflection": "What does devotion mean to you beyond rituals?"
+      "reflection": "What does devotion mean to you beyond rituals?",
+      "takeawayHi": "सबसे श्रेष्ठ योगी वह है जो श्रद्धा और प्रेम से परमात्मा का भजन करता है।",
+      "reflectionHi": "कर्मकाण्ड से परे, आपके लिए भक्ति का क्या अर्थ है?"
     }
   }
 }

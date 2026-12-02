@@ -41,7 +41,9 @@
       ],
       "featured": true,
       "takeaway": "Goodness, passion and inertia, born of nature, bind the soul to the body.",
-      "reflection": "Which of the three qualities ruled your day today?"
+      "reflection": "Which of the three qualities ruled your day today?",
+      "takeawayHi": "प्रकृति से उत्पन्न सत्त्व, रज और तम ये तीन गुण आत्मा को शरीर में बाँधते हैं।",
+      "reflectionHi": "आज आपके दिन पर तीनों में से किस गुण का राज रहा?"
     },
     "6": {
       "tags": [
@@ -211,7 +213,9 @@
       ],
       "featured": true,
       "takeaway": "Steady, loving devotion carries one beyond the three qualities to the highest.",
-      "reflection": "What steadies you when your moods change?"
+      "reflection": "What steadies you when your moods change?",
+      "takeawayHi": "स्थिर, प्रेमपूर्ण भक्ति मनुष्य को तीनों गुणों से ऊपर उठाकर परमात्मा तक ले जाती है।",
+      "reflectionHi": "जब आपके मनोभाव बदलते हैं, तब आपको क्या स्थिर रखता है?"
     },
     "27": {
       "tags": [

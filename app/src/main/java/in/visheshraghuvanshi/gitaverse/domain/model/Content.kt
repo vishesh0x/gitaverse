@@ -9,7 +9,10 @@ data class Part(
     val title: String,
     val subtitle: String,
     val chapters: IntRange,
-)
+    val titleHi: String? = null,
+) {
+    fun title(hindi: Boolean): String = localized(title, titleHi, hindi)
+}
 
 data class Chapter(
     val number: Int,
@@ -19,10 +22,20 @@ data class Chapter(
     val summary: String,
     /** Longer intro for the chapter screen. Falls back to [summary]. */
     val overview: String? = null,
+    val summaryHi: String? = null,
+    val overviewHi: String? = null,
 ) {
     val estimatedMinutes: Int get() = max(1, (verseCount * 0.8).roundToInt())
     val introText: String get() = overview ?: summary
+
+    /** In the app's language: Hindi when the interface is Hindi and the content has it, otherwise English. */
+    fun summary(hindi: Boolean): String = localized(summary, summaryHi, hindi)
+    fun introText(hindi: Boolean): String =
+        if (hindi) overviewHi ?: summaryHi ?: introText else introText
 }
+
+/** [hi] when [hindi] is asked for and the content has it, otherwise [en]. */
+fun localized(en: String, hi: String?, hindi: Boolean): String = if (hindi && !hi.isNullOrBlank()) hi else en
 
 /** One word of a verse. [meaningHi] is the Hindi meaning; empty when the content file has none yet. */
 data class WordMeaning(val sanskrit: String, val meaning: String, val meaningHi: String = "")
@@ -36,18 +49,27 @@ data class Verse(
     val words: List<WordMeaning> = emptyList(),
     val takeaway: String? = null,
     val reflection: String? = null,
+    val takeawayHi: String? = null,
+    val reflectionHi: String? = null,
     val tags: List<String> = emptyList(),
     /** Marked in tags.json; Verse of the day can be limited to these. */
     val isFeatured: Boolean = false,
 ) {
     val sanskritText: String get() = sanskrit.joinToString("\n")
     val transliterationText: String get() = transliteration.joinToString("\n")
+
+    /** The study aids in the app's language (Hindi when the interface is Hindi and the content has it). */
+    fun takeaway(hindi: Boolean): String? = if (hindi) takeawayHi ?: takeaway else takeaway
+    fun reflection(hindi: Boolean): String? = if (hindi) reflectionHi ?: reflection else reflection
 }
 
 data class GlossaryTerm(val sanskrit: String, val roman: String, val meaning: String, val meaningHi: String = "")
 
 /** A "Browse by topic" tile. [tag] is what gets searched when tapped. */
-data class Topic(val title: String, val subtitle: String, val tag: String)
+data class Topic(val title: String, val subtitle: String, val tag: String, val titleHi: String? = null, val subtitleHi: String? = null) {
+    fun title(hindi: Boolean): String = localized(title, titleHi, hindi)
+    fun subtitle(hindi: Boolean): String = localized(subtitle, subtitleHi, hindi)
+}
 
 /** Which of the three text languages are shown. At least one is always on. */
 enum class VerseLanguage { Sanskrit, Hindi, English }

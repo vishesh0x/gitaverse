@@ -97,7 +97,9 @@
       ],
       "featured": true,
       "takeaway": "If a thousand suns blazed at once, that might begin to match the splendour of the cosmic form.",
-      "reflection": "What has ever filled you with awe, and what did it teach you?"
+      "reflection": "What has ever filled you with awe, and what did it teach you?",
+      "takeawayHi": "यदि आकाश में एक साथ हज़ार सूर्य उदित हों, तो शायद वह विश्वरूप के तेज के समान हो।",
+      "reflectionHi": "किस चीज़ ने आपको कभी विस्मय से भर दिया, और उसने आपको क्या सिखाया?"
     },
     "13": {
       "tags": [
@@ -259,7 +261,9 @@
       ],
       "featured": true,
       "takeaway": "Time is the great destroyer; what must end will end, with or without us.",
-      "reflection": "Knowing that all things pass, what deserves your time today?"
+      "reflection": "Knowing that all things pass, what deserves your time today?",
+      "takeawayHi": "काल सबका संहार करने वाला है; जिसे समाप्त होना है, वह हमारे बिना भी समाप्त होगा।",
+      "reflectionHi": "यह जानकर कि सब कुछ बीत जाता है, आज आपके समय का सच्चा अधिकारी क्या है?"
     },
     "33": {
       "tags": [
@@ -269,7 +273,9 @@
       ],
       "featured": true,
       "takeaway": "Rise and act: be only an instrument of what is already decided.",
-      "reflection": "Where could you act as an instrument rather than carry everything on your own shoulders?"
+      "reflection": "Where could you act as an instrument rather than carry everything on your own shoulders?",
+      "takeawayHi": "उठो और कर्म करो: जो पहले से निश्चित है, उसमें केवल निमित्त बनो।",
+      "reflectionHi": "कहाँ आप सब कुछ अपने कन्धों पर उठाने के बजाय निमित्त बनकर कर्म कर सकते हैं?"
     },
     "34": {
       "tags": [
@@ -447,7 +453,9 @@
       ],
       "featured": true,
       "takeaway": "Work for the Divine, love the Divine, be free of attachment and hate no one.",
-      "reflection": "Which of these is hardest for you: devotion, detachment, or bearing no enmity?"
+      "reflection": "Which of these is hardest for you: devotion, detachment, or bearing no enmity?",
+      "takeawayHi": "परमात्मा के लिए कर्म करें, उनसे प्रेम करें, आसक्ति छोड़ें और किसी से वैर न रखें।",
+      "reflectionHi": "आपके लिए इनमें सबसे कठिन क्या है: भक्ति, वैराग्य या किसी से वैर न रखना?"
     }
   }
 }

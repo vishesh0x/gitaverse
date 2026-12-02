@@ -57,7 +57,9 @@
       ],
       "featured": true,
       "takeaway": "Whenever goodness declines and wrong rises, the Divine appears to set things right.",
-      "reflection": "Where in your world is something good waiting for you to stand up for it?"
+      "reflection": "Where in your world is something good waiting for you to stand up for it?",
+      "takeawayHi": "जब-जब धर्म की हानि और अधर्म की वृद्धि होती है, तब-तब परमात्मा प्रकट होते हैं।",
+      "reflectionHi": "आपके संसार में कहाँ कोई अच्छाई आपके साथ खड़े होने की प्रतीक्षा कर रही है?"
     },
     "8": {
       "tags": [
@@ -67,7 +69,9 @@
       ],
       "featured": true,
       "takeaway": "The Divine comes age after age to protect the good and restore dharma.",
-      "reflection": "What does protecting goodness ask of you in your own small circle?"
+      "reflection": "What does protecting goodness ask of you in your own small circle?",
+      "takeawayHi": "सज्जनों की रक्षा और धर्म की स्थापना के लिए परमात्मा युग-युग में प्रकट होते हैं।",
+      "reflectionHi": "अपने छोटे-से दायरे में अच्छाई की रक्षा के लिए आपसे क्या अपेक्षित है?"
     },
     "9": {
       "tags": [
@@ -93,7 +97,9 @@
       ],
       "featured": true,
       "takeaway": "As people approach the Divine, so they are received; every path leads there.",
-      "reflection": "How do you approach what is sacred to you: in fear, in need, in love, or in search?"
+      "reflection": "How do you approach what is sacred to you: in fear, in need, in love, or in search?",
+      "takeawayHi": "जो जिस भाव से परमात्मा की ओर आता है, उसे उसी भाव से अपनाया जाता है; सभी मार्ग वहीं पहुँचते हैं।",
+      "reflectionHi": "जो आपके लिए पवित्र है, उसकी ओर आप किस भाव से जाते हैं: भय, आवश्यकता, प्रेम या खोज?"
     },
     "12": {
       "tags": [
@@ -151,7 +157,9 @@
       ],
       "featured": true,
       "takeaway": "The wise see stillness within action and action within stillness.",
-      "reflection": "Can you find a moment of inner stillness in the middle of your busiest hour?"
+      "reflection": "Can you find a moment of inner stillness in the middle of your busiest hour?",
+      "takeawayHi": "ज्ञानी कर्म में अकर्म (भीतर की स्थिरता) और अकर्म में कर्म देखते हैं।",
+      "reflectionHi": "क्या आप अपने सबसे व्यस्त समय में भी भीतर की स्थिरता का एक क्षण पा सकते हैं?"
     },
     "19": {
       "tags": [
@@ -281,7 +289,9 @@
       ],
       "featured": true,
       "takeaway": "Learn the truth from those who have seen it, with humility, honest questions and service.",
-      "reflection": "Who could you learn from if you came to them with humility rather than to prove a point?"
+      "reflection": "Who could you learn from if you came to them with humility rather than to prove a point?",
+      "takeawayHi": "सत्य को जानने वालों से विनम्रता, सच्चे प्रश्नों और सेवा के साथ ज्ञान सीखें।",
+      "reflectionHi": "यदि आप तर्क जीतने के बजाय विनम्रता से जाएँ, तो किससे सीख सकते हैं?"
     },
     "35": {
       "tags": [
@@ -315,7 +325,9 @@
       ],
       "featured": true,
       "takeaway": "Nothing purifies like knowledge, and it is found within oneself in time.",
-      "reflection": "What do you already know deep down that you have not yet lived by?"
+      "reflection": "What do you already know deep down that you have not yet lived by?",
+      "takeawayHi": "इस संसार में ज्ञान के समान पवित्र करने वाला कुछ नहीं; वह समय पर अपने भीतर ही मिलता है।",
+      "reflectionHi": "ऐसा क्या है जो आप भीतर से जानते हैं, पर अभी तक उसके अनुसार जिए नहीं?"
     },
     "39": {
       "tags": [

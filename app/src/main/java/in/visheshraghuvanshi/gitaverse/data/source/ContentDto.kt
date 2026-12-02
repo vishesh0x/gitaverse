@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
 data class ChaptersFileDto(val parts: List<PartDto>, val chapters: List<ChapterDto>)
 
 @Serializable
-data class PartDto(val id: Int, val title: String, val subtitle: String, val fromChapter: Int, val toChapter: Int)
+data class PartDto(val id: Int, val title: String, val subtitle: String, val fromChapter: Int, val toChapter: Int, val titleHi: String? = null)
 
 @Serializable
 data class ChapterDto(
@@ -25,6 +25,8 @@ data class ChapterDto(
     val verseCount: Int,
     val summary: String,
     val overview: String? = null,
+    val summaryHi: String? = null,
+    val overviewHi: String? = null,
 )
 
 /** One chapter's verses, merged from its layer files (see AssetContentDataSource). */
@@ -54,6 +56,8 @@ data class VerseTagsDto(
     val featured: Boolean = false,
     val takeaway: String? = null,
     val reflection: String? = null,
+    val takeawayHi: String? = null,
+    val reflectionHi: String? = null,
 )
 
 data class VerseDto(
@@ -65,6 +69,8 @@ data class VerseDto(
     val words: List<WordDto> = emptyList(),
     val takeaway: String? = null,
     val reflection: String? = null,
+    val takeawayHi: String? = null,
+    val reflectionHi: String? = null,
     val tags: List<String> = emptyList(),
     val featured: Boolean = false,
 )
@@ -76,13 +82,13 @@ data class WordDto(val sanskrit: String, val meaning: String, val meaningHi: Str
 data class GlossaryTermDto(val sanskrit: String, val roman: String, val meaning: String, val meaningHi: String = "")
 
 @Serializable
-data class TopicDto(val title: String, val subtitle: String, val tag: String)
+data class TopicDto(val title: String, val subtitle: String, val tag: String, val titleHi: String? = null, val subtitleHi: String? = null)
 
 /* ---- mappers: DTO -> domain ---- */
 
-fun PartDto.toDomain() = Part(id, title, subtitle, fromChapter..toChapter)
+fun PartDto.toDomain() = Part(id, title, subtitle, fromChapter..toChapter, titleHi)
 
-fun ChapterDto.toDomain() = Chapter(number, sanskritName, englishName, verseCount, summary, overview)
+fun ChapterDto.toDomain() = Chapter(number, sanskritName, englishName, verseCount, summary, overview, summaryHi, overviewHi)
 
 fun VerseDto.toDomain(chapter: Int) = Verse(
     id = VerseId(chapter, number),
@@ -93,10 +99,12 @@ fun VerseDto.toDomain(chapter: Int) = Verse(
     words = words.map { WordMeaning(it.sanskrit, it.meaning, it.meaningHi) },
     takeaway = takeaway,
     reflection = reflection,
+    takeawayHi = takeawayHi,
+    reflectionHi = reflectionHi,
     tags = tags,
     isFeatured = featured,
 )
 
 fun GlossaryTermDto.toDomain() = GlossaryTerm(sanskrit, roman, meaning, meaningHi)
 
-fun TopicDto.toDomain() = Topic(title, subtitle, tag)
+fun TopicDto.toDomain() = Topic(title, subtitle, tag, titleHi, subtitleHi)
