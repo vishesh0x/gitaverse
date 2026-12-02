@@ -494,4 +494,6 @@
     <string name="backup_unlock_message">Type the password that was chosen when the backup was made.</string>
     <string name="backup_unlock">Open</string>
     <string name="backup_wrong_password">That password does not open this backup</string>
+    <string name="pane_hide_list">Hide chapter list</string>
+    <string name="pane_show_list">Show chapter list</string>
 </resources>

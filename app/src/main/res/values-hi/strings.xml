@@ -440,4 +440,6 @@
     <string name="backup_unlock_message">वह पासवर्ड लिखें जो बैकअप बनाते समय चुना गया था।</string>
     <string name="backup_unlock">खोलें</string>
     <string name="backup_wrong_password">यह पासवर्ड इस बैकअप को नहीं खोलता</string>
+    <string name="pane_hide_list">अध्याय सूची छिपाएँ</string>
+    <string name="pane_show_list">अध्याय सूची दिखाएँ</string>
 </resources>
