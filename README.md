@@ -116,7 +116,7 @@ One folder per chapter and one file per layer, each keyed by verse number, so a 
 | Storage | Preferences DataStore (user data), bundled JSON assets (content) |
 | Background | WorkManager (daily reminder, midnight widget refresh) |
 | Serialization | kotlinx.serialization |
-| Build | Android Gradle Plugin 9.4.1, Gradle 9.8.0 |
+| Build | Android Gradle Plugin 9.5.3, Gradle 9.9.3 |
 | SDK | min 26 (Android 8.0), target 37, compile 37.1 |
 | Tests | JUnit 4, kotlinx-coroutines-test, Robolectric, Compose UI test |
 
@@ -149,7 +149,7 @@ You need Android Studio (a version that supports AGP 9.4) and a JDK. `gradle/gra
 ./gradlew :app:assembleRelease     # release build (R8 + resource shrinking)
 ```
 
-The Gradle wrapper is included, so `./gradlew` works out of the box (Gradle 9.8.0). The daemon needs a JDK 25 installed; if Gradle cannot download one, point it at yours with `-Dorg.gradle.java.installations.paths=/path/to/jdk-25`.
+The Gradle wrapper is included, so `./gradlew` works out of the box (Gradle 9.9.3). The daemon needs a JDK 25 installed; if Gradle cannot download one, point it at yours with `-Dorg.gradle.java.installations.paths=/path/to/jdk-25`.
 
 Judge speed on a **release** build; Compose is much slower in debug.
 
