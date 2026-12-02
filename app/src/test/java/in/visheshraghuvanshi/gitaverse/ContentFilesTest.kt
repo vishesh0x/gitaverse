@@ -52,6 +52,12 @@ class ContentFilesTest {
         assertEquals("chapter 13 has 34 verses in the 700-verse count", 34, counts[12])
     }
 
+    @Test fun everyChapterHasAnOverview() {
+        for (chapter in read<ChaptersFileDto>(File(content, "chapters.json")).chapters) {
+            assertTrue("chapter ${chapter.number} has no overview", !chapter.overview.isNullOrBlank())
+        }
+    }
+
     @Test fun everyWordHasAHindiMeaning() {
         for (dir in chapterDirs) {
             val file = File(dir, "words.json").takeIf { it.exists() } ?: continue
