@@ -411,4 +411,10 @@
     <string name="context_open_new_window">नई विंडो में खोलें</string>
     <string name="context_copy_verse">श्लोक कॉपी करें</string>
     <string name="shortcuts_close">बंद करें</string>
+    <string name="shortcut_continue_short">आगे पढ़ें</string>
+    <string name="shortcut_continue_long">जहाँ छोड़ा था वहीं से पढ़ें</string>
+    <string name="shortcut_votd_short">आज का श्लोक</string>
+    <string name="shortcut_votd_long">आज का श्लोक</string>
+    <string name="shortcut_search_short">खोज</string>
+    <string name="shortcut_search_long">श्लोक खोजें</string>
 </resources>

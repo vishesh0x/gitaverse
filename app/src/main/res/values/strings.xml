@@ -464,4 +464,10 @@
     <string name="context_open_new_window">Open in new window</string>
     <string name="context_copy_verse">Copy verse</string>
     <string name="shortcuts_close">Close</string>
+    <string name="shortcut_continue_short">Continue</string>
+    <string name="shortcut_continue_long">Continue reading</string>
+    <string name="shortcut_votd_short">Today\'s verse</string>
+    <string name="shortcut_votd_long">Verse of the day</string>
+    <string name="shortcut_search_short">Search</string>
+    <string name="shortcut_search_long">Search verses</string>
 </resources>

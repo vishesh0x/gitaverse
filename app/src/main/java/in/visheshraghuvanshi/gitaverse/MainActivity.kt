@@ -82,7 +82,8 @@ class MainActivity : ComponentActivity() {
                 else -> false
             }
         }
-        val deepLink = if (savedInstanceState == null) AppWindows.linkFrom(intent) else null
+        // A new window or a launcher shortcut says where to open; a restored window is already where it was.
+        val launchRequest = if (savedInstanceState == null) AppWindows.requestFrom(intent) else null
 
         var ready = false
         splash.setKeepOnScreenCondition { !ready }
@@ -115,6 +116,14 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             container.legacyMigrationJob.join() // returning 1.x readers: their data is in before anything is shown
             val first = container.userRepository.settings.first()
+            val deepLink = try {
+                launchRequest?.resolve(container.contentRepository, container.userRepository)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w("GitaVerse", "Could not open $launchRequest", e)
+                null
+            }
             // Colour the window for the reader's own theme before the first frame, not the phone's: a phone in
             // light mode with the app set to dark would otherwise show a light flash behind the first screen.
             val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES

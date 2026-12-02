@@ -4,24 +4,59 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import `in`.visheshraghuvanshi.gitaverse.MainActivity
+import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
+import `in`.visheshraghuvanshi.gitaverse.domain.repository.ContentRepository
+import `in`.visheshraghuvanshi.gitaverse.domain.repository.UserRepository
+import `in`.visheshraghuvanshi.gitaverse.domain.usecase.resolveVerseOfTheDay
+import kotlinx.coroutines.flow.first
 
-/** Where a new window should open: a chapter, or one verse of it. */
-data class DeepLink(val chapter: Int, val verse: Int? = null)
+/** Where a window opens: a chapter (or one verse of it), or the search screen. */
+sealed interface DeepLink {
+    data class Chapter(val chapter: Int, val verse: Int? = null) : DeepLink
+    data object Search : DeepLink
+}
 
 /**
- * Opening GitaVerse in more than one window. On a desktop (Googlebook, ChromeOS, a connected display) or in split
- * screen the new window opens beside this one; on a phone held normally Android simply opens it on top, and Back or
- * the recents screen returns to the first one.
+ * What an intent asks for before it is turned into a [DeepLink]. "Continue reading" and "Verse of the day" (the
+ * launcher shortcuts) depend on the reader's data, so they are worked out when the window opens.
+ */
+sealed interface LaunchRequest {
+    data class Open(val link: DeepLink) : LaunchRequest
+    data object ContinueReading : LaunchRequest
+    data object VerseOfTheDay : LaunchRequest
+
+    suspend fun resolve(content: ContentRepository, user: UserRepository): DeepLink? = when (this) {
+        is Open -> link
+        ContinueReading -> (user.progress.first().lastRead ?: VerseId(1, 1)).let { DeepLink.Chapter(it.chapter, it.verse) }
+        VerseOfTheDay -> resolveVerseOfTheDay(content, user)?.id?.let { DeepLink.Chapter(it.chapter, it.verse) }
+    }
+}
+
+/**
+ * Opening GitaVerse in more than one window, and reading what a window or launcher shortcut was opened for. On a
+ * desktop (Googlebook, ChromeOS, a connected display) or in split screen a new window opens beside this one; on a phone
+ * held normally Android simply opens it on top, and Back or the recents screen returns to the first one.
  */
 object AppWindows {
     private const val EXTRA_CHAPTER = "in.visheshraghuvanshi.gitaverse.extra.CHAPTER"
     private const val EXTRA_VERSE = "in.visheshraghuvanshi.gitaverse.extra.VERSE"
 
+    /** Actions of the launcher shortcuts (res/xml/shortcuts.xml). */
+    const val ACTION_CONTINUE_READING = "in.visheshraghuvanshi.gitaverse.action.CONTINUE_READING"
+    const val ACTION_VERSE_OF_THE_DAY = "in.visheshraghuvanshi.gitaverse.action.VERSE_OF_THE_DAY"
+    const val ACTION_SEARCH = "in.visheshraghuvanshi.gitaverse.action.SEARCH"
+
     fun open(context: Context, link: DeepLink? = null) {
         val intent = Intent(context, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
-            link?.let { putExtra(EXTRA_CHAPTER, it.chapter) }
-            link?.verse?.let { putExtra(EXTRA_VERSE, it) }
+            when (link) {
+                is DeepLink.Chapter -> {
+                    putExtra(EXTRA_CHAPTER, link.chapter)
+                    link.verse?.let { putExtra(EXTRA_VERSE, it) }
+                }
+                DeepLink.Search -> action = ACTION_SEARCH
+                null -> Unit
+            }
         }
         try {
             context.startActivity(intent)
@@ -30,11 +65,17 @@ object AppWindows {
         }
     }
 
-    /** The chapter or verse a window was opened for, if any. Anything out of range is ignored. */
-    fun linkFrom(intent: Intent?): DeepLink? {
-        val chapter = intent?.getIntExtra(EXTRA_CHAPTER, 0) ?: return null
+    /** What [intent] asks the window to show, if anything. A chapter out of range is ignored. */
+    fun requestFrom(intent: Intent?): LaunchRequest? {
+        intent ?: return null
+        when (intent.action) {
+            ACTION_CONTINUE_READING -> return LaunchRequest.ContinueReading
+            ACTION_VERSE_OF_THE_DAY -> return LaunchRequest.VerseOfTheDay
+            ACTION_SEARCH -> return LaunchRequest.Open(DeepLink.Search)
+        }
+        val chapter = intent.getIntExtra(EXTRA_CHAPTER, 0)
         if (chapter !in 1..18) return null
         val verse = intent.getIntExtra(EXTRA_VERSE, 0).takeIf { it >= 1 }
-        return DeepLink(chapter, verse)
+        return LaunchRequest.Open(DeepLink.Chapter(chapter, verse))
     }
 }

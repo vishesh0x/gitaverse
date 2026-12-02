@@ -33,7 +33,7 @@ fun verseMenuActions(
     return {
         listOf(
             ContextMenuAction(open, GitaIcons.Reader, onOpen),
-            ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink(verse.id.chapter, verse.id.verse)) },
+            ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink.Chapter(verse.id.chapter, verse.id.verse)) },
             ContextMenuAction(copy, GitaIcons.Document) { copyVerse(context, verse) },
             ContextMenuAction(share, GitaIcons.Share) { shareVerse(context, verse, languages) },
         ) + extra
@@ -49,7 +49,7 @@ fun chapterMenuActions(chapter: Int, onOpen: () -> Unit): () -> List<ContextMenu
     return {
         listOf(
             ContextMenuAction(open, GitaIcons.Book, onOpen),
-            ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink(chapter)) },
+            ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink.Chapter(chapter)) },
         )
     }
 }

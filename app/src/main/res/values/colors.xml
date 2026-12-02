@@ -1,4 +1,6 @@
 <resources>
     <color name="gv_bg">#FFF8F3</color>
     <color name="gv_icon_bg">#FFF6E5</color>
+    <color name="gv_shortcut_bg">#FFDCC3</color>
+    <color name="gv_shortcut_fg">#9B4A00</color>
 </resources>
