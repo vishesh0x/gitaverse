@@ -188,3 +188,6 @@ gradle-app.setting
 # Secrets
 secrets/
 secrets.properties
+
+# goldie store screenshots (generated)
+goldie/out/

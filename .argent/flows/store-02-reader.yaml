@@ -1,0 +1,17 @@
+steps:
+  - launch: in.visheshraghuvanshi.gitaverse
+  - echo: Fresh install opens the welcome tour. Skip jumps to its last step; the check button finishes it.
+  - await: { visible: { text: Skip } }
+  - tap: { text: Skip }
+  - await: { visible: { text: Start reading } }
+  - tap: { text: Start reading }
+  - await: { visible: { text: Verse of the Day } }
+  - echo: The round search button opens search; a verse number jumps straight to it.
+  - tap: { text: Search verses }
+  - await: { visible: { text: Search the Gita } }
+  - tool: keyboard
+    args: { text: "2.47" }
+  - await: { visible: { text: Go to verse 2.47 } }
+  - tap: { text: Go to verse 2.47 }
+  - await: { visible: { text: Verse 2.47 } }
+  - await: { idle: true }
