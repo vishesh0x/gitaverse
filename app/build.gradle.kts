@@ -27,8 +27,8 @@ android {
         applicationId = "in.visheshraghuvanshi.gitaverse"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "2.2.0"
+        versionCode = 8
+        versionName = "2.2.1"
     }
 
     signingConfigs {
