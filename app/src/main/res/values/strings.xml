@@ -87,7 +87,7 @@
     <string name="chapters_keep_going">%1$s · keep going</string>
     <string name="chapters_keep_going_2">%1$s · keep going, %2$s</string>
     <string name="chapters_completed_verses">Completed · %1$s verses</string>
-    <string name="chapters_of_read_verses">%1$s of %2$s read · %3$s verses</string>
+    <string name="chapters_of_read_verses">%1$s of %2$s read</string>
     <string name="chapters_completed">Completed</string>
     <string name="chapters_not_started">Not started</string>
     <string name="chapters_verses">अध्याय · %1$s verses</string>

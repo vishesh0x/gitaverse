@@ -114,7 +114,7 @@ fun ChapterCard(
     val goLabel = item.actionLabel()
     val meta = when (item.status) {
         ChapterStatus.Completed -> stringResource(R.string.chapters_completed_verses, chapter.verseCount)
-        ChapterStatus.Reading -> stringResource(R.string.chapters_of_read_verses, item.versesRead, chapter.verseCount, chapter.verseCount)
+        ChapterStatus.Reading -> stringResource(R.string.chapters_of_read_verses, item.versesRead, chapter.verseCount)
         ChapterStatus.NotStarted -> stringResource(R.string.common_verses, chapter.verseCount)
     }
     val expandedState = stringResource(if (expanded) R.string.common_expanded else R.string.common_collapsed)

@@ -74,7 +74,7 @@
     <string name="chapters_keep_going">%1$s · जारी रखें</string>
     <string name="chapters_keep_going_2">%1$s · जारी रखें, %2$s</string>
     <string name="chapters_completed_verses">पूर्ण · %1$s श्लोक</string>
-    <string name="chapters_of_read_verses">%2$s में से %1$s पढ़े · %3$s श्लोक</string>
+    <string name="chapters_of_read_verses">%2$s में से %1$s पढ़े</string>
     <string name="chapters_completed">पूर्ण</string>
     <string name="chapters_not_started">शुरू नहीं किए</string>
     <string name="chapters_verses">अध्याय · %1$s श्लोक</string>
