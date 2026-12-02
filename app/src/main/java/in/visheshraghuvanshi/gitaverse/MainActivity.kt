@@ -3,8 +3,17 @@ package `in`.visheshraghuvanshi.gitaverse
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import `in`.visheshraghuvanshi.gitaverse.core.input.AppShortcut
+import `in`.visheshraghuvanshi.gitaverse.core.window.AppWindows
+import `in`.visheshraghuvanshi.gitaverse.ui.components.DefaultTextScale
+import `in`.visheshraghuvanshi.gitaverse.ui.components.biggerTextScale
+import `in`.visheshraghuvanshi.gitaverse.ui.components.smallerTextScale
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import androidx.compose.ui.graphics.toArgb
 import android.content.Context
@@ -36,6 +45,7 @@ class MainActivity : ComponentActivity() {
     private val container get() = (application as GitaVerseApp).container
     private val appLanguage by lazy { ActivityAppLanguage(this) }
     private val keyShortcuts = KeyShortcuts()
+    private var fullScreen = false
 
     /** Applies the language the reader chose in the app (on phones older than Android 13; newer ones do it themselves). */
     override fun attachBaseContext(newBase: Context) {
@@ -49,6 +59,30 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Edge-to-edge from the very first frame; the effect below then matches bar icons to the chosen theme.
         enableEdgeToEdge()
+
+        // Shortcuts that work on every screen and need the activity or the saved settings. Screens register first
+        // with a higher priority (the reader shows the new text size, for example), so this is only the fallback.
+        keyShortcuts.register(KeyShortcuts.APP) { shortcut ->
+            when (shortcut) {
+                AppShortcut.TextBigger, AppShortcut.TextSmaller, AppShortcut.TextDefault -> {
+                    lifecycleScope.launch {
+                        val current = container.userRepository.settings.first().textScale
+                        container.userRepository.setTextScale(
+                            when (shortcut) {
+                                AppShortcut.TextBigger -> biggerTextScale(current)
+                                AppShortcut.TextSmaller -> smallerTextScale(current)
+                                else -> DefaultTextScale
+                            },
+                        )
+                    }
+                    true
+                }
+                AppShortcut.NewWindow -> { AppWindows.open(this); true }
+                AppShortcut.FullScreen -> { setFullScreen(!fullScreen); true }
+                else -> false
+            }
+        }
+        val deepLink = if (savedInstanceState == null) AppWindows.linkFrom(intent) else null
 
         var ready = false
         splash.setKeepOnScreenCondition { !ready }
@@ -94,7 +128,7 @@ class MainActivity : ComponentActivity() {
 
                 CompositionLocalProvider(LocalAppLanguage provides appLanguage, LocalKeyShortcuts provides keyShortcuts) {
                     GitaVerseTheme(mode = settings.themeMode, palette = settings.palette, amoled = settings.amoled) {
-                        AppRoot(onboardingDone = settings.onboardingDone)
+                        AppRoot(onboardingDone = settings.onboardingDone, deepLink = deepLink)
                     }
                 }
             }
@@ -107,11 +141,39 @@ class MainActivity : ComponentActivity() {
      * a focused button keeps Enter and Space, so shortcuts never get in the way of typing or of pressing a control.
      */
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        // Esc leaves full screen before it does anything else, as in a browser.
+        if (keyCode == KeyEvent.KEYCODE_ESCAPE && fullScreen) {
+            setFullScreen(false)
+            return true
+        }
         if (event.repeatCount == 0) {
             val shortcut = ShortcutKeys.forKey(keyCode, event.isCtrlPressed, event.isShiftPressed, event.isAltPressed, event.isMetaPressed)
             if (shortcut != null && keyShortcuts.dispatch(shortcut)) return true
         }
         return super.onKeyDown(keyCode, event)
+    }
+
+    /**
+     * Full screen. In a desktop or split-screen window Android 14+ can make the window itself fill the display
+     * (and put it back afterwards); otherwise the status and navigation bars are hidden until a swipe brings them back.
+     */
+    private fun setFullScreen(on: Boolean) {
+        if (on == fullScreen) return
+        fullScreen = on
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && isInMultiWindowMode) {
+            requestFullscreenMode(
+                if (on) android.app.Activity.FULLSCREEN_MODE_REQUEST_ENTER else android.app.Activity.FULLSCREEN_MODE_REQUEST_EXIT,
+                null,
+            )
+        } else {
+            val controller = WindowCompat.getInsetsController(window, window.decorView)
+            if (on) {
+                controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.hide(WindowInsetsCompat.Type.systemBars())
+            } else {
+                controller.show(WindowInsetsCompat.Type.systemBars())
+            }
+        }
     }
 
     override fun onResume() {

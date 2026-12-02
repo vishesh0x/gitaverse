@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.about
 
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -64,7 +65,7 @@ fun CreditsScreen(onBack: () -> Unit) {
             CreditsSource.load(context)?.let { Result.success(it) } ?: Result.failure(IllegalStateException("credits.json"))
         }
     }
-    val useHindi = context.resources.configuration.locales[0].language == "hi"
+    val useHindi = LocalConfiguration.current.locales[0].language == "hi"
     val toast = rememberToastState()
     val scope = rememberCoroutineScope()
     val noBrowser = stringResource(R.string.about_no_browser)

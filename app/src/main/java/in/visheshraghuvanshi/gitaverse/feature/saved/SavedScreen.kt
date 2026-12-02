@@ -18,6 +18,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import `in`.visheshraghuvanshi.gitaverse.ui.components.ContextMenuAction
+import `in`.visheshraghuvanshi.gitaverse.ui.components.ContextMenuArea
+import `in`.visheshraghuvanshi.gitaverse.ui.components.verseMenuActions
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -107,9 +110,9 @@ private fun SavedContent(
                         Spacer(Modifier.height(16.dp))
                         Text(
                             buildAnnotatedString {
-                                append(context.getString(R.string.saved_saved_2))
+                                append(stringResource(R.string.saved_saved_2))
                                 withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary)) {
-                                    append(if (data.totalCount == 1) context.getString(R.string.saved_1_verse) else context.getString(R.string.common_verses, data.totalCount))
+                                    append(if (data.totalCount == 1) stringResource(R.string.saved_1_verse) else stringResource(R.string.common_verses, data.totalCount))
                                 }
                             },
                             style = MaterialTheme.typography.displayMedium,
@@ -171,7 +174,7 @@ private fun SavedContent(
                             title = stringResource(R.string.saved_nothing_saved_yet),
                             message = stringResource(R.string.saved_tap_the_bookmark_on_any),
                             modifier = Modifier.animateItem(),
-                            action = { GitaButton(context.getString(R.string.common_start_reading), onStartReading, icon = GitaIcons.ArrowForward) },
+                            action = { GitaButton(stringResource(R.string.common_start_reading), onStartReading, icon = GitaIcons.ArrowForward) },
                         )
                     } else {
                         EmptyState(stringResource(R.string.saved_no_verses_match), stringResource(R.string.saved_try_a_different_filter_or), Modifier.animateItem())
@@ -182,21 +185,34 @@ private fun SavedContent(
             items(data.items.chunked(columns), key = { row -> "row-${row.first().verse.id}" }) { row ->
                 Row(Modifier.fillMaxWidth().animateItem(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { item ->
-                        SavedVerseCard(
-                            item = item,
-                            languages = data.languages,
-                            nowMillis = now,
+                        val remove = {
+                            viewModel.remove(item.verse.id)
+                            scope.launch {
+                                toast.show(context.getString(R.string.saved_removed, item.verse.id), millis = 3_500, actionLabel = context.getString(R.string.saved_undo)) { viewModel.undoRemove(item.saved) }
+                            }
+                            Unit
+                        }
+                        val pickCollection = { sheetFor = item.verse.id.toString() }
+                        val menu = verseMenuActions(
+                            item.verse,
                             onOpen = { onOpenVerse(item.verse.id) },
-                            onShare = { shareVerse(context, item.verse, data.languages) },
-                            onRemove = {
-                                viewModel.remove(item.verse.id)
-                                scope.launch {
-                                    toast.show(context.getString(R.string.saved_removed, item.verse.id), millis = 3_500, actionLabel = context.getString(R.string.saved_undo)) { viewModel.undoRemove(item.saved) }
-                                }
-                            },
-                            onPickCollection = { sheetFor = item.verse.id.toString() },
-                            modifier = Modifier.weight(1f),
+                            languages = data.languages,
+                            extra = listOf(
+                                ContextMenuAction(stringResource(R.string.saved_add_to_collection_2), GitaIcons.Sort, pickCollection),
+                                ContextMenuAction(stringResource(R.string.common_remove_bookmark), GitaIcons.Bookmark, remove),
+                            ),
                         )
+                        ContextMenuArea(menu, Modifier.weight(1f)) {
+                            SavedVerseCard(
+                                item = item,
+                                languages = data.languages,
+                                nowMillis = now,
+                                onOpen = { onOpenVerse(item.verse.id) },
+                                onShare = { shareVerse(context, item.verse, data.languages) },
+                                onRemove = remove,
+                                onPickCollection = pickCollection,
+                            )
+                        }
                     }
                     if (row.size < columns) repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }

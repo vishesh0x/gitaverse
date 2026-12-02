@@ -5,7 +5,7 @@
     <string name="widget_streak_description">आपके लगातार पढ़ने के दिन और रोज़ के लक्ष्य की ओर आज की प्रगति।</string>
     <string name="widget_preview_streak_label">लगातार दिन</string>
     <string name="widget_preview_streak_progress">आज 3 में से 2</string>
-    <string name="common_verses">%1$s श्लोक</string>
+    <string name="common_verses">%1$d श्लोक</string>
     <string name="common_chapter_read">अध्याय %1$s पढ़ा गया</string>
     <string name="common_verse">श्लोक %1$s</string>
     <string name="common_chapter">अध्याय %1$s</string>
@@ -50,7 +50,7 @@
     <string name="common_this_didn_t_load">यह लोड नहीं हुआ</string>
     <string name="common_please_try_again_your_place">कृपया फिर कोशिश करें। आपकी जगह सहेजी हुई है।</string>
     <string name="common_report_a_problem">समस्या बताएँ</string>
-    <string name="common_text_size">अक्षर का आकार %1$s%%</string>
+    <string name="common_text_size">अक्षर का आकार %1$d%%</string>
     <string name="common_you_have_the_right_to">आपका अधिकार केवल कर्म करने में है, उसके फलों में नहीं।</string>
     <string name="common_tap_any_word_to_see">किसी भी शब्द पर टैप करके उसका अर्थ देखें।</string>
     <string name="chapter_min">~%1$s मिनट</string>
@@ -99,9 +99,9 @@
     <string name="home_saved_verses">सहेजे हुए श्लोक</string>
     <string name="home_my_notes">मेरे नोट</string>
     <string name="home_1_reflection">1 मनन</string>
-    <string name="home_reflections">%1$s मनन</string>
-    <string name="home_sanskrit_terms">%1$s संस्कृत शब्द</string>
-    <string name="home_of_verses">%2$s में से %1$s श्लोक</string>
+    <string name="home_reflections">%1$d मनन</string>
+    <string name="home_sanskrit_terms">%1$d संस्कृत शब्द</string>
+    <string name="home_of_verses">%2$d में से %1$d श्लोक</string>
     <string name="me_reader">पाठक</string>
     <string name="me_your_progress_stays_on_this">आपकी प्रगति इसी फ़ोन में रहती है</string>
     <string name="me_change_your_name">अपना नाम बदलें</string>
@@ -167,7 +167,7 @@
     <string name="me_me">मैं</string>
     <string name="me_gitaverse_version">GitaVerse · संस्करण %1$s\n॥ ॐ श्री कृष्णार्पणमस्तु ॥</string>
     <string name="me_the_backup_could_not_be_2">बैकअप वापस नहीं लाया जा सका</string>
-    <string name="me_restored_saved_verses_and_notes">%1$s सहेजे हुए श्लोक और %2$s नोट वापस लाए गए</string>
+    <string name="me_restored_saved_verses_and_notes">%1$d सहेजे हुए श्लोक और %2$d नोट वापस लाए गए</string>
     <string name="onboarding_languages">भाषाएँ</string>
     <string name="onboarding_skip">छोड़ें</string>
     <string name="onboarding_the_bhagavad_gita_in_sanskrit">भगवद्गीता, संस्कृत, हिन्दी और अंग्रेज़ी में। अपने ढंग से पढ़ें, एक-एक श्लोक करके।</string>
@@ -199,7 +199,7 @@
     <string name="reader_chapter">अध्याय %1$s · %2$s</string>
     <string name="reader_removed_from_saved">सहेजे हुए से हटाया गया</string>
     <string name="reader_added_to_saved">सहेजे हुए में जोड़ा गया</string>
-    <string name="reader_position_in_chapter">अध्याय %1$s में स्थान</string>
+    <string name="reader_position_in_chapter">अध्याय %1$d में स्थान</string>
     <string name="reader_bhagavad_gita">\n— भगवद्गीता %1$s</string>
     <string name="reader_verse_copied">श्लोक कॉपी हो गया</string>
     <string name="reader_copy">कॉपी करें</string>
@@ -311,12 +311,12 @@
     <string name="reminder_channel_name">रोज़ की याद</string>
     <string name="reminder_channel_description">आपके रोज़ के श्लोक पढ़ने की एक कोमल याद</string>
     <string name="reminder_title">आपके रोज़ के श्लोकों का समय</string>
-    <string name="reminder_pick_up">जहाँ छोड़ा था वहीं से शुरू करें: अध्याय %1$s, श्लोक %2$s।</string>
+    <string name="reminder_pick_up">जहाँ छोड़ा था वहीं से शुरू करें: अध्याय %1$d, श्लोक %2$d।</string>
     <string name="reminder_first_verse">आपका पहला श्लोक आपकी प्रतीक्षा में है। बस कुछ मिनट लगते हैं।</string>
     <string name="widget_streak_goal_reached_today">आज का लक्ष्य पूरा</string>
     <string name="widget_streak_goal_reached">लक्ष्य पूरा</string>
-    <string name="widget_streak_verses_today">आज %2$s में से %1$s श्लोक</string>
-    <string name="widget_streak_today">आज %2$s में से %1$s</string>
+    <string name="widget_streak_verses_today">आज %2$d में से %1$d श्लोक</string>
+    <string name="widget_streak_today">आज %2$d में से %1$d</string>
     <string name="widget_streak_day_streak">लगातार दिन</string>
     <plurals name="saved_age_days_ago">
         <item quantity="one">%1$d दिन पहले</item>
@@ -389,17 +389,26 @@
     <string name="shortcuts_search">खोज</string>
     <string name="shortcuts_search_keys">/ या Ctrl+K</string>
     <string name="shortcuts_back">वापस जाएँ</string>
-    <string name="shortcuts_back_keys">Esc</string>
+    <string name="shortcuts_back_keys">Esc या Alt+←</string>
     <string name="shortcuts_help">यह सूची दिखाएँ</string>
     <string name="shortcuts_help_keys">\? या Ctrl+/</string>
     <string name="shortcuts_reader">पठन में</string>
     <string name="shortcuts_next">अगला श्लोक</string>
-    <string name="shortcuts_next_keys">N</string>
+    <string name="shortcuts_next_keys">N या →</string>
     <string name="shortcuts_previous">पिछला श्लोक</string>
-    <string name="shortcuts_previous_keys">P</string>
+    <string name="shortcuts_previous_keys">P या ←</string>
     <string name="shortcuts_bookmark">श्लोक सहेजें</string>
-    <string name="shortcuts_bookmark_keys">B</string>
     <string name="shortcuts_text_size">अक्षर का आकार बदलें</string>
-    <string name="shortcuts_text_size_keys">T</string>
+    <string name="shortcuts_copy">श्लोक कॉपी करें</string>
+    <string name="shortcuts_zoom">अक्षर बड़े, छोटे, सामान्य</string>
+    <string name="shortcuts_zoom_keys">Ctrl+= Ctrl+− Ctrl+0, या Ctrl+स्क्रॉल</string>
+    <string name="shortcuts_window">कंप्यूटर पर</string>
+    <string name="shortcuts_new_window">नई विंडो खोलें</string>
+    <string name="shortcuts_full_screen">पूरी स्क्रीन चालू और बंद</string>
+    <string name="shortcuts_context_menu">श्लोक या अध्याय के और विकल्प</string>
+    <string name="shortcuts_context_menu_keys">राइट-क्लिक या Shift+F10</string>
+    <string name="context_open">खोलें</string>
+    <string name="context_open_new_window">नई विंडो में खोलें</string>
+    <string name="context_copy_verse">श्लोक कॉपी करें</string>
     <string name="shortcuts_close">बंद करें</string>
 </resources>

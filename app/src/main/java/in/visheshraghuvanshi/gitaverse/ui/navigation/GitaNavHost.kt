@@ -77,8 +77,8 @@ fun GitaNavHost(
         if (detailPane) put(ListDetailScene.DetailKey, true)
     }
 
-    // Two panes need room: only wide screens (about 1100dp, a tablet held sideways). In portrait the chapter list and
-    // the chapter are each too narrow side by side, so portrait tablets open a chapter full screen like a phone.
+    // Two panes need room: only Expanded windows (840dp and wider: a tablet held sideways, a desktop window). Narrower
+    // windows open a chapter full screen like a phone.
     val wide = LocalScreenSize.current == ScreenSize.Expanded
     // Phones, and tablets showing a chapter opened from Home, show it full screen.
     val listDetailActive = wide && navigationState.topLevelRoute == ChaptersRoute

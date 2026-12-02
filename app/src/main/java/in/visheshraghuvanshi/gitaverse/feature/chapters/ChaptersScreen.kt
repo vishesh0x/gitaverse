@@ -14,6 +14,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import `in`.visheshraghuvanshi.gitaverse.ui.components.ContextMenuArea
+import `in`.visheshraghuvanshi.gitaverse.ui.components.chapterMenuActions
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -122,13 +124,18 @@ private fun ChaptersContent(data: ChaptersData, viewModel: ChaptersViewModel, on
                 // IntrinsicSize.Max + fillMaxHeight: the cards in a row match the tallest (an open card no longer leaves its neighbour short).
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max).animateItem(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { item ->
-                        ChapterCard(
-                            item = item,
-                            expanded = openChapter == item.chapter.number,
-                            onToggle = { openChapter = if (openChapter == item.chapter.number) -1 else item.chapter.number },
-                            onGo = { onOpenChapter(item.chapter.number) },
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        )
+                        ContextMenuArea(
+                            chapterMenuActions(item.chapter.number) { onOpenChapter(item.chapter.number) },
+                            Modifier.weight(1f).fillMaxHeight(),
+                        ) {
+                            ChapterCard(
+                                item = item,
+                                expanded = openChapter == item.chapter.number,
+                                onToggle = { openChapter = if (openChapter == item.chapter.number) -1 else item.chapter.number },
+                                onGo = { onOpenChapter(item.chapter.number) },
+                                modifier = Modifier.fillMaxHeight(),
+                            )
+                        }
                     }
                     // Keeps a lone card in the last row the same width as the others.
                     if (row.size < columns) repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }

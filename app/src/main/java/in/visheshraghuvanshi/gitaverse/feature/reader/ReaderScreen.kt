@@ -1,6 +1,18 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.reader
 
 import android.content.ClipData
+import android.view.View
+import androidx.compose.foundation.draganddrop.dragAndDropSource
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.ui.draganddrop.DragAndDropTransferData
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.isCtrlPressed
+import androidx.compose.ui.input.pointer.pointerInput
+import `in`.visheshraghuvanshi.gitaverse.ui.components.DefaultTextScale
+import `in`.visheshraghuvanshi.gitaverse.ui.components.biggerTextScale
+import `in`.visheshraghuvanshi.gitaverse.ui.components.scrollbar
+import `in`.visheshraghuvanshi.gitaverse.ui.components.smallerTextScale
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -136,6 +148,20 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
         scope.launch { pagerState.animateScrollToPage(page.coerceIn(0, verses.lastIndex)) }
     }
 
+    fun setTextScale(next: Float) {
+        if (next == data.textScale) return
+        viewModel.setTextScale(next)
+        scope.launch { toast.show(textSizeLabel(context, next)) }
+    }
+
+    fun copyVerse(target: Verse) {
+        scope.launch {
+            val text = target.sanskritText + context.getString(R.string.reader_bhagavad_gita, target.id)
+            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(context.getString(R.string.common_verse, target.id), text)))
+            toast.show(context.getString(R.string.reader_verse_copied))
+        }
+    }
+
     // Keyboard: N and P for the next and previous verse, B to bookmark, T to change the text size.
     // The handler is registered once and always reads the latest state through rememberUpdatedState.
     val shortcuts = LocalKeyShortcuts.current
@@ -148,12 +174,11 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
                 scope.launch { toast.show(if (saved) context.getString(R.string.reader_removed_from_saved) else context.getString(R.string.reader_added_to_saved)) }
                 true
             }
-            AppShortcut.ChangeTextSize -> {
-                val next = nextTextScale(data.textScale)
-                viewModel.setTextScale(next)
-                scope.launch { toast.show(textSizeLabel(context, next)) }
-                true
-            }
+            AppShortcut.ChangeTextSize -> { setTextScale(nextTextScale(data.textScale)); true }
+            AppShortcut.TextBigger -> { setTextScale(biggerTextScale(data.textScale)); true }
+            AppShortcut.TextSmaller -> { setTextScale(smallerTextScale(data.textScale)); true }
+            AppShortcut.TextDefault -> { setTextScale(DefaultTextScale); true }
+            AppShortcut.Copy -> { copyVerse(verse); true }
             else -> false
         }
     }
@@ -162,7 +187,24 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
         onDispose { registration.unregister() }
     }
 
-    Box(Modifier.fillMaxSize()) {
+    // Ctrl + mouse wheel (or a trackpad pinch, which desktops send the same way) changes the text size, as in a browser.
+    val latestScale by rememberUpdatedState(data.textScale)
+    Box(
+        Modifier.fillMaxSize().pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                    if (event.type == PointerEventType.Scroll && event.keyboardModifiers.isCtrlPressed) {
+                        val dy = event.changes.sumOf { it.scrollDelta.y.toDouble() }
+                        if (dy != 0.0) {
+                            setTextScale(if (dy < 0) biggerTextScale(latestScale) else smallerTextScale(latestScale))
+                            event.changes.forEach { it.consume() }
+                        }
+                    }
+                }
+            }
+        },
+    ) {
         Column(Modifier.fillMaxSize()) {
             DetailTopBar(
                 title = stringResource(R.string.reader_chapter, chapter.number, chapter.englishName),
@@ -172,9 +214,7 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
                 trailing = {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         GitaIconButton(GitaIcons.TextSize, stringResource(R.string.common_change_text_size), {
-                            val next = nextTextScale(data.textScale)
-                            viewModel.setTextScale(next)
-                            scope.launch { toast.show(textSizeLabel(context, next)) }
+                            setTextScale(nextTextScale(data.textScale))
                         })
                         ToggleIconButton(
                             checked = saved,
@@ -189,7 +229,7 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
                         )
                     }
                 },
-                below = { GitaProgressBar(verse.id.verse.toFloat() / chapter.verseCount, description = context.getString(R.string.reader_position_in_chapter, chapter.number)) },
+                below = { GitaProgressBar(verse.id.verse.toFloat() / chapter.verseCount, description = stringResource(R.string.reader_position_in_chapter, chapter.number)) },
             )
 
             HorizontalPager(
@@ -203,13 +243,7 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
                     data = data,
                     showTransliteration = showTransliteration,
                     onToggleTransliteration = { showTransliteration = !showTransliteration },
-                    onCopy = {
-                        scope.launch {
-                            val text = verses[page].sanskritText + context.getString(R.string.reader_bhagavad_gita, verses[page].id)
-                            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(context.getString(R.string.common_verse, verses[page].id), text)))
-                            toast.show(context.getString(R.string.reader_verse_copied))
-                        }
-                    },
+                    onCopy = { copyVerse(verses[page]) },
                     onShare = { shareVerse(context, verses[page], data.languages) },
                     onLanguages = viewModel::setLanguages,
                     onWordLanguage = viewModel::setWordLanguage,
@@ -274,10 +308,12 @@ private fun VersePage(
         // Large screens: the verse stays on the left, everything else scrolls on the right.
         Box(modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)), contentAlignment = Alignment.TopCenter) {
             Row(Modifier.widthIn(max = 1080.dp + 64.dp).fillMaxSize().padding(horizontal = 32.dp), horizontalArrangement = Arrangement.spacedBy(32.dp)) {
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = dockSpace)) {
+                val verseScroll = rememberScrollState()
+                val bodyScroll = rememberScrollState()
+                Column(Modifier.weight(1f).scrollbar(verseScroll.scrollIndicatorState).verticalScroll(verseScroll).padding(top = 8.dp, bottom = dockSpace)) {
                     VerseSection(verse, data, showTransliteration, onToggleTransliteration, onCopy, onShare)
                 }
-                Column(Modifier.weight(1f).imePadding().verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = dockSpace)) {
+                Column(Modifier.weight(1f).imePadding().scrollbar(bodyScroll.scrollIndicatorState).verticalScroll(bodyScroll).padding(top = 8.dp, bottom = dockSpace)) {
                     ReaderBody(verse, data, onLanguages, onWordLanguage, onBlocked, onSaveNote)
                 }
             }
@@ -287,6 +323,22 @@ private fun VersePage(
             VerseSection(verse, data, showTransliteration, onToggleTransliteration, onCopy, onShare)
             ReaderBody(verse, data, onLanguages, onWordLanguage, onBlocked, onSaveNote)
         }
+    }
+}
+
+/**
+ * Drag the verse card into another app (a note, an email, a document in the next window) to drop its text there.
+ * Starts with a long press on touch screens and with a press-and-drag of the mouse.
+ */
+@Composable
+private fun Modifier.verseDragSource(verse: Verse): Modifier {
+    val context = LocalContext.current
+    return dragAndDropSource { _ ->
+        val text = verse.sanskritText + context.getString(R.string.reader_bhagavad_gita, verse.id)
+        DragAndDropTransferData(
+            clipData = ClipData.newPlainText(context.getString(R.string.common_verse, verse.id), text),
+            flags = View.DRAG_FLAG_GLOBAL,
+        )
     }
 }
 
@@ -300,7 +352,7 @@ private fun ColumnScope.VerseSection(
     onCopy: () -> Unit,
     onShare: () -> Unit,
 ) {
-    ReaderVerseCard(verse, data.languages, data.textScale, showTransliteration)
+    ReaderVerseCard(verse, data.languages, data.textScale, showTransliteration, Modifier.verseDragSource(verse))
     Row(Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ToolPill(stringResource(R.string.common_transliteration), onToggleTransliteration, Modifier.weight(1.6f), selected = showTransliteration)
         ToolPill(stringResource(R.string.reader_copy), onCopy, Modifier.weight(1f))
@@ -320,8 +372,9 @@ private fun ColumnScope.ReaderBody(
 ) {
     val scale = data.textScale
     LanguageFilterRow(data.languages, onLanguages, Modifier.padding(bottom = 16.dp), onLastSelectedBlocked = onBlocked)
-    RevealBox(VerseLanguage.Hindi in data.languages) { HindiBox(verse.hindi, scale) }
-    RevealBox(VerseLanguage.English in data.languages) { EnglishBox(verse.english, scale) }
+    // Translations can be selected with a mouse or a long press, and copied in part.
+    RevealBox(VerseLanguage.Hindi in data.languages) { SelectionContainer { HindiBox(verse.hindi, scale) } }
+    RevealBox(VerseLanguage.English in data.languages) { SelectionContainer { EnglishBox(verse.english, scale) } }
     if (verse.words.isNotEmpty()) Box(Modifier.padding(bottom = 16.dp)) { WordsBox(verse.words, scale, data.wordLanguage, onWordLanguage) }
     verse.takeaway?.let { Box(Modifier.padding(bottom = 16.dp)) { TakeawayBox(it, scale) } }
     ReflectionBox(verse.reflection, data.notes[verse.id].orEmpty(), scale, onSaveNote)

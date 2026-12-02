@@ -12,9 +12,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.GraphicsMode
 
 /** The widgets draw their text with the bundled fonts, so the font files must load and the text must fit its room. */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE) // real text measuring: the legacy shadows report one fixed line height
 class WidgetTextRenderTest {
     private val context = RuntimeEnvironment.getApplication()
 

@@ -7,10 +7,13 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 
 /**
- * Breakpoints from the design system:
- *  Compact  < 720dp   phones: floating bottom bar, content 440dp max
- *  Medium   720-1099  tablets / foldables: 104dp left rail, content 720dp max
- *  Expanded >= 1100   large tablets / desktop: two-column layouts, content 1080dp max
+ * The Material 3 / Android window size classes, measured on the app's own window (not the device):
+ *  Compact  < 600dp   phones, narrow desktop windows: floating bottom bar, content 440dp max
+ *  Medium   600-839   foldables, portrait tablets, half a laptop screen: 104dp left rail, content 720dp max
+ *  Expanded >= 840    landscape tablets, desktop windows: two-column layouts, content 1080dp max
+ *
+ * (Earlier versions switched at 720 and 1100dp, so an unfolded foldable or a laptop window of 1000dp got the phone
+ * layout or a single stretched column.)
  */
 enum class ScreenSize { Compact, Medium, Expanded }
 
@@ -22,8 +25,8 @@ fun rememberScreenSize(): ScreenSize {
     val widthPx = LocalWindowInfo.current.containerSize.width
     val widthDp = with(LocalDensity.current) { widthPx.toDp() }
     return when {
-        widthDp >= 1100.dp -> ScreenSize.Expanded
-        widthDp >= 720.dp -> ScreenSize.Medium
+        widthDp >= 840.dp -> ScreenSize.Expanded
+        widthDp >= 600.dp -> ScreenSize.Medium
         else -> ScreenSize.Compact
     }
 }

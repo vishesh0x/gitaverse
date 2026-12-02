@@ -17,6 +17,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import `in`.visheshraghuvanshi.gitaverse.ui.components.ContextMenuArea
+import `in`.visheshraghuvanshi.gitaverse.ui.components.verseMenuActions
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -166,7 +168,11 @@ private fun LazyListScope.resultItems(
         item(key = "verses-count") { CountLabel(result.verses.size, R.string.unit_verse, R.string.unit_verses) }
         items(result.verses.chunked(columns), key = { row -> "verse-row-${row.first().id}" }) { row ->
             Row(Modifier.fillMaxWidth().animateItem(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { VerseResultCard(it, query, { onOpenVerse(it.id) }, Modifier.weight(1f)) }
+                row.forEach { verse ->
+                    ContextMenuArea(verseMenuActions(verse, onOpen = { onOpenVerse(verse.id) }), Modifier.weight(1f)) {
+                        VerseResultCard(verse, query, { onOpenVerse(verse.id) })
+                    }
+                }
                 if (row.size < columns) repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }

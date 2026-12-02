@@ -63,7 +63,8 @@ fun ScreenContainer(
 ) {
     val layout = rememberScreenLayout()
     val insets = if (topInset) WindowInsets.safeDrawing else WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    // The scrollbar sits on the full-width box, so on a wide window it runs along the window edge, not the text.
+    Box(modifier.fillMaxSize().scrollbar(scrollState.scrollIndicatorState), contentAlignment = Alignment.TopCenter) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -101,7 +102,7 @@ fun LazyScreenContainer(
         top = (if (topInset) safe.calculateTopPadding() else 0.dp) + 8.dp,
         bottom = safe.calculateBottomPadding() + nav.calculateBottomPadding() + extraBottom + 8.dp,
     )
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    Box(modifier.fillMaxSize().scrollbar(state.scrollIndicatorState), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             state = state,
             modifier = Modifier.fillMaxHeight().widthIn(max = layout.maxWidth + layout.sidePadding * 2).fillMaxWidth(),

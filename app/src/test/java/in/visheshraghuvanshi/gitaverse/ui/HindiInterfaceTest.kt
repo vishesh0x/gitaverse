@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.ui
 
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import `in`.visheshraghuvanshi.gitaverse.feature.chapters.ChaptersScreen
@@ -49,7 +50,8 @@ class HindiInterfaceTest {
         rule.setContent {
             GitaVerseTheme { ChaptersScreen(onOpenChapter = {}, viewModel = ChaptersViewModel(FakeContentRepository(), FakeUserRepository())) }
         }
-        rule.waitForIdle()
+        // The list is built off the main thread (Dispatchers.Default), which waitForIdle does not wait for.
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("सभी").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("नाम या संख्या से खोजें").assertExists()
         rule.onNodeWithText("सभी").assertExists()
     }

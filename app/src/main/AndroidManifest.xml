@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Intentionally no INTERNET permission: GitaVerse is 100% offline. -->
 
@@ -8,6 +9,12 @@
 
     <!-- Works with a keyboard and no touch screen too (Chromebooks, desktop windows, a phone on a dock). -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <!-- Nothing here needs a phone, a camera or a fixed orientation: list the app for laptops, desktops and TV-less
+         large screens too. -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.landscape" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
 
     <application
         android:name=".GitaVerseApp"
@@ -18,13 +25,28 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
+        android:resizeableActivity="true"
         android:theme="@style/Theme.GitaVerse">
+
+        <!-- Desktop windowing (Googlebook, ChromeOS, connected displays): the launcher and taskbar may open a second
+             GitaVerse window ("New window"), e.g. to read one chapter while comparing another. -->
+        <property
+            android:name="android.window.PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI"
+            android:value="true" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:theme="@style/Theme.GitaVerse.Starting"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize"
+            android:resizeableActivity="true"
+            android:launchMode="standard">
+            <!-- Desktop windows open at a comfortable reading size and can shrink to phone width, never smaller. -->
+            <layout
+                android:defaultWidth="1100dp"
+                android:defaultHeight="760dp"
+                android:minWidth="360dp"
+                android:minHeight="480dp" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -44,6 +66,18 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_streak_info" />
         </receiver>
+
+        <!-- WorkManager starts on first use from GitaVerseApp (Configuration.Provider), not at process start. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
 
     </application>
 </manifest>

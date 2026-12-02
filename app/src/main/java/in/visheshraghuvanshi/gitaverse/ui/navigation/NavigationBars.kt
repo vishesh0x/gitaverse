@@ -284,9 +284,10 @@ private fun SearchButton(onClick: () -> Unit, size: androidx.compose.ui.unit.Dp)
         MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "fabCorner",
     )
+    val searchLabel = stringResource(R.string.nav_search_verses)
     Surface(
         onClick = onClick,
-        modifier = Modifier.size(size).semantics { contentDescription = context.getString(R.string.nav_search_verses) },
+        modifier = Modifier.size(size).semantics { contentDescription = searchLabel },
         shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
         color = MaterialTheme.colorScheme.primary,
         contentColor = MaterialTheme.colorScheme.onPrimary,

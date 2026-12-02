@@ -24,6 +24,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import `in`.visheshraghuvanshi.gitaverse.core.window.DeepLink
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -42,12 +44,24 @@ import `in`.visheshraghuvanshi.gitaverse.ui.components.LocalNavigationPadding
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun GitaVerseAppShell(modifier: Modifier = Modifier) {
+fun GitaVerseAppShell(modifier: Modifier = Modifier, deepLink: DeepLink? = null) {
     val navigationState = rememberNavigationState(
         startRoute = HomeRoute,
         topLevelRoutes = TopLevelDestination.entries.map { it.route }.toSet(),
     )
     val navigator = remember(navigationState) { Navigator(navigationState) }
+
+    // A window opened for a chapter or verse ("Open in new window") goes there once; after rotation or a resize the
+    // reader stays wherever they have moved to since.
+    var deepLinkHandled by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(deepLink) {
+        if (deepLink != null && !deepLinkHandled) {
+            deepLinkHandled = true
+            navigator.navigate(TopLevelDestination.Chapters)
+            navigator.openChapter(deepLink.chapter, replaceOpenChapter = true)
+            deepLink.verse?.let { navigator.navigate(ReaderRoute(deepLink.chapter, it)) }
+        }
+    }
 
     // The bar or rail shows only while a tab itself is on screen, not on the screens opened from it.
     val selected = TopLevelDestination.entries.firstOrNull { it.route == navigationState.topLevelRoute }

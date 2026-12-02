@@ -59,7 +59,10 @@ class AppContainer(context: Context) {
      */
     val legacyMigrationJob: Job by lazy {
         val migration = LegacyDataMigration(appContext, dataStoreUserRepository)
-        appScope.launch(Dispatchers.IO, start = CoroutineStart.LAZY) { migration.runIfNeeded() }
+        appScope.launch(Dispatchers.IO, start = CoroutineStart.LAZY) {
+            migration.runIfNeeded()
+            dataStoreUserRepository.renumberChapter13IfNeeded()
+        }
     }
 
     val widgetUpdater: WidgetUpdater by lazy {

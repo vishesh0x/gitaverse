@@ -23,6 +23,8 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import `in`.visheshraghuvanshi.gitaverse.ui.components.ContextMenuArea
+import `in`.visheshraghuvanshi.gitaverse.ui.components.verseMenuActions
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -155,7 +157,7 @@ private fun ListMode(
                 subtitle = chapter.englishName,
                 onNavigate = onBack,
                 trailing = {
-                    GitaIconButton(GitaIcons.Reader, context.getString(R.string.chapter_read_full_chapter), onRead, emphasis = true)
+                    GitaIconButton(GitaIcons.Reader, stringResource(R.string.chapter_read_full_chapter), onRead, emphasis = true)
                 },
             )
             LazyScreenContainer(state = listState, topInset = false, extraBottom = 96.dp, verticalSpacing = 12.dp) {
@@ -184,7 +186,9 @@ private fun ListMode(
                                 verse.id.verse == progress.resumeVerse -> VerseState.Current
                                 else -> VerseState.Upcoming
                             }
-                            VerseRow(verse, state, saved = verse.id in data.savedIds, onClick = { onOpenVerse(verse.id) }, modifier = Modifier.weight(1f))
+                            ContextMenuArea(verseMenuActions(verse, onOpen = { onOpenVerse(verse.id) }), Modifier.weight(1f)) {
+                                VerseRow(verse, state, saved = verse.id in data.savedIds, onClick = { onOpenVerse(verse.id) })
+                            }
                         }
                         if (row.size < columns) repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
@@ -220,7 +224,7 @@ private fun ReadingMode(
             onNavigate = onClose,
             navIcon = GitaIcons.Close,
             navDescription = stringResource(R.string.chapter_close_reader),
-            trailing = { GitaIconButton(GitaIcons.TextSize, context.getString(R.string.common_change_text_size), onTextSize) },
+            trailing = { GitaIconButton(GitaIcons.TextSize, stringResource(R.string.common_change_text_size), onTextSize) },
             below = { LanguageFilterRow(data.languages, onLanguages, Modifier.fillMaxWidth(), onLastSelectedBlocked = onBlocked) },
         )
         if (data.verses.isEmpty()) {

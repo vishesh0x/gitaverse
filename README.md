@@ -19,7 +19,7 @@
 
 ---
 
-**Version 2.0.1** (versionCode 5) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
+**Version 2.1.0** (versionCode 6) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
 
 Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Terms](https://gitaverse.visheshraghuvanshi.in/terms) · [Source code](https://github.com/vishesh0x/gitaverse) · Feedback: [mail@visheshraghuvanshi.in](mailto:mail@visheshraghuvanshi.in)
 
@@ -49,9 +49,18 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 - Material 3 Expressive design: springy buttons, tonal cards, large rounded shapes.
 - Light, dark or follow the system, with an optional pure-black AMOLED theme. GitaVerse palette or Material You colours.
 - Floating navigation pill; swipe it to change tab.
-- Phones, tablets and foldables, portrait and landscape. On wide landscape screens the chapter list sits beside the open chapter.
+- Phones, tablets, foldables and desktop windows, portrait and landscape. Layouts follow the Material window size classes (Compact under 600dp, Medium from 600dp with a side rail, Expanded from 840dp with two columns); on Expanded windows the chapter list sits beside the open chapter.
 - Predictive back gestures.
-- Full keyboard support: Tab/arrows and Enter/Space for every control, Ctrl+1 to Ctrl+4 switch tab, `/` or Ctrl+K opens search, Esc goes back, `?` lists all shortcuts. In the reader: N and P for next and previous verse, B to bookmark, T for text size.
+- Full keyboard support: Tab/arrows and Enter/Space for every control, Ctrl+1 to Ctrl+4 switch tab, `/` or Ctrl+K opens search, Esc or Alt+← goes back, `?` lists all shortcuts. In the reader: N/→/Page Down and P/←/Page Up for next and previous verse, B to bookmark, T for text size, Ctrl+C copies the verse. Anywhere: Ctrl+= / Ctrl+− / Ctrl+0 change the text size, Ctrl+N opens a new window, F11 toggles full screen.
+
+**Desktop (Googlebook, ChromeOS, connected displays)**
+- Resizable, multi-instance windows: opens at 1100×760dp, shrinks to 360dp wide, and the taskbar's "New window" works. Ctrl+N or "Open in new window" on any verse or chapter opens it beside the current one.
+- Right-click (or Shift+F10 / the Menu key) on a verse or chapter: Open, Open in new window, Copy verse, Share, and on Saved also Add to collection and Remove. The same actions are offered to screen readers.
+- Hand cursor and hover states on everything clickable; tooltips on icon-only buttons (hover, keyboard focus or long press).
+- Material scrollbars appear while a page scrolls with a wheel or trackpad.
+- Ctrl + scroll wheel (or trackpad pinch) zooms the reader text, like a browser.
+- Select and copy part of a translation with the mouse; drag the verse card into another app to drop its text.
+- Full screen with F11 (on Android 14+ a desktop window fills the display and returns to its old size; Esc leaves).
 
 **Home-screen widget** (Jetpack Glance)
 - Shows your streak and today's progress towards your goal, and redraws just after midnight.
@@ -87,6 +96,8 @@ content/
       sanskrit.json  transliteration.json  hindi.json  english.json  words.json  tags.json
     chapter_02/ ...
 ```
+
+Verses use the standard 700-verse numbering (chapter 13 has 34 verses; Arjuna's opening question is not counted as a verse). Version 2.1.0 moved chapter 13 to this numbering and moves each reader's saved verses, notes and progress along with it, once.
 
 One folder per chapter and one file per layer, each keyed by verse number, so a single translation is easy to edit or replace. Only `sanskrit.json` is required. `./gradlew test` checks the files (misnamed folders, verse numbers out of range, layers that skip a verse, chapter counts).
 
@@ -127,13 +138,14 @@ Layers depend inward only: `feature` and `ui` use `domain`; `data` implements `d
 You need Android Studio (a version that supports AGP 9.4) and a JDK. `gradle/gradle-daemon-jvm.properties` asks for JDK 25; the code itself targets Java 17.
 
 ```bash
-gradle :app:assembleDebug       # debug APK
-gradle :app:installDebug        # install on a connected device
-gradle test                     # unit and Robolectric tests
-gradle :app:assembleRelease     # release build (R8 + resource shrinking)
+./gradlew :app:assembleDebug       # debug APK
+./gradlew :app:installDebug        # install on a connected device
+./gradlew test                     # unit and Robolectric tests
+./gradlew :app:lintDebug           # Android lint
+./gradlew :app:assembleRelease     # release build (R8 + resource shrinking)
 ```
 
-The Gradle wrapper files (`gradlew`, `gradle/wrapper/gradle-wrapper.jar`) are not in the repository yet. Run `gradle wrapper --gradle-version 9.8.0` once, commit the result, and then you can use `./gradlew` instead of `gradle`.
+The Gradle wrapper is included, so `./gradlew` works out of the box (Gradle 9.8.0). The daemon needs a JDK 25 installed; if Gradle cannot download one, point it at yours with `-Dorg.gradle.java.installations.paths=/path/to/jdk-25`.
 
 Judge speed on a **release** build; Compose is much slower in debug.
 
@@ -154,8 +166,8 @@ For release signing, create `keystore.properties` next to `settings.gradle.kts` 
 
 1. Set `WEBSITE_URL` in `AppInfo.kt` if you want a website button, and make sure `USE_SAMPLE_USER_DATA` is `false`.
 2. Check the licence details of the translators whose work appears in the Ved Vyas Foundation data, and keep that proof.
-3. Create a signing key, build with `gradle :app:bundleRelease`, and raise `versionCode` above the one on Google Play.
-4. Test the **release** build on a phone and a tablet in light, dark and Material You, including the reminder, a chapter opened from a notification, and killing the app from recents then reopening it (also after locking and unlocking the screen).
+3. Create a signing key, build with `./gradlew :app:bundleRelease`, and raise `versionCode` above the one on Google Play.
+4. Test the **release** build on a phone, a tablet and a desktop window (Android Studio's "Desktop" emulator or a Googlebook/Chromebook: resize the window, open a second one, right-click, keyboard only, Ctrl+scroll) in light, dark and Material You, including the reminder, a chapter opened from a notification, and killing the app from recents then reopening it (also after locking and unlocking the screen).
 5. In Play Console: fill in the Data safety form (the app collects and shares nothing), add the privacy policy URL, and complete the content rating and target audience forms.
 6. Replace screenshots with real captures of the Home, Reader, Chapters, Saved, Search, Me, welcome tour, dark theme, a tablet and the widget.
 

@@ -1,12 +1,20 @@
 package `in`.visheshraghuvanshi.gitaverse
 
 import android.app.Application
+import androidx.work.Configuration
 import `in`.visheshraghuvanshi.gitaverse.core.di.AppContainer
 import `in`.visheshraghuvanshi.gitaverse.core.reminder.NotificationHelper
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.AppFonts
 import `in`.visheshraghuvanshi.gitaverse.widget.MidnightWidgetRefresh
 
-class GitaVerseApp : Application() {
+/**
+ * Also gives WorkManager its configuration, so it starts on first use instead of from a startup provider. That keeps
+ * cold start a little lighter and means WorkManager is always ready when [onCreate] schedules the midnight refresh.
+ */
+class GitaVerseApp : Application(), Configuration.Provider {
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder().build()
+
     lateinit var container: AppContainer
         private set
 
