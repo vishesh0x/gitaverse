@@ -502,7 +502,7 @@
       {
         "sanskrit": "जीवलोके",
         "meaning": "in the world of life",
-        "meaningHi": "इस देह में"
+        "meaningHi": "जीवलोक (संसार) में"
       },
       {
         "sanskrit": "जीवभूतः",
@@ -963,8 +963,8 @@
       },
       {
         "sanskrit": "रसात्मकः",
-        "meaning": "watery",
-        "meaningHi": "रसस्वरूप"
+        "meaning": "of the nature of sap (nectar)",
+        "meaningHi": "रसस्वरूप (अमृतमय)"
       }
     ],
     "14": [
@@ -1283,7 +1283,7 @@
       },
       {
         "sanskrit": "अतीतः",
-        "meaning": "transcend",
+        "meaning": "beyond",
         "meaningHi": "अतीत हूँ"
       },
       {
