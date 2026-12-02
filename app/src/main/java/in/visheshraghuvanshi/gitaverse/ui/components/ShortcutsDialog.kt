@@ -45,6 +45,7 @@ fun ShortcutsDialog(onDismiss: () -> Unit) {
                 ShortcutRow(R.string.shortcuts_zoom, R.string.shortcuts_zoom_keys)
                 SectionLabel(R.string.shortcuts_window)
                 ShortcutRow(R.string.shortcuts_new_window, R.string.shortcuts_new_window_keys)
+                ShortcutRow(R.string.shortcuts_print, R.string.shortcuts_print_keys)
                 ShortcutRow(R.string.shortcuts_full_screen, R.string.shortcuts_full_screen_keys)
                 ShortcutRow(R.string.shortcuts_context_menu, R.string.shortcuts_context_menu_keys)
             }

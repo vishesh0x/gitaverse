@@ -63,7 +63,7 @@
     <string name="common_tap_any_word_to_see">Tap any word to see its meaning.</string>
 
     <!-- Chapter -->
-    <string name="chapter_min">~%1$s min</string>
+    <string name="chapter_min">~%1$s\u00A0min</string>
     <string name="chapter_read">%1$s read</string>
     <string name="chapter_text" translatable="false">%1$s …</string>
     <string name="chapter_saved_2">Saved</string>
@@ -87,7 +87,7 @@
     <string name="chapters_keep_going">%1$s · keep going</string>
     <string name="chapters_keep_going_2">%1$s · keep going, %2$s</string>
     <string name="chapters_completed_verses">Completed · %1$s verses</string>
-    <string name="chapters_of_read_verses">%1$s of %2$s read · %3$s verses</string>
+    <string name="chapters_of_read_verses">%1$s of %2$s read</string>
     <string name="chapters_completed">Completed</string>
     <string name="chapters_not_started">Not started</string>
     <string name="chapters_verses">अध्याय · %1$s verses</string>
@@ -107,7 +107,7 @@
     <string name="home_verse_of_the_day">Verse of the Day</string>
     <string name="home_share_verse">Share verse</string>
     <string name="home_show_another_verse">Show another verse</string>
-    <string name="home_verse_of_min_left">Verse %1$s of %2$s · %3$s min left</string>
+    <string name="home_verse_of_min_left">Verse %1$s of %2$s · %3$s\u00A0min left</string>
     <string name="home_continue_reading">Continue reading</string>
     <string name="home_how_are_you_feeling">How are you feeling?</string>
     <string name="home_chapters">%1$s Chapters</string>
@@ -132,7 +132,7 @@
     <string name="me_remove_name">Remove name</string>
     <string name="me_save">Save</string>
     <string name="me_reading_goal">Reading goal</string>
-    <string name="me_a_day_min">%1$s %2$s a day · ~%3$s min</string>
+    <string name="me_a_day_min">%1$s %2$s a day · ~%3$s\u00A0min</string>
     <string name="me_fewer_verses_per_day">Fewer verses per day</string>
     <string name="me_daily_reminder">Daily reminder</string>
     <string name="me_off">Off</string>
@@ -220,7 +220,7 @@
     <string name="reader_previous_verse">Previous verse</string>
     <string name="reader_of">of %1$s</string>
     <string name="reader_next_verse">Next verse</string>
-    <string name="reader_last_in_preview">Last in preview</string>
+    <string name="reader_last_verse">Last verse</string>
     <string name="reader_chapter">Chapter %1$s · %2$s</string>
     <string name="reader_removed_from_saved">Removed from Saved</string>
     <string name="reader_added_to_saved">Added to Saved</string>
@@ -494,4 +494,9 @@
     <string name="backup_unlock_message">Type the password that was chosen when the backup was made.</string>
     <string name="backup_unlock">Open</string>
     <string name="backup_wrong_password">That password does not open this backup</string>
+    <string name="pane_hide_list">Hide chapter list</string>
+    <string name="pane_show_list">Show chapter list</string>
+    <string name="chapter_print">Print or save as PDF</string>
+    <string name="shortcuts_print">Print a chapter or save it as PDF</string>
+    <string name="shortcuts_print_keys" translatable="false">Ctrl+P</string>
 </resources>

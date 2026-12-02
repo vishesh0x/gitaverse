@@ -1,0 +1,4 @@
+<resources>
+    <!-- Android 8.0: light navigation icons only, so a dim scrim keeps them readable over light screens. -->
+    <color name="gv_nav_scrim">#801B1B1B</color>
+</resources>

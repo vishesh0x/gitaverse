@@ -275,7 +275,7 @@ fun ReaderDock(
                 interactionSource = nextSource,
             ) {
                 Row(Modifier.alphaIf(!hasNext).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (hasNext) stringResource(R.string.reader_next_verse) else stringResource(R.string.reader_last_in_preview), style = MaterialTheme.typography.titleMedium)
+                    Text(if (hasNext) stringResource(R.string.reader_next_verse) else stringResource(R.string.reader_last_verse), style = MaterialTheme.typography.titleMedium)
                     if (hasNext) Icon(GitaIcons.ArrowForward, null, Modifier.padding(start = 8.dp).size(20.dp))
                 }
             }

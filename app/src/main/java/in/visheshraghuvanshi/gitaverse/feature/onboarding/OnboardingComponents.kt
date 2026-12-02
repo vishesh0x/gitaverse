@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.onboarding
 
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -56,10 +58,20 @@ import `in`.visheshraghuvanshi.gitaverse.R
 @Composable
 fun WelcomeArt(glyph: String, modifier: Modifier = Modifier, height: Dp = 240.dp, glyphSize: Int = 104) {
     val scheme = MaterialTheme.colorScheme
-    Box(modifier.fillMaxWidth().height(height), contentAlignment = Alignment.Center) {
-        Blob(height * 0.9f, scheme.primaryContainer, 14_000, reverse = false)
-        Blob(height * 0.7f, scheme.secondaryContainer, 20_000, reverse = true, Modifier.offset(x = height * 0.28f))
-        Text(glyph, style = MaterialTheme.typography.displayLarge.copy(fontFamily = DevanagariFont, fontSize = glyphSize.sp, lineHeight = glyphSize.sp, fontWeight = FontWeight.Bold), color = scheme.primary)
+    // A short window (a laptop in landscape, a phone on its side, a small desktop window) keeps the art small, so
+    // the step's choices are on screen without scrolling.
+    val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val scale = when {
+        windowHeight < 640.dp -> 0.5f
+        windowHeight < 900.dp -> 0.65f
+        else -> 1f
+    }
+    val artHeight = height * scale
+    val artGlyph = (glyphSize * scale).toInt()
+    Box(modifier.fillMaxWidth().height(artHeight), contentAlignment = Alignment.Center) {
+        Blob(artHeight * 0.9f, scheme.primaryContainer, 14_000, reverse = false)
+        Blob(artHeight * 0.7f, scheme.secondaryContainer, 20_000, reverse = true, Modifier.offset(x = artHeight * 0.28f))
+        Text(glyph, style = MaterialTheme.typography.displayLarge.copy(fontFamily = DevanagariFont, fontSize = artGlyph.sp, lineHeight = artGlyph.sp, fontWeight = FontWeight.Bold), color = scheme.primary)
         SineWave(scheme.primary.copy(alpha = 0.55f), Modifier.align(Alignment.BottomCenter).fillMaxWidth(0.7f).height(28.dp))
     }
 }

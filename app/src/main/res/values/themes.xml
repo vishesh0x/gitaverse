@@ -1,6 +1,11 @@
 <resources>
     <style name="Theme.GitaVerse" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/gv_bg</item>
+        <!-- The app draws edge to edge (MainActivity). Android 15+ ignores these; older versions need see-through
+             bars set here, so the app never calls the deprecated Window.setStatusBarColor/setNavigationBarColor. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <!-- Android 8.0 cannot draw dark navigation icons, so it keeps a dim scrim behind light ones. -->
+        <item name="android:navigationBarColor">@color/gv_nav_scrim</item>
     </style>
 
     <!-- Shown by the system while the app starts; core-splashscreen switches to Theme.GitaVerse afterwards. -->

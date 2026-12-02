@@ -22,6 +22,11 @@ class ShortcutKeysTest {
         assertEquals(AppShortcut.GoMe, key(KeyEvent.KEYCODE_4, ctrl = true))
     }
 
+    @Test fun ctrlPPrintsButPAloneIsStillThePreviousVerse() {
+        assertEquals(AppShortcut.Print, key(KeyEvent.KEYCODE_P, ctrl = true))
+        assertEquals(AppShortcut.PreviousVerse, key(KeyEvent.KEYCODE_P))
+    }
+
     @Test fun slashSearchesAndQuestionMarkShowsHelp() {
         assertEquals(AppShortcut.Search, key(KeyEvent.KEYCODE_SLASH))
         assertEquals(AppShortcut.Help, key(KeyEvent.KEYCODE_SLASH, shift = true))

@@ -24,9 +24,7 @@ import `in`.visheshraghuvanshi.gitaverse.core.locale.LocalAppLanguage
 import `in`.visheshraghuvanshi.gitaverse.core.locale.ActivityAppLanguage
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -58,7 +56,12 @@ class MainActivity : ComponentActivity() {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         // Edge-to-edge from the very first frame; the effect below then matches bar icons to the chosen theme.
-        enableEdgeToEdge()
+        // Done by hand rather than with enableEdgeToEdge(): that helper still calls Window.setStatusBarColor and
+        // friends (deprecated in Android 15) for older phones. The transparent bars for those phones come from the
+        // theme instead (themes.xml), and Android 15+ is edge-to-edge anyway.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val systemDarkAtStart = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        setBarIcons(dark = systemDarkAtStart)
 
         // Shortcuts that work on every screen and need the activity or the saved settings. Screens register first
         // with a higher priority (the reader shows the new text size, for example), so this is only the fallback.
@@ -87,29 +90,33 @@ class MainActivity : ComponentActivity() {
 
         var ready = false
         splash.setKeepOnScreenCondition { !ready }
-        splash.setOnExitAnimationListener { provider ->
-            // The splash must always go, or it can stay over the app after a long time in the background. The fade-out
-            // removes it when it ends, but an animation can be cancelled (window replaced, animations off, view
-            // detached) and then its end action never runs. So it is also removed shortly after the fade should end.
-            var removed = false
-            val remove = {
-                if (!removed) {
-                    removed = true
-                    try { provider.remove() } catch (_: Exception) {}
+        // The zoom-and-fade exit uses the platform splash screen (Android 12+). The compat library's exit listener
+        // resets the bar colours with Window.setStatusBarColor, which Android 15 deprecates; older phones simply
+        // drop the splash when the app is ready.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            splashScreen.setOnExitAnimationListener { view ->
+                // The splash must always go, or it can stay over the app after a long time in the background. The
+                // fade-out removes it when it ends, but an animation can be cancelled (window replaced, animations
+                // off, view detached) and then its end action never runs. So it is also removed shortly after.
+                var removed = false
+                val remove = {
+                    if (!removed) {
+                        removed = true
+                        try { view.remove() } catch (_: Exception) {}
+                    }
                 }
-            }
-            window.decorView.postDelayed({ remove() }, SPLASH_FADE_MS + 200)
-            // The system can hand over a splash with no icon (e.g. when the app is restored after Android killed it).
-            // Reading iconView then throws a NullPointerException, which used to crash the app. The zoom is only
-            // decoration, so skip it if it fails.
-            try {
-                provider.iconView.animate().scaleX(1.25f).scaleY(1.25f).setDuration(SPLASH_FADE_MS).start()
-            } catch (_: Exception) {
-            }
-            try {
-                provider.view.animate().alpha(0f).setDuration(SPLASH_FADE_MS).withEndAction { remove() }.start()
-            } catch (_: Exception) {
-                remove()
+                window.decorView.postDelayed({ remove() }, SPLASH_FADE_MS + 200)
+                // The system can hand over a splash with no icon (e.g. when the app is restored after Android killed
+                // it). The zoom is only decoration, so skip it then.
+                try {
+                    view.iconView?.animate()?.scaleX(1.25f)?.scaleY(1.25f)?.setDuration(SPLASH_FADE_MS)?.start()
+                } catch (_: Exception) {
+                }
+                try {
+                    view.animate().alpha(0f).setDuration(SPLASH_FADE_MS).withEndAction { remove() }.start()
+                } catch (_: Exception) {
+                    remove()
+                }
             }
         }
 
@@ -139,10 +146,7 @@ class MainActivity : ComponentActivity() {
                 DisposableEffect(dark, amoled) {
                     // The window colour shows behind screen transitions, so it follows the AMOLED switch too.
                     window.setBackgroundDrawable(ColorDrawable(windowBackground(dark, amoled)))
-                    enableEdgeToEdge(
-                        statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
-                        navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
-                    )
+                    setBarIcons(dark)
                     onDispose {}
                 }
 
@@ -153,6 +157,14 @@ class MainActivity : ComponentActivity() {
                 }
             }
             ready = true
+        }
+    }
+
+    /** Dark icons on a light theme and light icons on a dark one, whatever the phone itself is set to. */
+    private fun setBarIcons(dark: Boolean) {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
         }
     }
 

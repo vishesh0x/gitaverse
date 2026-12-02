@@ -114,7 +114,7 @@ fun ChapterCard(
     val goLabel = item.actionLabel()
     val meta = when (item.status) {
         ChapterStatus.Completed -> stringResource(R.string.chapters_completed_verses, chapter.verseCount)
-        ChapterStatus.Reading -> stringResource(R.string.chapters_of_read_verses, item.versesRead, chapter.verseCount, chapter.verseCount)
+        ChapterStatus.Reading -> stringResource(R.string.chapters_of_read_verses, item.versesRead, chapter.verseCount)
         ChapterStatus.NotStarted -> stringResource(R.string.common_verses, chapter.verseCount)
     }
     val expandedState = stringResource(if (expanded) R.string.common_expanded else R.string.common_collapsed)
@@ -151,7 +151,9 @@ fun ChapterCard(
 @Composable
 private fun StatusButton(done: Boolean, expanded: Boolean) {
     val motion = MaterialTheme.motionScheme
-    val rotation by animateFloatAsState(if (expanded && !done) 90f else 0f, motion.defaultSpatialSpec(), label = "chevron")
+    // Tapping the card opens or closes it (it does not navigate), so the chevron points down when closed and up
+    // when open, like any other expandable row.
+    val rotation by animateFloatAsState(if (done) 0f else if (expanded) -90f else 90f, motion.defaultSpatialSpec(), label = "chevron")
     val corner by animateDpAsState(if (expanded) 12.dp else 20.dp, motion.defaultSpatialSpec(), label = "statusCorner")
     Surface(
         Modifier.size(40.dp),
