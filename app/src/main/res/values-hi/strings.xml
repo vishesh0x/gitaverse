@@ -422,4 +422,10 @@
     <string name="share_as_text">पाठ के रूप में साझा करें</string>
     <string name="share_as_image">चित्र के रूप में साझा करें</string>
     <string name="share_image_failed">चित्र नहीं बन सका</string>
+    <string name="widget_votd_label">आज का श्लोक</string>
+    <string name="widget_votd_description">भगवद्गीता का आज का श्लोक, आपकी चुनी भाषाओं में।</string>
+    <string name="widget_votd_title">आज का श्लोक</string>
+    <string name="widget_votd_title_with_ref">आज का श्लोक · %1$s</string>
+    <string name="widget_votd_open_app">आज का श्लोक देखने के लिए GitaVerse खोलें।</string>
+    <string name="widget_preview_votd_title">आज का श्लोक · 2.47</string>
 </resources>

@@ -66,7 +66,7 @@ class AppContainer(context: Context) {
     }
 
     val widgetUpdater: WidgetUpdater by lazy {
-        WidgetUpdater(appContext, userRepository.settings, userRepository.progress)
+        WidgetUpdater(appContext, userRepository.settings, userRepository.progress, userRepository.verseOfTheDayOverride)
     }
 
     val reminderScheduler: ReminderScheduler by lazy { ReminderScheduler(appContext) }

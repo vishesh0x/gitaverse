@@ -475,4 +475,11 @@
     <string name="share_as_text">Share as text</string>
     <string name="share_as_image">Share as image</string>
     <string name="share_image_failed">Could not make the picture</string>
+    <string name="widget_votd_label">Verse of the day</string>
+    <string name="widget_votd_description">Today\'s verse from the Bhagavad Gita, in your languages.</string>
+    <string name="widget_votd_title">Verse of the day</string>
+    <string name="widget_votd_title_with_ref">Verse of the day · %1$s</string>
+    <string name="widget_votd_open_app">Open GitaVerse to see today\'s verse.</string>
+    <string name="widget_preview_votd_title">Verse of the day · 2.47</string>
+    <string name="widget_preview_votd_verse" translatable="false">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</string>
 </resources>

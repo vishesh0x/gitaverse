@@ -14,18 +14,20 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 
 /**
- * Keeps the home-screen widget current: whenever the reader's settings or progress change, it is redrawn if it is
- * actually placed. Nothing runs when it is not on a home screen.
+ * Keeps the home-screen widgets current: whenever the reader's settings, progress or verse-of-the-day pick change,
+ * the widgets that are actually placed are redrawn. Nothing runs when none is on a home screen.
  */
 class WidgetUpdater(
     private val context: Context,
     private val settings: Flow<UserSettings>,
     private val progress: Flow<ReadingProgress>,
+    /** The verse picked with "Show another verse", so the Verse of the day widget follows it. */
+    private val verseOfTheDayPick: Flow<Any?>,
 ) {
     @OptIn(FlowPreview::class)
     fun start(scope: CoroutineScope) {
         scope.launch {
-            combine(settings, progress) { s, p -> s to p }
+            combine(settings, progress, verseOfTheDayPick) { s, p, v -> Triple(s, p, v) }
                 .debounce(600) // a burst of changes (reading a verse changes progress twice) redraws once
                 .collect { refreshAllWidgets(context) }
         }
@@ -33,7 +35,7 @@ class WidgetUpdater(
 
 }
 
-/** Redraws the widget if it is actually placed on a home screen. */
+/** Redraws the widgets that are actually placed on a home screen. */
 suspend fun refreshAllWidgets(context: Context) {
     val manager = GlanceAppWidgetManager(context)
     suspend fun <W : GlanceAppWidget> update(widget: W) {
@@ -48,4 +50,5 @@ suspend fun refreshAllWidgets(context: Context) {
         }
     }
     update(StreakGoalWidget())
+    update(VerseOfTheDayWidget())
 }
