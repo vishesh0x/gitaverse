@@ -36,8 +36,9 @@ val LocalAppLanguage = staticCompositionLocalOf<AppLanguageController> { InMemor
 
 /**
  * The real switch. On Android 13+ the system keeps the app's language (the same setting as Settings > Apps > GitaVerse >
- * Language) and restarts the screen by itself. Older phones have no such setting, so the choice is saved here and applied
- * in [wrap] when the activity starts; the screen is restarted to pick it up.
+ * Language) and restarts the screen by itself; if a screen ever misses that restart, the next tap restarts it here.
+ * Older phones have no such setting, so the choice is saved here; the screen is restarted to pick it up. Either way
+ * [wrap] applies the saved language when the activity starts.
  */
 class ActivityAppLanguage(private val activity: Activity) : AppLanguageController {
     override val current: String get() = AppLanguages.of(activity.resources.configuration)
@@ -45,7 +46,17 @@ class ActivityAppLanguage(private val activity: Activity) : AppLanguageControlle
     override fun set(tag: String) {
         if (tag == current || tag !in AppLanguages.all) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            activity.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags(tag)
+            val localeManager = activity.getSystemService(LocaleManager::class.java)
+            val requested = LocaleList.forLanguageTags(tag)
+            if (localeManager.applicationLocales == requested) {
+                // The system already has this language saved, but this screen is still showing the other one: it missed
+                // the restart (for example the change arrived while the app sat in the background). Setting the same
+                // value again would do nothing, which is how the language button used to seem stuck. Restart it now;
+                // [wrap] makes sure the new screen uses the saved language.
+                activity.recreate()
+            } else {
+                localeManager.applicationLocales = requested
+            }
         } else {
             prefs(activity).edit { putString(KEY, tag) }
             activity.recreate()
@@ -58,13 +69,27 @@ class ActivityAppLanguage(private val activity: Activity) : AppLanguageControlle
 
         private fun prefs(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-        /** Use from `attachBaseContext`. On Android 13+ the system already applies the language, so nothing changes there. */
+        /**
+         * Use from `attachBaseContext`. Gives the screen the language the reader chose: on Android 13+ the one the
+         * system keeps for the app (normally already applied, this only covers a screen that started with a stale
+         * configuration), on older phones the one saved here.
+         */
         fun wrap(base: Context): Context {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
-            val tag = prefs(base).getString(KEY, null)?.takeIf { it in AppLanguages.all } ?: return base
+            val tag = savedTag(base) ?: return base
+            if (base.resources.configuration.locales[0].language == tag) return base
             val configuration = Configuration(base.resources.configuration)
             configuration.setLocale(Locale.forLanguageTag(tag))
             return base.createConfigurationContext(configuration)
+        }
+
+        private fun savedTag(context: Context): String? {
+            val tag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.getSystemService(LocaleManager::class.java)?.applicationLocales
+                    ?.takeIf { !it.isEmpty }?.get(0)?.language
+            } else {
+                prefs(context).getString(KEY, null)
+            }
+            return tag?.takeIf { it in AppLanguages.all }
         }
     }
 }
