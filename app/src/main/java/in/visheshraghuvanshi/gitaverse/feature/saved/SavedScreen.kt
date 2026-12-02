@@ -124,12 +124,15 @@ private fun SavedContent(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
                         )
-                        GitaSearchField(text, { text = it; viewModel.setQuery(it) }, stringResource(R.string.saved_search_verses_notes_words))
+                        if (data.totalCount > 0) GitaSearchField(text, { text = it; viewModel.setQuery(it) }, stringResource(R.string.saved_search_verses_notes_words))
                     }
                 }
             }
 
-            item(key = "collections") {
+            // With nothing saved yet, collections, filters and sorting have nothing to act on: the empty state below
+            // comes straight after the title, where it can be seen, instead of under a row of zeros.
+            val hasSaved = data.totalCount > 0
+            if (hasSaved) item(key = "collections") {
                 Column(Modifier.padding(top = 16.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
                         Text(stringResource(R.string.saved_collections), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.asHeading())
@@ -151,13 +154,13 @@ private fun SavedContent(
                 }
             }
 
-            item(key = "list-header") {
+            if (hasSaved) item(key = "list-header") {
                 Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.saved_your_verses), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.asHeading())
                     SortButton(if (data.sort == SavedSort.Recent) stringResource(R.string.common_recent) else stringResource(R.string.saved_chapter), viewModel::toggleSort)
                 }
             }
-            item(key = "filters") {
+            if (hasSaved) item(key = "filters") {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SingleChoiceChips(data.filterOptions, data.filter, { filterLabel(it) }, viewModel::setFilter)
                     LanguageFilterRow(

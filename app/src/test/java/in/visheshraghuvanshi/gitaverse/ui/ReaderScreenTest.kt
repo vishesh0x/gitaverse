@@ -62,7 +62,7 @@ class ReaderScreenTest {
 
     @Test fun theLastVerseSaysItIsTheLastAndCannotGoOn() {
         show(verse = 3)
-        rule.onNodeWithText("Last in preview").assertExists()
+        rule.onNodeWithText("Last verse").assertExists()
         rule.onNodeWithText("Next verse").assertDoesNotExist()
     }
 

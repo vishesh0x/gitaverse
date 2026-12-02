@@ -53,7 +53,7 @@
     <string name="common_text_size">अक्षर का आकार %1$d%%</string>
     <string name="common_you_have_the_right_to">आपका अधिकार केवल कर्म करने में है, उसके फलों में नहीं।</string>
     <string name="common_tap_any_word_to_see">किसी भी शब्द पर टैप करके उसका अर्थ देखें।</string>
-    <string name="chapter_min">~%1$s मिनट</string>
+    <string name="chapter_min">~%1$s\u00A0मिनट</string>
     <string name="chapter_read">%1$s पढ़े</string>
     <string name="chapter_saved_2">सहेजा गया</string>
     <string name="chapter_more_verses_appear_here_in">पूरे ऐप में यहाँ %1$s श्लोक और दिखेंगे</string>
@@ -90,7 +90,7 @@
     <string name="home_verse_of_the_day">आज का श्लोक</string>
     <string name="home_share_verse">श्लोक साझा करें</string>
     <string name="home_show_another_verse">दूसरा श्लोक दिखाएँ</string>
-    <string name="home_verse_of_min_left">श्लोक %1$s / %2$s · %3$s मिनट शेष</string>
+    <string name="home_verse_of_min_left">श्लोक %1$s / %2$s · %3$s\u00A0मिनट शेष</string>
     <string name="home_continue_reading">पढ़ना जारी रखें</string>
     <string name="home_how_are_you_feeling">आप कैसा अनुभव कर रहे हैं?</string>
     <string name="home_chapters">%1$s अध्याय</string>
@@ -112,7 +112,7 @@
     <string name="me_remove_name">नाम हटाएँ</string>
     <string name="me_save">सहेजें</string>
     <string name="me_reading_goal">पढ़ने का लक्ष्य</string>
-    <string name="me_a_day_min">%1$s %2$s प्रतिदिन · ~%3$s मिनट</string>
+    <string name="me_a_day_min">%1$s %2$s प्रतिदिन · ~%3$s\u00A0मिनट</string>
     <string name="me_fewer_verses_per_day">रोज़ कम श्लोक</string>
     <string name="me_daily_reminder">रोज़ याद दिलाएँ</string>
     <string name="me_off">बंद</string>
@@ -195,7 +195,7 @@
     <string name="reader_previous_verse">पिछला श्लोक</string>
     <string name="reader_of">कुल %1$s</string>
     <string name="reader_next_verse">अगला श्लोक</string>
-    <string name="reader_last_in_preview">पूर्वावलोकन में अंतिम</string>
+    <string name="reader_last_verse">अंतिम श्लोक</string>
     <string name="reader_chapter">अध्याय %1$s · %2$s</string>
     <string name="reader_removed_from_saved">सहेजे हुए से हटाया गया</string>
     <string name="reader_added_to_saved">सहेजे हुए में जोड़ा गया</string>

@@ -54,7 +54,8 @@ fun TopicTile(topic: Topic, onClick: () -> Unit, modifier: Modifier = Modifier) 
     SurfaceCard(onClick = onClick, modifier = modifier, contentPadding = PaddingValues(20.dp)) {
         Column(Modifier.heightIn(min = 56.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Text(topic.title(isHindiInterface()), style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp), color = MaterialTheme.colorScheme.primary)
-            Text(topic.subtitle(isHindiInterface()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
+            // Two lines whatever the text, so the tiles in a row are the same height.
+            Text(topic.subtitle(isHindiInterface()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, minLines = 2, modifier = Modifier.padding(top = 12.dp))
         }
     }
 }
