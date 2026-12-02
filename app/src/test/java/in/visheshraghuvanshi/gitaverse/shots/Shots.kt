@@ -83,6 +83,57 @@ abstract class ShotsBase(private val tag: String) {
     }
 }
 
+/**
+ * Store-listing pictures for Chromebooks and desktops (Play: 16:9, 1920x1080). A reader part-way through the Gita,
+ * with a few saved verses and a note, so no screen is empty.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w1280dp-h720dp-land-hdpi")
+class ListingShots {
+    @get:Rule val rule = createEmptyComposeRule()
+    private val app get() = ApplicationProvider.getApplicationContext<GitaVerseApp>()
+    private val dir = File(System.getenv("SHOTS_DIR") ?: "/tmp/shots").apply { mkdirs() }
+    private fun idle(ms: Long) = repeat((ms / 100).toInt()) {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100)); Thread.sleep(40)
+    }
+    private fun shot(name: String) {
+        idle(500)
+        runCatching { rule.waitUntil(20_000) { rule.onAllNodesWithContentDescription(LOADING, substring = true).fetchSemanticsNodes().isEmpty() } }
+        idle(1500); rule.waitForIdle()
+        val bmp = rule.onRoot().captureToImage().asAndroidBitmap()
+        File(dir, "listing-$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+    private fun click(desc: String? = null, text: String? = null) {
+        rule.waitUntil(15_000) {
+            (if (desc != null) rule.onAllNodesWithContentDescription(desc) else rule.onAllNodesWithText(text!!, substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
+        val n = (if (desc != null) rule.onAllNodesWithContentDescription(desc) else rule.onAllNodesWithText(text!!, substring = true))[0]
+        runCatching { n.performScrollTo() }; idle(600); n.performClick()
+    }
+
+    @Test fun listing() {
+        assumeTrue(System.getenv("SHOTS") != null)
+        val user = app.container.userRepository
+        runBlocking {
+            user.completeOnboarding("Arjun", setOf(VerseLanguage.Sanskrit, VerseLanguage.Hindi, VerseLanguage.English), false, 5)
+            (1..47).forEach { user.markVerseRead(`in`.visheshraghuvanshi.gitaverse.domain.model.VerseId(1, it)) }
+            (1..20).forEach { user.markVerseRead(`in`.visheshraghuvanshi.gitaverse.domain.model.VerseId(2, it)) }
+            listOf(2 to 47, 2 to 14, 6 to 5, 18 to 66, 4 to 7).forEach { (c, v) -> user.toggleSaved(`in`.visheshraghuvanshi.gitaverse.domain.model.VerseId(c, v)) }
+            user.setNote(`in`.visheshraghuvanshi.gitaverse.domain.model.VerseId(2, 47), "Do the work well and let the result go.")
+        }
+        val sc = ActivityScenario.launch(MainActivity::class.java); idle(2000)
+        shot("1-home")
+        click(desc = "Read"); shot("2-chapters")
+        click(text = "Path of Knowledge"); click(text = "Continue"); shot("3-chapter")
+        click(text = "Sanjaya said"); shot("4-reader")
+        sc.onActivity { it.onBackPressedDispatcher.onBackPressed() }; idle(800)
+        sc.onActivity { it.onBackPressedDispatcher.onBackPressed() }; idle(800)
+        click(desc = "Saved"); shot("5-saved")
+        click(desc = "Me"); shot("6-me")
+    }
+}
+
 @Config(qualifiers = "w411dp-h891dp-xxhdpi") class ShotsPhoneLight : ShotsBase("phone-light")
 @Config(qualifiers = "w411dp-h891dp-night-xxhdpi") class ShotsPhoneDark : ShotsBase("phone-dark")
 @Config(qualifiers = "w1280dp-h800dp-land-mdpi") class ShotsDesktop : ShotsBase("desktop")
