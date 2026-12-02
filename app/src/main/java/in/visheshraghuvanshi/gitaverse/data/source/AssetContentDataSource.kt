@@ -64,7 +64,10 @@ class AssetContentDataSource(
 
     /** Chapter numbers that have a verse folder with a sanskrit.json. */
     suspend fun chaptersWithVerses(): List<Int> = withContext(Dispatchers.IO) {
+        // A device lists the folder names; some asset managers (Robolectric's) list the files inside them instead.
         context.assets.list("content/verses").orEmpty()
+            .map { it.substringBefore('/') }
+            .distinct()
             .mapNotNull { name ->
                 val n = Regex("""chapter_(\d+)""").matchEntire(name)?.groupValues?.get(1)?.toInt() ?: return@mapNotNull null
                 n.takeIf { "sanskrit.json" in context.assets.list("content/verses/$name").orEmpty() }
