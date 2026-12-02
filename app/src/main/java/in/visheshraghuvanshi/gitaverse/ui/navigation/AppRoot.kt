@@ -11,15 +11,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import `in`.visheshraghuvanshi.gitaverse.core.window.DeepLink
 import `in`.visheshraghuvanshi.gitaverse.feature.onboarding.OnboardingScreen
 
 /**
  * Chooses between the welcome tour and the app. Finishing the tour (or replaying it from Me) flips
  * [onboardingDone] and the two cross-fade, so the reader is never dropped abruptly into a new screen.
+ * [deepLink] is the chapter or verse a new window was opened for (see AppWindows).
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun AppRoot(onboardingDone: Boolean) {
+fun AppRoot(onboardingDone: Boolean, deepLink: DeepLink? = null) {
     val motion = MaterialTheme.motionScheme
     // Text with no explicit colour uses LocalContentColor, which defaults to BLACK outside a Surface.
     // One Surface at the root gives every screen the theme's "on background" colour in light, dark and Material You.
@@ -36,7 +38,7 @@ fun AppRoot(onboardingDone: Boolean) {
             },
             label = "appRoot",
         ) { done ->
-            if (done) GitaVerseAppShell() else OnboardingScreen()
+            if (done) GitaVerseAppShell(deepLink = deepLink) else OnboardingScreen()
         }
     }
 }

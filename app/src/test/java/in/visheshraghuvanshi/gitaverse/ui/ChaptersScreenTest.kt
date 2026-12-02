@@ -34,7 +34,14 @@ class ChaptersScreenTest {
                 ChaptersScreen(onOpenChapter = { opened = it }, viewModel = ChaptersViewModel(FakeContentRepository(), user))
             }
         }
+        // The list is built off the main thread (Dispatchers.Default), which waitForIdle does not wait for.
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("Arjuna Dilemma").fetchSemanticsNodes().isNotEmpty() }
         rule.waitForIdle()
+    }
+
+    /** Waits for the filtered list, which is also built off the main thread. */
+    private fun waitUntilGone(text: String) {
+        rule.waitUntil(5_000) { rule.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty() }
     }
 
     @Test fun everyChapterIsListedUnderItsPart() {
@@ -47,7 +54,7 @@ class ChaptersScreenTest {
     @Test fun searchingByNameNarrowsTheList() {
         show()
         rule.onNode(hasSetTextAction()).performTextInput("knowledge")
-        rule.waitForIdle()
+        waitUntilGone("Action Yoga")
         rule.onNodeWithText("Knowledge Yoga").assertExists()
         rule.onNodeWithText("Action Yoga").assertDoesNotExist()
         rule.onNodeWithText("Arjuna Dilemma").assertDoesNotExist()
@@ -56,7 +63,7 @@ class ChaptersScreenTest {
     @Test fun searchingByNumberFindsThatChapter() {
         show()
         rule.onNode(hasSetTextAction()).performTextInput("3")
-        rule.waitForIdle()
+        waitUntilGone("Knowledge Yoga")
         rule.onNodeWithText("Action Yoga").assertExists()
         rule.onNodeWithText("Knowledge Yoga").assertDoesNotExist()
     }
@@ -64,7 +71,7 @@ class ChaptersScreenTest {
     @Test fun aSearchWithNoMatchSaysSo() {
         show()
         rule.onNode(hasSetTextAction()).performTextInput("zzz")
-        rule.waitForIdle()
+        waitUntilGone("Arjuna Dilemma")
         rule.onNodeWithText("No chapters found").assertExists()
     }
 
@@ -72,7 +79,7 @@ class ChaptersScreenTest {
         user.progressState.value = ReadingProgress(versesRead = mapOf(2 to 4)) // chapter 2 has 4 verses: all read
         show()
         rule.onNodeWithText("Completed").performClick()
-        rule.waitForIdle()
+        waitUntilGone("Arjuna Dilemma")
         rule.onNodeWithText("Knowledge Yoga").assertExists()
         rule.onNodeWithText("Arjuna Dilemma").assertDoesNotExist()
         rule.onNodeWithText("Action Yoga").assertDoesNotExist()
@@ -82,7 +89,7 @@ class ChaptersScreenTest {
         user.progressState.value = ReadingProgress(versesRead = mapOf(1 to 2))
         show()
         rule.onNodeWithText("Not started").performClick()
-        rule.waitForIdle()
+        waitUntilGone("Arjuna Dilemma")
         rule.onNodeWithText("Arjuna Dilemma").assertDoesNotExist()
         rule.onNodeWithText("Knowledge Yoga").assertExists()
     }

@@ -4,7 +4,10 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,22 +47,26 @@ data class ListDetailScene<T : Any>(
         val motion = MaterialTheme.motionScheme
         // Each pane is about phone width, so screens inside use their compact layout (one column, no second rail).
         CompositionLocalProvider(LocalScreenSize provides ScreenSize.Compact) {
-            Row(Modifier.fillMaxSize()) {
-                Column(Modifier.weight(0.4f).fillMaxHeight()) {
-                    listEntry.Content()
-                }
-                // The detail screen hides its back arrow: the list is already on screen.
-                CompositionLocalProvider(LocalBackButtonVisibility provides false) {
-                    Column(Modifier.weight(0.6f).fillMaxHeight()) {
-                        AnimatedContent(
-                            targetState = detailEntry,
-                            contentKey = { entry -> entry.contentKey },
-                            transitionSpec = {
-                                fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec())
-                            },
-                            label = "detailPane",
-                        ) { entry ->
-                            entry.Content()
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                // Material list-detail: a list pane of 320 to 420dp, the detail pane takes the rest.
+                val listWidth = (maxWidth * 0.4f).coerceIn(320.dp, 420.dp)
+                Row(Modifier.fillMaxSize()) {
+                    Column(Modifier.width(listWidth).fillMaxHeight()) {
+                        listEntry.Content()
+                    }
+                    // The detail screen hides its back arrow: the list is already on screen.
+                    CompositionLocalProvider(LocalBackButtonVisibility provides false) {
+                        Column(Modifier.weight(1f).fillMaxHeight()) {
+                            AnimatedContent(
+                                targetState = detailEntry,
+                                contentKey = { entry -> entry.contentKey },
+                                transitionSpec = {
+                                    fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec())
+                                },
+                                label = "detailPane",
+                            ) { entry ->
+                                entry.Content()
+                            }
                         }
                     }
                 }

@@ -3,7 +3,14 @@ package `in`.visheshraghuvanshi.gitaverse.ui.components
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -32,6 +39,7 @@ fun GitaIconButton(
     shape: Shape = androidx.compose.foundation.shape.CircleShape,
 ) {
     val source = remember { MutableInteractionSource() }
+    LabelTooltip(contentDescription) {
     Surface(
         onClick = onClick,
         modifier = modifier.size(48.dp).pressScale(source).semantics {
@@ -45,4 +53,20 @@ fun GitaIconButton(
     ) {
         Box(contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(24.dp)) }
     }
+    }
+}
+
+/**
+ * Shows [label] in a small Material tooltip above an icon-only control when a mouse rests on it, when it gets
+ * keyboard focus, or on a long press. Icon buttons carry no visible text, so this is how desktop users learn them.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LabelTooltip(label: String, content: @Composable () -> Unit) {
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+        tooltip = { PlainTooltip { Text(label) } },
+        state = rememberTooltipState(),
+        content = content,
+    )
 }

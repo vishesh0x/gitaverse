@@ -25,9 +25,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /** The welcome tour, against an in-memory repository: step by step, and what ends up saved. */
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w400dp-h1600dp") // tall, so every choice is on screen and a click lands on it
 class OnboardingScreenTest {
     @get:Rule val rule = createComposeRule()
     private val repo = FakeUserRepository()

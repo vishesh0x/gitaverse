@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.ui
 
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -34,6 +35,8 @@ class ReaderScreenTest {
                 ReaderScreen(chapter, verse, onBack = { closed = true }, viewModel = ReaderViewModel(chapter, verse, content, user))
             }
         }
+        // The screen state is built off the main thread (Dispatchers.Default), which waitForIdle does not wait for.
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("Chapter", substring = true).fetchSemanticsNodes().isNotEmpty() }
         rule.waitForIdle()
     }
 

@@ -38,8 +38,29 @@ class ShortcutKeysTest {
         assertEquals(AppShortcut.ChangeTextSize, key(KeyEvent.KEYCODE_T))
     }
 
+    @Test fun desktopShortcuts() {
+        assertEquals(AppShortcut.TextBigger, key(KeyEvent.KEYCODE_EQUALS, ctrl = true))
+        assertEquals(AppShortcut.TextBigger, key(KeyEvent.KEYCODE_EQUALS, ctrl = true, shift = true)) // Ctrl++
+        assertEquals(AppShortcut.TextBigger, key(KeyEvent.KEYCODE_NUMPAD_ADD, ctrl = true))
+        assertEquals(AppShortcut.TextSmaller, key(KeyEvent.KEYCODE_MINUS, ctrl = true))
+        assertEquals(AppShortcut.TextDefault, key(KeyEvent.KEYCODE_0, ctrl = true))
+        assertEquals(AppShortcut.NewWindow, key(KeyEvent.KEYCODE_N, ctrl = true))
+        assertEquals(AppShortcut.Copy, key(KeyEvent.KEYCODE_C, ctrl = true))
+        assertEquals(AppShortcut.FullScreen, key(KeyEvent.KEYCODE_F11))
+        assertEquals(AppShortcut.Back, key(KeyEvent.KEYCODE_DPAD_LEFT, alt = true))
+    }
+
+    @Test fun arrowsAndPageKeysTurnTheVerse() {
+        assertEquals(AppShortcut.NextVerse, key(KeyEvent.KEYCODE_DPAD_RIGHT))
+        assertEquals(AppShortcut.NextVerse, key(KeyEvent.KEYCODE_PAGE_DOWN))
+        assertEquals(AppShortcut.PreviousVerse, key(KeyEvent.KEYCODE_DPAD_LEFT))
+        assertEquals(AppShortcut.PreviousVerse, key(KeyEvent.KEYCODE_PAGE_UP))
+    }
+
     @Test fun keysWithOtherModifiersAreLeftToTheSystem() {
         assertNull(key(KeyEvent.KEYCODE_N, alt = true))
+        assertNull(key(KeyEvent.KEYCODE_DPAD_RIGHT, alt = true))
+        assertNull(key(KeyEvent.KEYCODE_C, ctrl = true, shift = true))
         assertNull(key(KeyEvent.KEYCODE_1, ctrl = true, meta = true))
         assertNull(key(KeyEvent.KEYCODE_1, ctrl = true, shift = true))
         assertNull(key(KeyEvent.KEYCODE_N, shift = true))

@@ -18,7 +18,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
 
 /**
@@ -42,12 +41,16 @@ fun ToggleIconButton(
     val content by animateColorAsState(if (checked) colors.onPrimary else offContent, motion.defaultEffectsSpec(), label = "toggleFg")
     val corner by animateDpAsState(if (checked) 16.dp else 24.dp, motion.defaultSpatialSpec(), label = "toggleCorner")
     val source = remember { MutableInteractionSource() }
+    LabelTooltip(contentDescription) {
+    // A toggleable Surface, so screen readers announce "checked" / "not checked" (a Checkbox role with "selected" was
+    // read as a plain button with no state).
     Surface(
-        onClick = { onCheckedChange(!checked) },
+        checked = checked,
+        onCheckedChange = onCheckedChange,
         modifier = modifier
             .size(48.dp)
             .pressScale(source)
-            .semantics { role = Role.Checkbox; selected = checked; this.contentDescription = contentDescription },
+            .semantics { role = Role.Checkbox; this.contentDescription = contentDescription },
         shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)), // springs can overshoot below 0
         color = container,
         contentColor = content,
@@ -56,5 +59,6 @@ fun ToggleIconButton(
         androidx.compose.foundation.layout.Box(Modifier.size(48.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
             Icon(icon, null, Modifier.size(24.dp))
         }
+    }
     }
 }

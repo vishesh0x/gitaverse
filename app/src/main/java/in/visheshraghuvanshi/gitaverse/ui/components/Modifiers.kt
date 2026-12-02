@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 /**
  * Springy squash while pressed. The design's "press: spring scale" rule, in one place.
  * It also draws the keyboard focus outline (see [focusRing]), so every control that squashes when pressed is also
- * visibly marked when it is reached with Tab or the arrow keys.
+ * visibly marked when it is reached with Tab or the arrow keys, and shows the hand cursor under a mouse.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -37,7 +37,7 @@ fun Modifier.pressScale(interactionSource: InteractionSource, pressedScale: Floa
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "pressScale",
     )
-    return graphicsLayer { scaleX = scale; scaleY = scale }.focusRing(interactionSource)
+    return graphicsLayer { scaleX = scale; scaleY = scale }.focusRing(interactionSource).clickableCursor()
 }
 
 /**

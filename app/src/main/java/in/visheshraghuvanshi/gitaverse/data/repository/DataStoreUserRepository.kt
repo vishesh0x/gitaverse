@@ -29,6 +29,7 @@ import `in`.visheshraghuvanshi.gitaverse.domain.usecase.recordRead
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.toProgress
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
@@ -64,6 +65,7 @@ class DataStoreUserRepository(
         val notes = stringPreferencesKey("notes")
         val recent = stringPreferencesKey("recent_searches")
         val legacyImported = booleanPreferencesKey("legacy_import_done")
+        val chapter13Renumbered = booleanPreferencesKey("chapter13_renumbered")
     }
 
     @Serializable
@@ -103,7 +105,7 @@ class DataStoreUserRepository(
             dailyGoal = p[Keys.dailyGoal] ?: d.dailyGoal,
             widgetsDynamicColor = p[Keys.widgetsDynamic] ?: d.widgetsDynamicColor,
         )
-    }
+    }.distinctUntilChanged() // reading a verse or saving a note must not re-theme the whole app
 
     override val progress: Flow<ReadingProgress> = store.data.map { p -> readLog(p).toProgress(today()) }
 
@@ -162,20 +164,7 @@ class DataStoreUserRepository(
     override suspend fun setDailyGoal(goal: Int) { store.edit { it[Keys.dailyGoal] = goal.coerceIn(1, 10) } }
 
     override suspend fun markVerseRead(id: VerseId) {
-        store.edit { p ->
-            val updated = readLog(p).recordRead(id, today())
-            p[Keys.log] = json.encodeToString(
-                LogDto.serializer(),
-                LogDto(
-                    versesRead = updated.versesRead,
-                    lastRead = updated.lastRead?.toString(),
-                    streakDays = updated.streakDays,
-                    lastActiveDay = updated.lastActiveDay,
-                    todayDay = updated.todayDay,
-                    todayVerses = updated.todayVerses.map { it.toString() },
-                ),
-            )
-        }
+        store.edit { p -> writeLog(p, readLog(p).recordRead(id, today())) }
     }
 
     override suspend fun toggleSaved(id: VerseId) {
@@ -269,6 +258,63 @@ class DataStoreUserRepository(
 
             p[Keys.legacyImported] = true
         }
+    }
+
+    /**
+     * Version 2.0.1 numbered chapter 13 with Arjuna's opening question as verse 1, so the chapter had 35 verses and
+     * every later verse was one higher than in the standard 700-verse count (and than the word meanings). The content
+     * now follows the standard count; this moves the reader's own data along with it, once. Verse 13.1 and the old
+     * 13.2 both become 13.1 (the question belongs with the answer that follows it); their notes are joined.
+     */
+    suspend fun renumberChapter13IfNeeded() {
+        store.edit { p ->
+            if (p[Keys.chapter13Renumbered] == true) return@edit
+            // Wait until any 1.x data is in (it used the same 35-verse numbering), so it is moved too.
+            if (p[Keys.legacyImported] != true) return@edit
+            if (p.contains(Keys.saved)) {
+                writeSaved(p, readSaved(p).map { it.copy(id = chapter13Shift(it.id)) }.distinctBy { it.id })
+            }
+            if (p.contains(Keys.notes)) {
+                val merged = LinkedHashMap<VerseId, String>()
+                readNotes(p).entries.sortedWith(compareBy({ it.key.chapter }, { it.key.verse })).forEach { (id, text) ->
+                    val target = chapter13Shift(id)
+                    merged[target] = merged[target]?.let { "$it\n\n$text" } ?: text
+                }
+                p[Keys.notes] = json.encodeToString(notesSerializer, merged.mapKeys { it.key.toString() })
+            }
+            if (p.contains(Keys.log)) {
+                val log = readLog(p)
+                writeLog(
+                    p,
+                    log.copy(
+                        versesRead = log.versesRead.mapValues { (chapter, count) -> if (chapter == 13) count.coerceAtMost(34) else count },
+                        lastRead = log.lastRead?.let(::chapter13Shift),
+                        todayVerses = log.todayVerses.map(::chapter13Shift).toSet(),
+                    ),
+                )
+            }
+            p[Keys.votdOverride]?.split('|')?.takeIf { it.size == 2 }?.let { (day, raw) ->
+                VerseId.parse(raw)?.let { p[Keys.votdOverride] = "$day|${chapter13Shift(it)}" }
+            }
+            p[Keys.chapter13Renumbered] = true
+        }
+    }
+
+    private fun chapter13Shift(id: VerseId): VerseId =
+        if (id.chapter == 13) VerseId(13, (id.verse - 1).coerceIn(1, 34)) else id
+
+    private fun writeLog(p: androidx.datastore.preferences.core.MutablePreferences, log: ReadingLog) {
+        p[Keys.log] = json.encodeToString(
+            LogDto.serializer(),
+            LogDto(
+                versesRead = log.versesRead,
+                lastRead = log.lastRead?.toString(),
+                streakDays = log.streakDays,
+                lastActiveDay = log.lastActiveDay,
+                todayDay = log.todayDay,
+                todayVerses = log.todayVerses.map { it.toString() },
+            ),
+        )
     }
 
     private fun writeSaved(p: androidx.datastore.preferences.core.MutablePreferences, list: List<SavedVerse>) {

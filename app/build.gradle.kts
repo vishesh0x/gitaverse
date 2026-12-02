@@ -27,8 +27,8 @@ android {
         applicationId = "in.visheshraghuvanshi.gitaverse"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "2.0.1"
+        versionCode = 6
+        versionName = "2.1.0"
     }
 
     signingConfigs {
@@ -62,6 +62,14 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    lint {
+        // Tests construct ViewModels directly on purpose.
+        ignoreTestSources = true
+        // Flags every context.getString(), including the ones in click handlers and coroutines, where it is the right
+        // call. Strings read while composing use stringResource(); keep this visible as a warning, not a build stop.
+        warning += "LocalContextGetResourceValueCall"
     }
 
     testOptions {

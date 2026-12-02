@@ -159,10 +159,10 @@ private fun HomeContent(data: HomeData, actions: HomeActions, viewModel: HomeVie
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     maxItemsInEachRow = if (wide) 4 else 2,
                 ) {
-                    SpaceTile(GitaIcons.Bookmark, context.getString(R.string.home_saved_verses), context.getString(R.string.common_verses, data.savedCount), actions.onOpenSaved, Modifier.weight(1f))
-                    SpaceTile(GitaIcons.Note, context.getString(R.string.home_my_notes), if (data.notesCount == 1) context.getString(R.string.home_1_reflection) else context.getString(R.string.home_reflections, data.notesCount), actions.onOpenNotes, Modifier.weight(1f))
-                    SpaceTile(GitaIcons.Glossary, context.getString(R.string.common_glossary), context.getString(R.string.home_sanskrit_terms, data.glossaryCount), actions.onOpenGlossary, Modifier.weight(1f))
-                    SpaceTile(GitaIcons.Fire, context.getString(R.string.common_daily_goal), context.getString(R.string.home_of_verses, data.goal.done, data.goal.target), actions.onOpenGoal, Modifier.weight(1f))
+                    SpaceTile(GitaIcons.Bookmark, stringResource(R.string.home_saved_verses), stringResource(R.string.common_verses, data.savedCount), actions.onOpenSaved, Modifier.weight(1f))
+                    SpaceTile(GitaIcons.Note, stringResource(R.string.home_my_notes), if (data.notesCount == 1) stringResource(R.string.home_1_reflection) else stringResource(R.string.home_reflections, data.notesCount), actions.onOpenNotes, Modifier.weight(1f))
+                    SpaceTile(GitaIcons.Glossary, stringResource(R.string.common_glossary), stringResource(R.string.home_sanskrit_terms, data.glossaryCount), actions.onOpenGlossary, Modifier.weight(1f))
+                    SpaceTile(GitaIcons.Fire, stringResource(R.string.common_daily_goal), stringResource(R.string.home_of_verses, data.goal.done, data.goal.target), actions.onOpenGoal, Modifier.weight(1f))
                 }
             }
         }

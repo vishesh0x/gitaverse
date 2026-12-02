@@ -36,19 +36,30 @@ fun ShortcutsDialog(onDismiss: () -> Unit) {
                 ShortcutRow(R.string.shortcuts_search, R.string.shortcuts_search_keys)
                 ShortcutRow(R.string.shortcuts_back, R.string.shortcuts_back_keys)
                 ShortcutRow(R.string.shortcuts_help, R.string.shortcuts_help_keys)
-                Text(
-                    stringResource(R.string.shortcuts_reader),
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.asHeading().padding(top = 8.dp),
-                )
+                SectionLabel(R.string.shortcuts_reader)
                 ShortcutRow(R.string.shortcuts_next, R.string.shortcuts_next_keys)
                 ShortcutRow(R.string.shortcuts_previous, R.string.shortcuts_previous_keys)
                 ShortcutRow(R.string.shortcuts_bookmark, R.string.shortcuts_bookmark_keys)
                 ShortcutRow(R.string.shortcuts_text_size, R.string.shortcuts_text_size_keys)
+                ShortcutRow(R.string.shortcuts_copy, R.string.shortcuts_copy_keys)
+                ShortcutRow(R.string.shortcuts_zoom, R.string.shortcuts_zoom_keys)
+                SectionLabel(R.string.shortcuts_window)
+                ShortcutRow(R.string.shortcuts_new_window, R.string.shortcuts_new_window_keys)
+                ShortcutRow(R.string.shortcuts_full_screen, R.string.shortcuts_full_screen_keys)
+                ShortcutRow(R.string.shortcuts_context_menu, R.string.shortcuts_context_menu_keys)
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.shortcuts_close)) } },
+    )
+}
+
+@Composable
+private fun SectionLabel(@StringRes text: Int) {
+    Text(
+        stringResource(text),
+        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.asHeading().padding(top = 8.dp),
     )
 }
 

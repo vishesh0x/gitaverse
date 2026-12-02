@@ -431,9 +431,11 @@ fun VerseOfTheDaySection(settings: UserSettings, onFeaturedOnly: (Boolean) -> Un
     SettingsGroup {
         Column(Modifier.padding(top = 16.dp)) {
             GroupLabel(stringResource(R.string.me_choose_from), stringResource(R.string.me_featured_verses_are_the_ones))
+            val featuredOnly = stringResource(R.string.me_featured_only)
+            val allVerses = stringResource(R.string.me_all_verses)
             ExpressiveChoiceGroup(
                 listOf(false, true), settings.verseOfTheDayFeaturedOnly,
-                { if (it) context.getString(R.string.me_featured_only) else context.getString(R.string.me_all_verses) }, onFeaturedOnly,
+                { if (it) featuredOnly else allVerses }, onFeaturedOnly,
                 Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
                 container = MaterialTheme.colorScheme.background,
             )
