@@ -87,17 +87,28 @@ class MainActivity : ComponentActivity() {
         var ready = false
         splash.setKeepOnScreenCondition { !ready }
         splash.setOnExitAnimationListener { provider ->
+            // The splash must always go, or it can stay over the app after a long time in the background. The fade-out
+            // removes it when it ends, but an animation can be cancelled (window replaced, animations off, view
+            // detached) and then its end action never runs. So it is also removed shortly after the fade should end.
+            var removed = false
+            val remove = {
+                if (!removed) {
+                    removed = true
+                    try { provider.remove() } catch (_: Exception) {}
+                }
+            }
+            window.decorView.postDelayed({ remove() }, SPLASH_FADE_MS + 200)
             // The system can hand over a splash with no icon (e.g. when the app is restored after Android killed it).
             // Reading iconView then throws a NullPointerException, which used to crash the app. The zoom is only
-            // decoration, so skip it if it fails, and always make sure the splash is removed.
+            // decoration, so skip it if it fails.
             try {
-                provider.iconView.animate().scaleX(1.25f).scaleY(1.25f).setDuration(280).start()
+                provider.iconView.animate().scaleX(1.25f).scaleY(1.25f).setDuration(SPLASH_FADE_MS).start()
             } catch (_: Exception) {
             }
             try {
-                provider.view.animate().alpha(0f).setDuration(280).withEndAction { provider.remove() }.start()
+                provider.view.animate().alpha(0f).setDuration(SPLASH_FADE_MS).withEndAction { remove() }.start()
             } catch (_: Exception) {
-                provider.remove()
+                remove()
             }
         }
 
@@ -190,6 +201,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+private const val SPLASH_FADE_MS = 280L
 
 /** The colour behind every screen: the theme's background, or pure black for AMOLED. */
 private fun windowBackground(dark: Boolean, amoled: Boolean): Int = when {
