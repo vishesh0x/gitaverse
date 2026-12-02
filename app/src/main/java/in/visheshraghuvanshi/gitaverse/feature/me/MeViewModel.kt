@@ -15,6 +15,7 @@ import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseLanguage
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.ContentRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.UserRepository
 import `in`.visheshraghuvanshi.gitaverse.data.backup.BackupCodec
+import `in`.visheshraghuvanshi.gitaverse.data.backup.BackupCrypto
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.BackupData
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.RestoreResult
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.buildChapterProgress
@@ -79,12 +80,16 @@ class MeViewModel(
     fun replayTour() { launchSafely { user.replayOnboarding() } }
     fun setShowTransliteration(show: Boolean) { launchSafely { user.setShowTransliteration(show) } }
 
-    /** Writes the reader's saved verses and notes to [uri] as a backup file. [onDone] gets true when it worked. */
-    fun writeBackup(resolver: ContentResolver, uri: Uri, onDone: (Boolean) -> Unit) {
+    /**
+     * Writes the reader's saved verses and notes to [uri] as a backup file, locked with [password] when one is given
+     * (see BackupCrypto). [onDone] gets true when it worked.
+     */
+    fun writeBackup(resolver: ContentResolver, uri: Uri, password: CharArray?, onDone: (Boolean) -> Unit) {
         viewModelScope.launch {
             val ok = withContext(Dispatchers.IO) {
                 runCatching {
-                    val text = BackupCodec.encode(BackupData(user.saved.first(), user.notes.first()), System.currentTimeMillis())
+                    val plain = BackupCodec.encode(BackupData(user.saved.first(), user.notes.first()), System.currentTimeMillis())
+                    val text = if (password == null || password.isEmpty()) plain else BackupCrypto.encrypt(plain, password)
                     val out = resolver.openOutputStream(uri, "wt") ?: error("The file could not be opened")
                     out.use { it.write(text.toByteArray(Charsets.UTF_8)) }
                 }.isSuccess
@@ -93,11 +98,36 @@ class MeViewModel(
         }
     }
 
-    /** Reads a backup file. [onDone] gets null when it is not a usable GitaVerse backup. Nothing is changed yet. */
-    fun readBackup(resolver: ContentResolver, uri: Uri, onDone: (BackupData?) -> Unit) {
+    /** What a chosen backup file turned out to be. */
+    sealed interface BackupFile {
+        data class Ready(val data: BackupData) : BackupFile
+        /** Password-protected: ask for the password, then call [unlockBackup] with [text]. */
+        class Locked(val text: String) : BackupFile
+        data object Invalid : BackupFile
+    }
+
+    /** Reads a backup file. Nothing is changed yet. */
+    fun readBackup(resolver: ContentResolver, uri: Uri, onDone: (BackupFile) -> Unit) {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                runCatching { resolver.openInputStream(uri)?.use { BackupCodec.readLimited(it) }?.let(BackupCodec::decode) }.getOrNull()
+            val file = withContext(Dispatchers.IO) {
+                runCatching {
+                    val text = resolver.openInputStream(uri)?.use { BackupCodec.readLimited(it) } ?: return@runCatching BackupFile.Invalid
+                    if (BackupCrypto.isEncrypted(text)) BackupFile.Locked(text)
+                    else BackupCodec.decode(text)?.let { BackupFile.Ready(it) } ?: BackupFile.Invalid
+                }.getOrDefault(BackupFile.Invalid)
+            }
+            onDone(file)
+        }
+    }
+
+    /** Opens a protected backup. [onDone] gets the data, or null when the password is wrong (or the file damaged). */
+    fun unlockBackup(text: String, password: CharArray, onDone: (BackupData?) -> Unit) {
+        viewModelScope.launch {
+            val data = withContext(Dispatchers.Default) {
+                when (val r = BackupCrypto.decrypt(text, password)) {
+                    is BackupCrypto.Result.Opened -> BackupCodec.decode(r.plain)
+                    else -> null
+                }
             }
             onDone(data)
         }

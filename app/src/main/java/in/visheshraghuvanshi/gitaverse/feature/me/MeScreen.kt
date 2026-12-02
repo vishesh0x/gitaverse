@@ -98,20 +98,35 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
     }
     // Backup and restore use the system file picker, so GitaVerse needs no storage permission.
     var pendingRestore by remember { mutableStateOf<BackupData?>(null) }
+    // Passwords are kept only in memory (plain remember, never saved) and only until the file is written or opened.
+    var askingBackupPassword by remember { mutableStateOf(false) }
+    var backupPassword by remember { mutableStateOf<CharArray?>(null) }
+    var lockedBackup by remember { mutableStateOf<String?>(null) }
+    var unlockFailed by remember { mutableStateOf(false) }
+    var unlocking by remember { mutableStateOf(false) }
     val backupLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val password = backupPassword
+        backupPassword = null
         if (uri != null) {
-            viewModel.writeBackup(context.contentResolver, uri) { ok ->
+            viewModel.writeBackup(context.contentResolver, uri, password) { ok ->
+                password?.fill(' ')
                 scope.launch { toast.show(if (ok) context.getString(R.string.me_backup_saved) else context.getString(R.string.me_the_backup_could_not_be)) }
             }
+        } else {
+            password?.fill(' ')
         }
+    }
+    val offerRestore: (BackupData) -> Unit = { data ->
+        if (data.saved.isEmpty() && data.notes.isEmpty()) scope.launch { toast.show(context.getString(R.string.me_that_backup_is_empty)) }
+        else pendingRestore = data
     }
     val restoreLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
-            viewModel.readBackup(context.contentResolver, uri) { data ->
-                when {
-                    data == null -> scope.launch { toast.show(context.getString(R.string.me_that_file_is_not_a)) }
-                    data.saved.isEmpty() && data.notes.isEmpty() -> scope.launch { toast.show(context.getString(R.string.me_that_backup_is_empty)) }
-                    else -> pendingRestore = data
+            viewModel.readBackup(context.contentResolver, uri) { file ->
+                when (file) {
+                    MeViewModel.BackupFile.Invalid -> scope.launch { toast.show(context.getString(R.string.me_that_file_is_not_a)) }
+                    is MeViewModel.BackupFile.Locked -> { unlockFailed = false; lockedBackup = file.text }
+                    is MeViewModel.BackupFile.Ready -> offerRestore(file.data)
                 }
             }
         }
@@ -183,7 +198,7 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
                 icon = GitaIcons.Download,
                 title = stringResource(R.string.me_back_up_to_a_file),
                 subtitle = stringResource(R.string.me_saved_verses_and_notes_to),
-                onClick = { backupLauncher.launch(context.getString(R.string.me_gitaverse_backup_json, LocalDate.now())) },
+                onClick = { askingBackupPassword = true },
             )
             SettingsDivider()
             SettingsRow(
@@ -256,6 +271,36 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
     if (showShortcuts) ShortcutsDialog(onDismiss = { showShortcuts = false })
     if (editingName) NameDialog(settings.name, onSave = viewModel::setName, onDismiss = { editingName = false })
     if (pickingTime) ReminderTimeDialog(settings.reminderMinutes, onConfirm = viewModel::setReminderMinutes, onDismiss = { pickingTime = false })
+    if (askingBackupPassword) {
+        BackupPasswordDialog(
+            onContinue = { password ->
+                askingBackupPassword = false
+                backupPassword = password
+                backupLauncher.launch(context.getString(R.string.me_gitaverse_backup_json, LocalDate.now()))
+            },
+            onDismiss = { askingBackupPassword = false },
+        )
+    }
+    lockedBackup?.let { text ->
+        UnlockBackupDialog(
+            wrong = unlockFailed,
+            busy = unlocking,
+            onUnlock = { password ->
+                unlocking = true
+                viewModel.unlockBackup(text, password) { data ->
+                    password.fill(' ')
+                    unlocking = false
+                    if (data == null) {
+                        unlockFailed = true
+                    } else {
+                        lockedBackup = null
+                        offerRestore(data)
+                    }
+                }
+            },
+            onDismiss = { if (!unlocking) lockedBackup = null },
+        )
+    }
     pendingRestore?.let { data ->
         RestoreBackupDialog(
             data = data,

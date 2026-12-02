@@ -428,4 +428,16 @@
     <string name="widget_votd_title_with_ref">आज का श्लोक · %1$s</string>
     <string name="widget_votd_open_app">आज का श्लोक देखने के लिए GitaVerse खोलें।</string>
     <string name="widget_preview_votd_title">आज का श्लोक · 2.47</string>
+    <string name="backup_password_title">बैकअप सुरक्षित करें?</string>
+    <string name="backup_password_message">पासवर्ड जोड़ें, तो फ़ाइल केवल वही खोल सकेगा जो उसे जानता है। सामान्य फ़ाइल के लिए खाली छोड़ दें। पासवर्ड भूल गए तो बैकअप कोई नहीं खोल सकेगा, GitaVerse भी नहीं।</string>
+    <string name="backup_password_field">पासवर्ड</string>
+    <string name="backup_password_again">पासवर्ड दोबारा</string>
+    <string name="backup_password_mismatch">दोनों पासवर्ड एक जैसे नहीं हैं</string>
+    <string name="backup_with_password">पासवर्ड के साथ बैकअप लें</string>
+    <string name="backup_without_password">बिना पासवर्ड बैकअप लें</string>
+    <string name="backup_cancel">रद्द करें</string>
+    <string name="backup_unlock_title">इस बैकअप पर पासवर्ड है</string>
+    <string name="backup_unlock_message">वह पासवर्ड लिखें जो बैकअप बनाते समय चुना गया था।</string>
+    <string name="backup_unlock">खोलें</string>
+    <string name="backup_wrong_password">यह पासवर्ड इस बैकअप को नहीं खोलता</string>
 </resources>
