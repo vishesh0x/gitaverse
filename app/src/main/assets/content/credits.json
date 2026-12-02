@@ -55,8 +55,8 @@
       "introHi": "ये एक AI सहायक की मदद से लिखे गए हैं। गंभीर अध्ययन के लिए कृपया किसी शिक्षक या प्रामाणिक संस्करण से मिलान करें।",
       "entries": [
         {
-          "name": "Word-by-word meanings, glossary and chapter overviews",
-          "nameHi": "शब्द-दर-शब्द अर्थ, शब्दकोश और अध्याय परिचय",
+          "name": "Word-by-word meanings, glossary, chapter overviews, takeaways and reflections",
+          "nameHi": "शब्द-दर-शब्द अर्थ, शब्दकोश, अध्याय परिचय, मुख्य सीख और मनन के प्रश्न",
           "author": "Claude (Anthropic)",
           "authorHi": "Claude (Anthropic)",
           "source": "AI-generated; may contain mistakes",

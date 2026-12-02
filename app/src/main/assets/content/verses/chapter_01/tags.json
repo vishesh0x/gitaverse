@@ -7,7 +7,9 @@
         "war",
         "dharma"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "The Gita opens with a question about what happened on the field of duty, Kurukshetra.",
+      "reflection": "What \"battlefield\" in your own life are you being asked to face right now?"
     },
     "2": {
       "tags": [
@@ -223,7 +225,9 @@
         "grief",
         "family"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Arjuna's courage gives way when he sees loved ones on the other side.",
+      "reflection": "When has caring for someone made a clear duty feel impossible?"
     },
     "29": {
       "tags": [
@@ -375,7 +379,9 @@
         "grief",
         "surrender"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Overwhelmed by sorrow, Arjuna lays down his bow: the teaching begins at the point of despair.",
+      "reflection": "What do you do when grief or doubt makes you want to put everything down?"
     }
   }
 }

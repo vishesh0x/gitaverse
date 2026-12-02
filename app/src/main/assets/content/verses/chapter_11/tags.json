@@ -95,7 +95,9 @@
         "radiance",
         "wonder"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "If a thousand suns blazed at once, that might begin to match the splendour of the cosmic form.",
+      "reflection": "What has ever filled you with awe, and what did it teach you?"
     },
     "13": {
       "tags": [
@@ -255,7 +257,9 @@
         "destruction",
         "destiny"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Time is the great destroyer; what must end will end, with or without us.",
+      "reflection": "Knowing that all things pass, what deserves your time today?"
     },
     "33": {
       "tags": [
@@ -263,7 +267,9 @@
         "destiny",
         "instrument"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Rise and act: be only an instrument of what is already decided.",
+      "reflection": "Where could you act as an instrument rather than carry everything on your own shoulders?"
     },
     "34": {
       "tags": [
@@ -439,7 +445,9 @@
         "duty",
         "liberation"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Work for the Divine, love the Divine, be free of attachment and hate no one.",
+      "reflection": "Which of these is hardest for you: devotion, detachment, or bearing no enmity?"
     }
   }
 }

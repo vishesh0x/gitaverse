@@ -39,7 +39,9 @@
         "self-mastery",
         "mind"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Lift yourself by your own effort; your mind can be your best friend or your worst enemy.",
+      "reflection": "Was your mind more your friend or your enemy today, and what tipped the balance?"
     },
     "6": {
       "tags": [
@@ -135,7 +137,9 @@
         "discipline",
         "yoga"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Yoga ends sorrow for one who is moderate in food, rest, work, sleep and waking.",
+      "reflection": "Which part of your daily rhythm most needs balance right now?"
     },
     "18": {
       "tags": [
@@ -151,7 +155,9 @@
         "mind",
         "steadiness"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "A disciplined mind in meditation is like a lamp in a windless place that does not flicker.",
+      "reflection": "What are the \"winds\" that make your mind flicker, and can you shelter from one of them?"
     },
     "20": {
       "tags": [
@@ -207,7 +213,9 @@
         "restlessness",
         "self-control"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Wherever the restless mind wanders, gently bring it back to the Self.",
+      "reflection": "Can you notice the next time your mind wanders and simply bring it back, without blame?"
     },
     "27": {
       "tags": [
@@ -279,7 +287,9 @@
         "practice",
         "detachment"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "The mind is restless and hard to control, but practice and detachment tame it.",
+      "reflection": "What small daily practice could you keep up for a month?"
     },
     "36": {
       "tags": [
@@ -375,7 +385,9 @@
         "yoga",
         "faith"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "The highest yogi is the one who turns to the Divine with faith and love.",
+      "reflection": "What does devotion mean to you beyond rituals?"
     }
   }
 }

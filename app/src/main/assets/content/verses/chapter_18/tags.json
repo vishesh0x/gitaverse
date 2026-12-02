@@ -375,7 +375,9 @@
         "duty",
         "identity"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Your own duty, even imperfect, is better than another's done well; doing your nature's work brings no sin.",
+      "reflection": "What work is truly yours to do?"
     },
     "48": {
       "tags": [
@@ -487,7 +489,9 @@
         "heart",
         "maya"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "The Lord dwells in every heart and moves all beings by divine power.",
+      "reflection": "Where do you feel moved by something greater than yourself?"
     },
     "62": {
       "tags": [
@@ -503,7 +507,9 @@
         "reflection",
         "wisdom"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Having heard the whole teaching, reflect on it fully and then choose.",
+      "reflection": "After reflecting, what will you choose to do?"
     },
     "64": {
       "tags": [
@@ -519,7 +525,9 @@
         "promise",
         "love"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Fix your mind on the Divine with devotion and reverence; you are dear, and you will arrive.",
+      "reflection": "What would it mean to believe you are truly dear to the Divine?"
     },
     "66": {
       "tags": [
@@ -527,7 +535,9 @@
         "liberation",
         "refuge"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Let go of every other support and take refuge in the Divine alone; do not grieve.",
+      "reflection": "What would you put down if you truly felt safe?"
     },
     "67": {
       "tags": [
@@ -623,7 +633,9 @@
         "devotion",
         "conclusion"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Where wisdom and right action meet, there are prosperity, victory and steady goodness.",
+      "reflection": "Where in your life could wisdom and action come together?"
     }
   }
 }
