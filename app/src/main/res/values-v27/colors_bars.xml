@@ -1,0 +1,4 @@
+<resources>
+    <!-- Android 8.1+ can draw dark navigation icons, so the navigation bar is fully see-through. -->
+    <color name="gv_nav_scrim">@android:color/transparent</color>
+</resources>
