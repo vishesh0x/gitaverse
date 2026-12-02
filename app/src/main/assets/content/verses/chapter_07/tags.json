@@ -23,7 +23,9 @@
         "rarity",
         "knowledge"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Among thousands, few seek perfection, and fewer still truly know the Divine.",
+      "reflection": "What draws you to keep seeking when most people stop?"
     },
     "4": {
       "tags": [
@@ -111,7 +113,9 @@
         "surrender",
         "gunas"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "The world's illusion is hard to cross, but those who take refuge in the Divine cross it.",
+      "reflection": "Where are you trying to cross alone what you could cross with trust?"
     },
     "15": {
       "tags": [
@@ -151,7 +155,9 @@
         "rarity",
         "rebirth"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "After many lives the wise realise that everything is the Divine; such a soul is rare.",
+      "reflection": "Where today could you see the sacred in the ordinary?"
     },
     "20": {
       "tags": [

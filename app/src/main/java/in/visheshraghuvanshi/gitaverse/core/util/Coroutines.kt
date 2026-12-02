@@ -19,6 +19,8 @@ fun ViewModel.launchSafely(onError: (IOException) -> Unit = {}, block: suspend C
         } catch (e: CancellationException) {
             throw e
         } catch (e: IOException) {
+            // Never silent: a setting that "does not change" should at least leave a trace in the log.
+            android.util.Log.w("GitaVerse", "Saving failed", e)
             onError(e)
         }
     }

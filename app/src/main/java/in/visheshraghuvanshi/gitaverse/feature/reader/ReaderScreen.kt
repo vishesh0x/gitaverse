@@ -2,6 +2,12 @@ package `in`.visheshraghuvanshi.gitaverse.feature.reader
 
 import android.content.ClipData
 import android.view.View
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.remember
+import `in`.visheshraghuvanshi.gitaverse.core.share.VerseCardImage
 import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
@@ -245,6 +251,13 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
                     onToggleTransliteration = { showTransliteration = !showTransliteration },
                     onCopy = { copyVerse(verses[page]) },
                     onShare = { shareVerse(context, verses[page], data.languages) },
+                    onShareImage = {
+                        scope.launch {
+                            if (!VerseCardImage.share(context, verses[page], data.languages)) {
+                                toast.show(context.getString(R.string.share_image_failed))
+                            }
+                        }
+                    },
                     onLanguages = viewModel::setLanguages,
                     onWordLanguage = viewModel::setWordLanguage,
                     onBlocked = { scope.launch { toast.show(context.getString(R.string.common_keep_at_least_one_language)) } },
@@ -297,6 +310,7 @@ private fun VersePage(
     onToggleTransliteration: () -> Unit,
     onCopy: () -> Unit,
     onShare: () -> Unit,
+    onShareImage: () -> Unit,
     onLanguages: (Set<VerseLanguage>) -> Unit,
     onWordLanguage: (WordLanguage) -> Unit,
     onBlocked: () -> Unit,
@@ -311,7 +325,7 @@ private fun VersePage(
                 val verseScroll = rememberScrollState()
                 val bodyScroll = rememberScrollState()
                 Column(Modifier.weight(1f).scrollbar(verseScroll.scrollIndicatorState).verticalScroll(verseScroll).padding(top = 8.dp, bottom = dockSpace)) {
-                    VerseSection(verse, data, showTransliteration, onToggleTransliteration, onCopy, onShare)
+                    VerseSection(verse, data, showTransliteration, onToggleTransliteration, onCopy, onShare, onShareImage)
                 }
                 Column(Modifier.weight(1f).imePadding().scrollbar(bodyScroll.scrollIndicatorState).verticalScroll(bodyScroll).padding(top = 8.dp, bottom = dockSpace)) {
                     ReaderBody(verse, data, onLanguages, onWordLanguage, onBlocked, onSaveNote)
@@ -320,7 +334,7 @@ private fun VersePage(
         }
     } else {
         ScreenContainer(modifier, topInset = false, contentPadding = PaddingValues(bottom = dockSpace)) {
-            VerseSection(verse, data, showTransliteration, onToggleTransliteration, onCopy, onShare)
+            VerseSection(verse, data, showTransliteration, onToggleTransliteration, onCopy, onShare, onShareImage)
             ReaderBody(verse, data, onLanguages, onWordLanguage, onBlocked, onSaveNote)
         }
     }
@@ -351,12 +365,29 @@ private fun ColumnScope.VerseSection(
     onToggleTransliteration: () -> Unit,
     onCopy: () -> Unit,
     onShare: () -> Unit,
+    onShareImage: () -> Unit,
 ) {
     ReaderVerseCard(verse, data.languages, data.textScale, showTransliteration, Modifier.verseDragSource(verse))
     Row(Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ToolPill(stringResource(R.string.common_transliteration), onToggleTransliteration, Modifier.weight(1.6f), selected = showTransliteration)
         ToolPill(stringResource(R.string.reader_copy), onCopy, Modifier.weight(1f))
-        ToolPill(stringResource(R.string.reader_share), onShare, Modifier.weight(1f))
+        // Share asks how: as text (any chat) or as a picture card.
+        var shareMenu by remember { mutableStateOf(false) }
+        Box(Modifier.weight(1f)) {
+            ToolPill(stringResource(R.string.reader_share), { shareMenu = true }, Modifier.fillMaxWidth())
+            DropdownMenu(expanded = shareMenu, onDismissRequest = { shareMenu = false }, shape = MaterialTheme.shapes.medium) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.share_as_text)) },
+                    leadingIcon = { Icon(GitaIcons.Share, null) },
+                    onClick = { shareMenu = false; onShare() },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.share_as_image)) },
+                    leadingIcon = { Icon(GitaIcons.Quote, null) },
+                    onClick = { shareMenu = false; onShareImage() },
+                )
+            }
+        }
     }
 }
 

@@ -4,6 +4,9 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import `in`.visheshraghuvanshi.gitaverse.core.share.VerseCardImage
+import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import `in`.visheshraghuvanshi.gitaverse.R
@@ -30,12 +33,15 @@ fun verseMenuActions(
     val newWindow = stringResource(R.string.context_open_new_window)
     val copy = stringResource(R.string.context_copy_verse)
     val share = stringResource(R.string.reader_share)
+    val shareImage = stringResource(R.string.share_as_image)
+    val scope = rememberCoroutineScope()
     return {
         listOf(
             ContextMenuAction(open, GitaIcons.Reader, onOpen),
-            ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink(verse.id.chapter, verse.id.verse)) },
+            ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink.Chapter(verse.id.chapter, verse.id.verse)) },
             ContextMenuAction(copy, GitaIcons.Document) { copyVerse(context, verse) },
             ContextMenuAction(share, GitaIcons.Share) { shareVerse(context, verse, languages) },
+            ContextMenuAction(shareImage, GitaIcons.Quote) { scope.launch { VerseCardImage.share(context, verse, languages) } },
         ) + extra
     }
 }
@@ -49,7 +55,7 @@ fun chapterMenuActions(chapter: Int, onOpen: () -> Unit): () -> List<ContextMenu
     return {
         listOf(
             ContextMenuAction(open, GitaIcons.Book, onOpen),
-            ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink(chapter)) },
+            ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink.Chapter(chapter)) },
         )
     }
 }

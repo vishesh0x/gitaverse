@@ -175,7 +175,9 @@
         "protection",
         "grace"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "To those who turn to the Divine alone, the Divine brings what they lack and keeps what they have.",
+      "reflection": "What worry could you hand over with trust today?"
     },
     "23": {
       "tags": [
@@ -207,7 +209,9 @@
         "offering",
         "love"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "A leaf, a flower, a fruit or water offered with love is gladly accepted.",
+      "reflection": "What simple thing could you offer today, with love, to someone or to the Divine?"
     },
     "27": {
       "tags": [
@@ -215,7 +219,9 @@
         "devotion",
         "action"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Whatever you do, eat, give or endure, do it as an offering.",
+      "reflection": "Which ordinary task today could become an offering?"
     },
     "28": {
       "tags": [
@@ -271,7 +277,9 @@
         "surrender",
         "krishna"
       ],
-      "featured": true
+      "featured": true,
+      "takeaway": "Fix your mind on the Divine with love and reverence, and you will reach the Divine.",
+      "reflection": "What helps your mind rest on what you hold most sacred?"
     }
   }
 }

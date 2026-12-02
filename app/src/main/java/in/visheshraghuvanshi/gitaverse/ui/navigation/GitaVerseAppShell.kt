@@ -57,9 +57,14 @@ fun GitaVerseAppShell(modifier: Modifier = Modifier, deepLink: DeepLink? = null)
     LaunchedEffect(deepLink) {
         if (deepLink != null && !deepLinkHandled) {
             deepLinkHandled = true
-            navigator.navigate(TopLevelDestination.Chapters)
-            navigator.openChapter(deepLink.chapter, replaceOpenChapter = true)
-            deepLink.verse?.let { navigator.navigate(ReaderRoute(deepLink.chapter, it)) }
+            when (deepLink) {
+                is DeepLink.Chapter -> {
+                    navigator.navigate(TopLevelDestination.Chapters)
+                    navigator.openChapter(deepLink.chapter, replaceOpenChapter = true)
+                    deepLink.verse?.let { navigator.navigate(ReaderRoute(deepLink.chapter, it)) }
+                }
+                DeepLink.Search -> navigator.navigate(SearchRoute())
+            }
         }
     }
 

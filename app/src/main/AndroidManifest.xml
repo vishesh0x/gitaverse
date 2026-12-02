@@ -51,6 +51,10 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Launcher shortcuts: Continue reading, Verse of the day, Search. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
 
@@ -66,6 +70,30 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_streak_info" />
         </receiver>
+
+        <!-- Verse of the day widget. Exported only for the launcher's update broadcasts, like the streak widget. -->
+        <receiver
+            android:name=".widget.VerseOfTheDayWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_votd_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_votd_info" />
+        </receiver>
+
+        <!-- Lets the share sheet read a verse picture from the cache; nothing else is exposed. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/share_paths" />
+        </provider>
 
         <!-- WorkManager starts on first use from GitaVerseApp (Configuration.Provider), not at process start. -->
         <provider

@@ -19,7 +19,7 @@
 
 ---
 
-**Version 2.1.0** (versionCode 6) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
+**Version 2.2.0** (versionCode 7) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
 
 Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Terms](https://gitaverse.visheshraghuvanshi.in/terms) · [Source code](https://github.com/vishesh0x/gitaverse) · Feedback: [mail@visheshraghuvanshi.in](mailto:mail@visheshraghuvanshi.in)
 
@@ -30,14 +30,14 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 - Word-by-word meanings: tap a word to see its meaning in English, Hindi or both (glossary terms too).
 - Reading mode with adjustable text size (90% to 140%).
 - Continue reading from exactly where you stopped.
-- A key takeaway box and a reflection prompt appear on any verse that has them (no bundled verse has them yet).
+- Every chapter opens with a short overview, and the 74 featured verses have a key takeaway and a reflection prompt.
 
 **Your own space**
 - Save verses and write private notes on any verse; export notes as plain text through the share sheet.
 - Daily reading goal, streak counter and an optional daily reminder.
-- Share a verse with anyone.
+- Share a verse as text or as a picture card (1080×1350, the verse on the hero card with your translations), with a link to the app.
 - Hindi interface (choose English or हिन्दी in the welcome tour or under Me > Appearance).
-- Back up saved verses and notes to a file and restore them on a new phone. A restore only adds, never removes. No storage permission needed.
+- Back up saved verses and notes to a file and restore them on a new phone, optionally protected with a password (AES-256-GCM, key from PBKDF2). A restore only adds, never removes. No storage permission needed.
 - Verse of the day: a shuffle through all verses (each once before any repeat), optionally limited to featured verses, with a "Show another verse" button.
 
 **Finding things**
@@ -62,9 +62,11 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 - Select and copy part of a translation with the mouse; drag the verse card into another app to drop its text.
 - Full screen with F11 (on Android 14+ a desktop window fills the display and returns to its old size; Esc leaves).
 
-**Home-screen widget** (Jetpack Glance)
-- Shows your streak and today's progress towards your goal, and redraws just after midnight.
-- Follows the app's theme, with its own Material You switch under Me > Appearance (Android 12+).
+**Home-screen widgets and shortcuts** (Jetpack Glance)
+- Streak and goal: your streak and today's progress towards your goal.
+- Verse of the day: today's verse in your languages; tap to read it. Resizes from 2×2 (reference and start of the verse) to 4×3 (whole verse and a translation).
+- Both redraw just after midnight and follow the app's theme, with their own Material You switch under Me > Appearance (Android 12+).
+- Launcher shortcuts (long-press the app icon): Continue reading, Verse of the day, Search.
 
 **Private by design**
 - Works fully offline: **no INTERNET permission**.
@@ -77,7 +79,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 | Content | Source | Licence |
 |---|---|---|
 | Sanskrit verses, transliteration, Hindi and English translations | Gita app by the Ved Vyas Foundation, [github.com/gita/gita](https://github.com/gita/gita) | Unlicense (public domain) |
-| Word-by-word meanings and glossary | Written with **Claude** (Anthropic), an AI assistant | AI-generated, may contain mistakes |
+| Word-by-word meanings, glossary, chapter overviews, verse takeaways and reflections | Written with **Claude** (Anthropic), an AI assistant | AI-generated, may contain mistakes |
 | Fonts: Paper Mono, Noto Sans Devanagari | Their authors | SIL Open Font License 1.1 (texts in `app/src/main/assets/fonts/`) |
 
 Please check the word meanings against a trusted teacher or edition before relying on them for serious study.
@@ -182,13 +184,10 @@ For release signing, create `keystore.properties` next to `settings.gradle.kts` 
 
 ## Ideas for later
 
-- A Play Store link in the share text, and sharing a verse as an image card.
-- In-App Review prompt (keep the app free of the INTERNET permission).
-- A verse-of-the-day widget and launcher shortcuts (Continue reading, Verse of the day, Search).
-- A Baseline Profile for faster cold start.
+- In-App Review prompt. Google's review library adds no INTERNET permission, but it is under the proprietary Play Core SDK terms, so it needs a licence decision for a GPL app (and would keep the app off F-Droid).
 - More translations, once their licences are clear.
-- Chapter overviews for chapters 1 to 18 (only chapter 3 has one), and takeaways and reflections on verses.
-- Password-encrypted backups (the backup file is plain JSON today).
+- Hindi versions of the chapter overviews, takeaways and reflections (English only today), and takeaways for more verses.
+- A generated Baseline Profile (a `:baselineprofile` module run on a device) to replace the hand-written rules in `app/src/main/baseline-prof.txt`.
 
 ## License
 
