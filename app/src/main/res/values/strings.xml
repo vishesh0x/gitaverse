@@ -470,4 +470,9 @@
     <string name="shortcut_votd_long">Verse of the day</string>
     <string name="shortcut_search_short">Search</string>
     <string name="shortcut_search_long">Search verses</string>
+    <string name="share_get_app">Get GitaVerse: %1$s</string>
+    <string name="share_card_footer">Bhagavad Gita %1$s · GitaVerse</string>
+    <string name="share_as_text">Share as text</string>
+    <string name="share_as_image">Share as image</string>
+    <string name="share_image_failed">Could not make the picture</string>
 </resources>

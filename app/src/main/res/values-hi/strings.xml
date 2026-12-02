@@ -417,4 +417,9 @@
     <string name="shortcut_votd_long">आज का श्लोक</string>
     <string name="shortcut_search_short">खोज</string>
     <string name="shortcut_search_long">श्लोक खोजें</string>
+    <string name="share_get_app">GitaVerse पाएँ: %1$s</string>
+    <string name="share_card_footer">भगवद्गीता %1$s · GitaVerse</string>
+    <string name="share_as_text">पाठ के रूप में साझा करें</string>
+    <string name="share_as_image">चित्र के रूप में साझा करें</string>
+    <string name="share_image_failed">चित्र नहीं बन सका</string>
 </resources>

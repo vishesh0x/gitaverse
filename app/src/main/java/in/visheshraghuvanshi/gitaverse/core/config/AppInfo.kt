@@ -18,6 +18,9 @@ object AppInfo {
     const val WEBSITE_URL: String = ""
     const val SOURCE_CODE_URL: String = "https://github.com/vishesh0x/gitaverse"
 
+    /** Added under every shared verse ("Get GitaVerse: ..."). Blank leaves the line out. */
+    const val PLAY_STORE_URL: String = "https://play.google.com/store/apps/details?id=in.visheshraghuvanshi.gitaverse"
+
     /**
      * When true, a fresh install starts with a demo reader (12-day streak, five saved verses, two notes) so every
      * screen has something to show, for screenshots and design work. Keep it false for release: real readers start
