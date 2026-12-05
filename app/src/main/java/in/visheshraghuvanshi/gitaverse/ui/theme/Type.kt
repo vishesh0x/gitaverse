@@ -8,6 +8,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 
 /** Typefaces come from [AppFonts]: the bundled files when present, the system fonts otherwise. */
 val DevanagariFont: FontFamily get() = AppFonts.devanagari
@@ -25,7 +27,23 @@ enum class ThemeFont(val file: String?, val grow: Float, val css: String, val va
     Barlow("barlow", 1.1f, "sans-serif", variable = false),
     SpaceGrotesk("spacegrotesk", 1.04f, "sans-serif"),
     Garamond("ebgaramond", 1.16f, "serif"),
-    Jost("jost", 1.08f, "sans-serif");
+    Jost("jost", 1.08f, "sans-serif"),
+
+    // Popular web fonts the reader can choose in place of the theme's (AppFont).
+    Roboto("roboto", 1.07f, "sans-serif"),
+    OpenSans("opensans", 1.04f, "sans-serif"),
+    Inter("inter", 1.03f, "sans-serif"),
+    Poppins("poppins", 1.02f, "sans-serif", variable = false),
+    Montserrat("montserrat", 1.02f, "sans-serif"),
+    Lato("lato", 1.08f, "sans-serif", variable = false),
+    Nunito("nunito", 1.08f, "sans-serif"),
+    Raleway("raleway", 1.06f, "sans-serif"),
+    Rubik("rubik", 1.05f, "sans-serif"),
+    Oswald("oswald", 1.14f, "sans-serif"),
+    PlayfairDisplay("playfairdisplay", 1.07f, "serif"),
+    Lora("lora", 1.05f, "serif"),
+    RobotoSlab("robotoslab", 1.03f, "serif"),
+    JetBrainsMono("jetbrainsmono", 1f, "monospace");
 
     /** The system face used when the file is missing, and for the phone's own sans. */
     val fallback: FontFamily
@@ -36,6 +54,12 @@ enum class ThemeFont(val file: String?, val grow: Float, val css: String, val va
 }
 
 val ThemeFont.family: FontFamily get() = AppFonts.family(this)
+
+/** The bundled font for this choice, or null to keep the theme's own. */
+val AppFont.themeFont: ThemeFont? get() = if (this == AppFont.Theme) null else ThemeFont.valueOf(name)
+
+/** The font a theme is drawn in once the reader's [choice] is applied. */
+fun AppTheme.fontWith(choice: AppFont): ThemeFont = choice.themeFont ?: look.font
 
 /** The theme's Latin font, for text styles that are not part of the type scale (verse translations). */
 val LocalUiFont = staticCompositionLocalOf { ThemeFont.PaperMono }

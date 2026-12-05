@@ -123,6 +123,118 @@
           "licence": "SIL Open Font License 1.1",
           "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
           "url": "https://fonts.google.com/specimen/Jost"
+        },
+        {
+          "name": "Roboto",
+          "author": "The Roboto Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Roboto"
+        },
+        {
+          "name": "Open Sans",
+          "author": "The Open Sans Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Open+Sans"
+        },
+        {
+          "name": "Inter",
+          "author": "The Inter Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Inter"
+        },
+        {
+          "name": "Poppins",
+          "author": "The Poppins Project Authors (Indian Type Foundry)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Poppins"
+        },
+        {
+          "name": "Montserrat",
+          "author": "The Montserrat Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Montserrat"
+        },
+        {
+          "name": "Lato",
+          "author": "Łukasz Dziedzic",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Lato"
+        },
+        {
+          "name": "Nunito",
+          "author": "The Nunito Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Nunito"
+        },
+        {
+          "name": "Raleway",
+          "author": "The Raleway Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Raleway"
+        },
+        {
+          "name": "Rubik",
+          "author": "The Rubik Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Rubik"
+        },
+        {
+          "name": "Oswald",
+          "author": "The Oswald Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Oswald"
+        },
+        {
+          "name": "Playfair Display",
+          "author": "The Playfair Display Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Playfair+Display"
+        },
+        {
+          "name": "Lora",
+          "author": "The Lora Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Lora"
+        },
+        {
+          "name": "Roboto Slab",
+          "author": "Christian Robertson (Google)",
+          "source": "Google Fonts",
+          "licence": "Apache License 2.0",
+          "licenceHi": "अपाचे लाइसेंस 2.0",
+          "url": "https://fonts.google.com/specimen/Roboto+Slab"
+        },
+        {
+          "name": "JetBrains Mono",
+          "author": "The JetBrains Mono Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/JetBrains+Mono"
         }
       ]
     },

@@ -511,4 +511,16 @@
     <string name="theme_palm_leaf_detail">An old manuscript: ink on parchment, kumkum red</string>
     <string name="theme_ink">Ink</string>
     <string name="theme_ink_detail">Black ink on rice paper and a vermilion seal; quiet and square</string>
+    <string name="me_app_icon">App icon</string>
+    <string name="me_app_icon_help">Your launcher may take a moment to show it, and you may need to add it to the home screen again</string>
+    <string name="icon_classic">Classic</string>
+    <string name="icon_om">Om</string>
+    <string name="icon_lotus">Lotus</string>
+    <string name="icon_diya">Diya</string>
+    <string name="icon_chakra">Chakra</string>
+    <string name="icon_feather">Peacock feather</string>
+    <string name="icon_monogram">Monogram</string>
+    <string name="me_font">Font</string>
+    <string name="me_font_help">For English and roman text. Hindi and Sanskrit keep Noto Sans Devanagari</string>
+    <string name="font_theme">Theme\'s own</string>
 </resources>

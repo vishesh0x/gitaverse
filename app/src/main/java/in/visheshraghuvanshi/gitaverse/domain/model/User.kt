@@ -12,12 +12,37 @@ enum class WordLanguage { English, Hindi, Both }
  */
 enum class AppTheme { GitaVerse, MaterialYou, Festival, Timetable, Honey, Sticker, PalmLeaf, Ink }
 
+/**
+ * The font for the app's English and roman text, if the reader wants one other than their theme's. [Theme] keeps
+ * the theme's own; the rest are popular open-licence web fonts bundled with the app (see assets/fonts/README.txt).
+ * Stored by name, so keep the names. [display] is the font's own name, the same in every language.
+ */
+enum class AppFont(val display: String) {
+    Theme(""),
+    Roboto("Roboto"),
+    OpenSans("Open Sans"),
+    Inter("Inter"),
+    Poppins("Poppins"),
+    Montserrat("Montserrat"),
+    Lato("Lato"),
+    Nunito("Nunito"),
+    Raleway("Raleway"),
+    Rubik("Rubik"),
+    Oswald("Oswald"),
+    PlayfairDisplay("Playfair Display"),
+    Lora("Lora"),
+    RobotoSlab("Roboto Slab"),
+    JetBrainsMono("JetBrains Mono"),
+}
+
 /** Preferences shared by every screen. */
 data class UserSettings(
     val name: String = "",
     val languages: Set<VerseLanguage> = VerseLanguage.entries.toSet(),
     val themeMode: ThemeMode = ThemeMode.System,
     val theme: AppTheme = AppTheme.GitaVerse,
+    /** Overrides the theme's font when not [AppFont.Theme]. */
+    val font: AppFont = AppFont.Theme,
     /** Pure black backgrounds in the dark theme (saves power on OLED screens). Has no effect in the light theme. */
     val amoled: Boolean = false,
     /** Language of word-by-word and glossary meanings. */

@@ -13,6 +13,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
@@ -68,7 +69,7 @@ private fun ColorScheme.asAmoled(): ColorScheme = copy(
 
 /**
  * Material 3 Expressive theme: expressive spring motion, the chosen [theme] (colours, type, shapes, cards and
- * navigation bar) and light/dark mode. Switching theme or mode cross-fades every colour instead of snapping;
+ * navigation bar) and light/dark mode, with the reader's [font] in place of the theme's if they chose one. Switching theme or mode cross-fades every colour instead of snapping;
  * set [animate] to false for a theme drawn once, like the small previews in the theme picker.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -77,15 +78,17 @@ fun GitaVerseTheme(
     mode: ThemeMode = ThemeMode.System,
     theme: AppTheme = AppTheme.GitaVerse,
     amoled: Boolean = false,
+    font: AppFont = AppFont.Theme,
     animate: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val hindiInterface = LocalConfiguration.current.locales[0].language == "hi"
     val look = theme.look
+    val uiFont = theme.fontWith(font)
     val target = colorSchemeFor(theme, isDarkTheme(mode), amoled)
     CompositionLocalProvider(
         LocalAppTheme provides theme,
-        LocalUiFont provides look.font,
+        LocalUiFont provides uiFont,
         LocalCornerScale provides look.corners,
         LocalNavBarStyle provides look.navBar,
         LocalCardStyle provides look.cards,
@@ -95,7 +98,7 @@ fun GitaVerseTheme(
             colorScheme = if (animate) target.animated() else target,
             motionScheme = MotionScheme.expressive(),
             shapes = remember(look) { gitaShapes(look.corners) },
-            typography = gitaTypography(look.font, hindiInterface, look.headingWeight),
+            typography = gitaTypography(uiFont, hindiInterface, look.headingWeight),
             content = content,
         )
     }

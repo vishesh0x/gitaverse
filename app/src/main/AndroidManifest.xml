@@ -33,7 +33,7 @@
         <property
             android:name="android.window.PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI"
             android:value="true" />
-        <!-- The one real activity. The launcher reaches it through the alias below. -->
+        <!-- The one real activity. The launcher reaches it through one of the aliases below (the app icons). -->
         <activity
             android:name=".GitaActivity"
             android:exported="true"
@@ -50,9 +50,10 @@
                 android:minHeight="480dp" />
         </activity>
 
-        <!-- The launcher entry keeps the name .MainActivity, the launcher activity's name before 2.3, so icons already
-             on home screens keep working. It carries the launcher shortcuts (Continue reading, Verse of the day,
-             Search). -->
+        <!-- App icons (Me > Appearance > App icon): exactly one alias is enabled at a time (see core/icon/AppIcons).
+             The classic one keeps the name .MainActivity, the launcher activity's name before 2.3, so icons already on
+             home screens keep working after the update. Each carries the launcher shortcuts (Continue reading, Verse of
+             the day, Search). -->
         <activity-alias
             android:name=".MainActivity"
             android:targetActivity=".GitaActivity"
@@ -60,6 +61,96 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconOm"
+            android:targetActivity=".GitaActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_om"
+            android:roundIcon="@mipmap/ic_launcher_om">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconLotus"
+            android:targetActivity=".GitaActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_lotus"
+            android:roundIcon="@mipmap/ic_launcher_lotus">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconDiya"
+            android:targetActivity=".GitaActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_diya"
+            android:roundIcon="@mipmap/ic_launcher_diya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconChakra"
+            android:targetActivity=".GitaActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_chakra"
+            android:roundIcon="@mipmap/ic_launcher_chakra">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconFeather"
+            android:targetActivity=".GitaActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_feather"
+            android:roundIcon="@mipmap/ic_launcher_feather">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconMonogram"
+            android:targetActivity=".GitaActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_monogram"
+            android:roundIcon="@mipmap/ic_launcher_monogram">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

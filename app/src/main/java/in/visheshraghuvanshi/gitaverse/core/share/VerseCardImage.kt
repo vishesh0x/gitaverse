@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.core.share
 
 import androidx.compose.ui.graphics.toArgb
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.ThemeFont
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.look
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.staticScheme
 import android.content.ClipData
@@ -45,9 +46,9 @@ object VerseCardImage {
         verse: Verse,
         languages: Set<VerseLanguage>,
         theme: AppTheme = AppTheme.GitaVerse,
+        font: ThemeFont = theme.look.font,
     ): Bitmap {
         val scheme = staticScheme(theme, dark = false)
-        val font = theme.look.font
         val background = scheme.surface.toArgb()
         val card = scheme.primaryContainer.toArgb()
         val onCard = scheme.onPrimaryContainer.toArgb()
@@ -119,10 +120,11 @@ object VerseCardImage {
         verse: Verse,
         languages: Set<VerseLanguage>,
         theme: AppTheme = AppTheme.GitaVerse,
+        font: ThemeFont = theme.look.font,
     ): Boolean {
         val uri = try {
             withContext(Dispatchers.IO) {
-                save(context, render(context, verse, languages, theme), "verse_${verse.id.chapter}_${verse.id.verse}.png")
+                save(context, render(context, verse, languages, theme, font), "verse_${verse.id.chapter}_${verse.id.verse}.png")
             }
         } catch (e: CancellationException) {
             throw e

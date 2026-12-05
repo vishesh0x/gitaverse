@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.core.print
 
 import androidx.compose.ui.graphics.toArgb
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.ThemeFont
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.look
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.staticScheme
 import android.annotation.SuppressLint
@@ -32,8 +33,9 @@ object ChapterPrint {
         languages: Set<VerseLanguage>,
         jobName: String,
         theme: AppTheme = AppTheme.GitaVerse,
+        font: ThemeFont = theme.look.font,
     ) {
-        val html = html(chapter, verses, languages, theme)
+        val html = html(chapter, verses, languages, theme, font)
         val webView = WebView(context)
         webView.settings.javaScriptEnabled = false
         webView.settings.blockNetworkLoads = true
@@ -58,10 +60,10 @@ object ChapterPrint {
         verses: List<Verse>,
         languages: Set<VerseLanguage>,
         theme: AppTheme = AppTheme.GitaVerse,
+        font: ThemeFont = theme.look.font,
     ): String = buildString {
         val scheme = staticScheme(theme, dark = false)
         fun css(c: androidx.compose.ui.graphics.Color) = "#%06X".format(c.toArgb() and 0xFFFFFF)
-        val font = theme.look.font
         val file = font.file
         val latin = if (file == null) "${font.css}, Deva" else "Latin, Deva, ${font.css}"
         val latinFaces = when {

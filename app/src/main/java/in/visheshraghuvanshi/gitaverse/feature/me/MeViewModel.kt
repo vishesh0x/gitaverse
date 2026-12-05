@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import `in`.visheshraghuvanshi.gitaverse.core.util.UiState
 import `in`.visheshraghuvanshi.gitaverse.core.util.launchSafely
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Chapter
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
@@ -71,6 +72,7 @@ class MeViewModel(
     fun setReminderMinutes(minutes: Int) { launchSafely { user.setReminderMinutes(minutes) } }
     fun setThemeMode(mode: ThemeMode) { launchSafely { user.setThemeMode(mode) } }
     fun setTheme(theme: AppTheme) { launchSafely { user.setTheme(theme) } }
+    fun setFont(font: AppFont) { launchSafely { user.setFont(font) } }
     fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { launchSafely { user.setVerseOfTheDayFeaturedOnly(enabled) } }
     fun setAmoled(enabled: Boolean) { launchSafely { user.setAmoled(enabled) } }
     fun setWordLanguage(language: WordLanguage) { launchSafely { user.setWordLanguage(language) } }

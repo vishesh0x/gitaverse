@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import `in`.visheshraghuvanshi.gitaverse.data.local.SampleUserData
 import `in`.visheshraghuvanshi.gitaverse.data.migration.LegacyUserData
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingLog
@@ -49,6 +50,7 @@ class DataStoreUserRepository(
         val languages = stringSetPreferencesKey("languages")
         val theme = stringPreferencesKey("theme")
         val appTheme = stringPreferencesKey("app_theme")
+        val appFont = stringPreferencesKey("app_font")
         // Before themes (2.3.0 and older): the colour palette, font and style were chosen one by one.
         val palette = stringPreferencesKey("palette")
         val font = stringPreferencesKey("font")
@@ -99,6 +101,7 @@ class DataStoreUserRepository(
                 ?.toSet()?.takeIf { it.isNotEmpty() } ?: d.languages,
             themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: d.themeMode,
             theme = p[Keys.appTheme]?.let { runCatching { AppTheme.valueOf(it) }.getOrNull() } ?: olderTheme(p) ?: d.theme,
+            font = p[Keys.appFont]?.let { runCatching { AppFont.valueOf(it) }.getOrNull() } ?: d.font,
             amoled = p[Keys.amoled] ?: d.amoled,
             verseOfTheDayFeaturedOnly = p[Keys.votdFeatured] ?: d.verseOfTheDayFeaturedOnly,
             wordLanguage = p[Keys.wordLanguage]?.let { runCatching { WordLanguage.valueOf(it) }.getOrNull() } ?: d.wordLanguage,
@@ -137,6 +140,8 @@ class DataStoreUserRepository(
             it.remove(Keys.palette); it.remove(Keys.font); it.remove(Keys.style)
         }
     }
+
+    override suspend fun setFont(font: AppFont) { store.edit { it[Keys.appFont] = font.name } }
 
     /**
      * The closest theme to what was chosen before themes existed: Material You stays Material You, and the

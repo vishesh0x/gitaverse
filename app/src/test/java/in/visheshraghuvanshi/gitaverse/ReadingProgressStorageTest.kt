@@ -2,7 +2,11 @@ package `in`.visheshraghuvanshi.gitaverse
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import `in`.visheshraghuvanshi.gitaverse.data.repository.DataStoreUserRepository
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.ThemeFont
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.fontWith
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.themeFont
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
@@ -11,6 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -40,6 +45,22 @@ class ThemeStorageTest {
         assertEquals(AppTheme.GitaVerse, repo.settings.first().theme)
         repo.setTheme(AppTheme.Timetable)
         assertEquals(AppTheme.Timetable, repo.settings.first().theme)
+    }
+
+    @Test fun theChosenFontIsSavedApartFromTheTheme() = runBlocking {
+        val repo = DataStoreUserRepository(store(), Json { ignoreUnknownKeys = true })
+        assertEquals(AppFont.Theme, repo.settings.first().font)
+        repo.setFont(AppFont.PlayfairDisplay)
+        repo.setTheme(AppTheme.Ink)
+        assertEquals(AppFont.PlayfairDisplay, repo.settings.first().font)
+        assertEquals(AppTheme.Ink, repo.settings.first().theme)
+    }
+
+    @Test fun everyFontChoiceIsABundledFont() {
+        assertEquals(null, AppFont.Theme.themeFont)
+        AppFont.entries.filter { it != AppFont.Theme }.forEach { assertTrue(it.name, it.themeFont?.file != null) }
+        assertEquals(ThemeFont.Garamond, AppTheme.PalmLeaf.fontWith(AppFont.Theme))
+        assertEquals(ThemeFont.Inter, AppTheme.PalmLeaf.fontWith(AppFont.Inter))
     }
 
     @Test fun olderChoicesBecomeTheClosestTheme() = runBlocking {

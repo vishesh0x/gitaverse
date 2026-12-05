@@ -64,7 +64,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import `in`.visheshraghuvanshi.gitaverse.core.util.formatClock
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.components.AppIconPicker
+import `in`.visheshraghuvanshi.gitaverse.ui.components.FontPicker
 import `in`.visheshraghuvanshi.gitaverse.ui.components.ThemeSelector
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHeroBlob
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardBorder
@@ -316,6 +319,7 @@ fun AppearanceSection(
     dark: Boolean,
     onThemeMode: (ThemeMode) -> Unit,
     onTheme: (AppTheme) -> Unit,
+    onFont: (AppFont) -> Unit,
     onAmoled: (Boolean) -> Unit,
     onTextScale: (Float) -> Unit,
     onWidgetsDynamicColor: (Boolean) -> Unit,
@@ -357,6 +361,9 @@ fun AppearanceSection(
             GroupLabel(stringResource(R.string.me_theme), stringResource(R.string.me_theme_help))
             ThemeSelector(settings.theme, settings.themeMode, onTheme, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
 
+            GroupLabel(stringResource(R.string.me_font), stringResource(R.string.me_font_help))
+            FontPicker(settings.font, settings.theme, onFont, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
+
             GroupLabel(stringResource(R.string.me_light_or_dark))
             ExpressiveChoiceGroup(
                 ThemeMode.entries, settings.themeMode, { it.label }, onThemeMode,
@@ -384,6 +391,9 @@ fun AppearanceSection(
                     modifier = Modifier.padding(bottom = 8.dp),
                 )
             }
+
+            GroupLabel(stringResource(R.string.me_app_icon), stringResource(R.string.me_app_icon_help))
+            AppIconPicker(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
 
             GroupLabel(stringResource(R.string.me_text_size), stringResource(R.string.common_text_2, (dragScale * 100).roundToInt()))
             Slider(state = sliderState, interactionSource = sliderSource, modifier = Modifier.padding(horizontal = 12.dp))

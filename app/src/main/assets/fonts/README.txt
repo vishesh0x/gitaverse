@@ -9,7 +9,15 @@ English and roman script (UI, English, transliteration), one face per theme (ui/
     Palm Leaf   EB Garamond     ebgaramond_variable.ttf                      (OFL-EBGaramond.txt)
     Ink         Jost            jost_variable.ttf                            (OFL-Jost.txt)
     Material You and Honey use the phone's own sans: nothing bundled.
-All are under the SIL Open Font License. The Google Fonts files were cut down to Latin, Latin-1, Latin Extended-A
+
+Popular web fonts the reader can pick in place of the theme's (Me > Appearance > Font; ThemeFont and AppFont):
+    roboto, opensans, inter, montserrat, nunito, raleway, rubik, oswald, playfairdisplay, lora, robotoslab,
+    jetbrainsmono   <name>_variable.ttf
+    poppins, lato   <name>_regular/medium/semibold/bold.ttf
+    Licences: OFL-<Name>.txt; Roboto Slab is Apache 2.0 (LICENSE-RobotoSlab.txt).
+    Roboto, Open Sans and Inter have width or optical-size axes as well; those were pinned to their defaults
+    (fontTools.varLib.instancer) so only the weight axis is left, before the subsetting below.
+All but Roboto Slab are under the SIL Open Font License. The Google Fonts files were cut down to Latin, Latin-1, Latin Extended-A
 and Latin Extended Additional (which has the dotted IAST letters) with fontTools' pyftsubset, without hinting, to
 keep the app small:
     pyftsubset FONT.ttf --unicodes="U+0020-007E,U+00A0-00FF,U+0100-017F,U+1E00-1EFF,U+2010-2027,U+2030-2044,U+20B9,U+2122,U+2190-2193,U+2212" \

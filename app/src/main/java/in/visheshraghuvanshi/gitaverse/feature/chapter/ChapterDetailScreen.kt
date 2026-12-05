@@ -1,6 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.chapter
 
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalAppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalUiFont
 import `in`.visheshraghuvanshi.gitaverse.ui.components.asHeading
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -119,11 +120,13 @@ private fun ChapterDetailContent(
     val motion = MaterialTheme.motionScheme
     val listState = rememberLazyListState() // kept, so closing the reader returns to the same spot
     val theme = LocalAppTheme.current
+    val uiFont = LocalUiFont.current
     val print = {
         ChapterPrint.print(
             context, data.chapter, data.verses, data.languages,
             jobName = "GitaVerse ${data.chapter.number} ${data.chapter.englishName}",
             theme = theme,
+            font = uiFont,
         )
     }
     val latestPrint by rememberUpdatedState(print)
