@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.navigation
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
@@ -191,7 +193,7 @@ private fun PaneDivider(
         ) {
             Surface(
                 onClick = onToggle,
-                shape = RoundedCornerShape(8.dp),
+                shape = corners(8.dp),
                 color = scheme.surfaceContainerHigh,
                 contentColor = scheme.onSurfaceVariant,
                 border = BorderStroke(1.dp, scheme.outlineVariant),

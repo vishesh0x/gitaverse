@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.onboarding
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.animation.animateColorAsState
@@ -135,14 +137,14 @@ fun GoalOption(verses: Int, title: String, subtitle: String, selected: Boolean, 
     Surface(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().pressScale(source).semantics { role = Role.RadioButton; this.selected = selected },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = container,
         contentColor = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
         border = androidx.compose.foundation.BorderStroke(2.dp, if (selected) scheme.primary else scheme.outlineVariant.copy(alpha = 0f)),
         interactionSource = source,
     ) {
         Row(Modifier.padding(20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(Modifier.size(56.dp), shape = RoundedCornerShape(badgeCorner.coerceAtLeast(0.dp)), color = badge, contentColor = if (selected) scheme.onPrimary else scheme.onSecondaryContainer) {
+            Surface(Modifier.size(56.dp), shape = corners(badgeCorner.coerceAtLeast(0.dp)), color = badge, contentColor = if (selected) scheme.onPrimary else scheme.onSecondaryContainer) {
                 Box(contentAlignment = Alignment.Center) { Text(stringResource(R.string.common_text, verses), style = MaterialTheme.typography.headlineMedium) }
             }
             Column {

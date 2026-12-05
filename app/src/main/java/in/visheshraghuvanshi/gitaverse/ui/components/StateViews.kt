@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -74,7 +76,7 @@ private fun PlaceholderBar(fraction: Float, height: androidx.compose.ui.unit.Dp)
         Modifier
             .fillMaxWidth(fraction)
             .height(height)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp)),
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, corners(12.dp)),
     )
 }
 

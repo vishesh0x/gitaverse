@@ -49,6 +49,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 - Material 3 Expressive design: springy buttons, tonal cards, large rounded shapes.
 - Light, dark or follow the system, with an optional pure-black AMOLED theme. Six colour themes: GitaVerse, Material You, Ocean, Forest, Lotus and Graphite.
 - Font choice: Paper Mono, Sans or Serif (the phone's own, so nothing is downloaded). Each option is shown in its own font.
+- Four styles, each a complete look: GitaVerse (round and expressive, floating pill), Manuscript (square like a printed page, serif, docked bar), Minimal (quiet greys, clean sans, docked bar) and Soft (extra round and rosy). A style sets the corners of every card and button, the navigation bar, and its own colours and font, which can still be changed on their own.
 - Floating navigation pill; swipe it to change tab.
 - Phones, tablets, foldables and desktop windows, portrait and landscape. Layouts follow the Material window size classes (Compact under 600dp, Medium from 600dp with a side rail, Expanded from 840dp with two columns); on Expanded windows the chapter list sits beside the open chapter.
 - Predictive back gestures.

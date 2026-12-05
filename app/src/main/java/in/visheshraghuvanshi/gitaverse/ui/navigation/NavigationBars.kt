@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.navigation
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -125,7 +127,7 @@ fun FloatingNavBar(
                             },
                         ) { _, amount -> drag += amount }
                     },
-                shape = RoundedCornerShape(36.dp),
+                shape = corners(36.dp),
                 color = scheme.surfaceContainerHigh,
                 shadowElevation = 6.dp,
             ) {
@@ -162,7 +164,7 @@ private fun RowScope.PillTab(destination: TopLevelDestination, selected: Boolean
             .fillMaxHeight()
             .pressScale(source, 0.94f)
             .semantics { role = Role.Tab; this.selected = selected; contentDescription = name },
-        shape = RoundedCornerShape(28.dp),
+        shape = corners(28.dp),
         color = container,
         contentColor = content,
         interactionSource = source,
@@ -187,6 +189,51 @@ private fun RowScope.PillTab(destination: TopLevelDestination, selected: Boolean
                         softWrap = false,
                         modifier = Modifier.padding(start = 8.dp),
                     )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Phones, docked styles: a full-width bar on the bottom edge. Every tab shows its name, and Search is the last item,
+ * drawn in the accent colour so it still stands out. It fits inside [FloatingBarContentPadding], like the pill.
+ */
+@Composable
+fun DockedNavBar(
+    selected: TopLevelDestination?,
+    onSelect: (TopLevelDestination) -> Unit,
+    onSearch: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(modifier.fillMaxWidth(), color = scheme.surfaceContainer, shadowElevation = 3.dp, shape = RectangleShape) {
+        Row(
+            Modifier
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(horizontal = 8.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TopLevelDestination.entries.forEach { d ->
+                NavItem(d.icon, stringResource(d.label), selected = d == selected, onClick = { onSelect(d) }, Modifier.weight(1f))
+            }
+            Surface(
+                onClick = onSearch,
+                modifier = Modifier.weight(1f),
+                shape = MaterialTheme.shapes.medium,
+                color = scheme.primaryContainer,
+                contentColor = scheme.onPrimaryContainer,
+            ) {
+                Column(
+                    Modifier.heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                ) {
+                    Icon(GitaIcons.Search, null, Modifier.size(24.dp))
+                    CapFontScale(1f) {
+                        Text(stringResource(R.string.shortcut_search_short), style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp), maxLines = 1, softWrap = false)
+                    }
                 }
             }
         }
@@ -218,7 +265,7 @@ fun NavigationRail(
             SearchButton(onSearch, size = 64.dp)
             Box(Modifier.size(16.dp))
             TopLevelDestination.entries.forEach { d ->
-                NavItem(d, selected = d == selected, onClick = { onSelect(d) }, Modifier.fillMaxWidth())
+                NavItem(d.icon, stringResource(d.label), selected = d == selected, onClick = { onSelect(d) }, Modifier.fillMaxWidth())
             }
         }
     }
@@ -228,7 +275,8 @@ fun NavigationRail(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun NavItem(
-    destination: TopLevelDestination,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    name: String,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -239,14 +287,13 @@ private fun NavItem(
     val content by animateColorAsState(if (selected) colors.onPrimary else colors.onSurfaceVariant, motion.defaultEffectsSpec(), label = "navFg")
     val corner by animateDpAsState(if (selected) 24.dp else 28.dp, motion.defaultSpatialSpec(), label = "navCorner")
     val source = remember { MutableInteractionSource() }
-    val name = stringResource(destination.label)
     Surface(
         onClick = onClick,
         modifier = modifier
             .heightIn(min = 56.dp)
             .pressScale(source, 0.94f)
             .semantics { role = Role.Tab; this.selected = selected; contentDescription = name },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = container,
         contentColor = content,
         interactionSource = source,
@@ -258,7 +305,7 @@ private fun NavItem(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         ) {
-            Icon(destination.icon, null, Modifier.size(24.dp))
+            Icon(icon, null, Modifier.size(24.dp))
             // A tab is about 65dp wide whatever the phone's font size, so its label cannot grow with it.
             CapFontScale(1f) {
                 Text(
@@ -288,7 +335,7 @@ private fun SearchButton(onClick: () -> Unit, size: androidx.compose.ui.unit.Dp)
     Surface(
         onClick = onClick,
         modifier = Modifier.size(size).semantics { contentDescription = searchLabel },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = MaterialTheme.colorScheme.primary,
         contentColor = MaterialTheme.colorScheme.onPrimary,
         shadowElevation = 6.dp,

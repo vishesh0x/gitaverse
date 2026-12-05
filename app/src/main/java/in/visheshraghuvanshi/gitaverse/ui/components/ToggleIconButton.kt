@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -51,7 +53,7 @@ fun ToggleIconButton(
             .size(48.dp)
             .pressScale(source)
             .semantics { role = Role.Checkbox; this.contentDescription = contentDescription },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)), // springs can overshoot below 0
+        shape = corners(corner.coerceAtLeast(0.dp)), // springs can overshoot below 0
         color = container,
         contentColor = content,
         interactionSource = source,

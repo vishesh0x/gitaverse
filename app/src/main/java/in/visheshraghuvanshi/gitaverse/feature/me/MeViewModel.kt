@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import `in`.visheshraghuvanshi.gitaverse.core.util.UiState
 import `in`.visheshraghuvanshi.gitaverse.core.util.launchSafely
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Chapter
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
@@ -73,6 +74,7 @@ class MeViewModel(
     fun setThemeMode(mode: ThemeMode) { launchSafely { user.setThemeMode(mode) } }
     fun setPalette(palette: ColorPalette) { launchSafely { user.setPalette(palette) } }
     fun setFont(font: AppFont) { launchSafely { user.setFont(font) } }
+    fun setStyle(style: AppStyle) { launchSafely { user.setStyle(style) } }
     fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { launchSafely { user.setVerseOfTheDayFeaturedOnly(enabled) } }
     fun setAmoled(enabled: Boolean) { launchSafely { user.setAmoled(enabled) } }
     fun setWordLanguage(language: WordLanguage) { launchSafely { user.setWordLanguage(language) } }

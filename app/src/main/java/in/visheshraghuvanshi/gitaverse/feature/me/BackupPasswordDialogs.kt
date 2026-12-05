@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.me
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -143,7 +145,7 @@ private fun PasswordField(
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
         visualTransformation = PasswordVisualTransformation(),
-        shape = RoundedCornerShape(28.dp),
+        shape = corners(28.dp),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = imeAction, autoCorrectEnabled = false),
         keyboardActions = KeyboardActions(onDone = { onDone() }),
     )

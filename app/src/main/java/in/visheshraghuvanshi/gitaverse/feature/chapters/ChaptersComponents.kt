@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.chapters
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
@@ -51,7 +53,8 @@ import `in`.visheshraghuvanshi.gitaverse.ui.theme.devanagari
 import androidx.compose.ui.res.stringResource
 import `in`.visheshraghuvanshi.gitaverse.R
 
-private val SummaryShape = RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp, bottomEnd = 40.dp, bottomStart = 16.dp)
+private val SummaryShape: androidx.compose.ui.graphics.Shape
+    @Composable get() = corners(topStart = 40.dp, topEnd = 40.dp, bottomEnd = 40.dp, bottomStart = 16.dp)
 
 /** Overall progress: ring with percentage, verses read and chapters completed. */
 @Composable
@@ -157,7 +160,7 @@ private fun StatusButton(done: Boolean, expanded: Boolean) {
     val corner by animateDpAsState(if (expanded) 12.dp else 20.dp, motion.defaultSpatialSpec(), label = "statusCorner")
     Surface(
         Modifier.size(40.dp),
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = if (done) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
         contentColor = if (done) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onPrimary,
     ) {

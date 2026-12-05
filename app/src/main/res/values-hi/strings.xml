@@ -131,6 +131,15 @@
     <string name="me_colours">रंग</string>
     <string name="me_use_the_gitaverse_palette_or">कोई रंग-योजना चुनें, या Material You से अपने वॉलपेपर से मिलाएँ</string>
     <string name="me_font">फ़ॉन्ट</string>
+    <string name="me_style">शैली</string>
+    <string name="me_style_help">आकार, नेविगेशन बार, रंग और फ़ॉन्ट एक साथ। रंग और फ़ॉन्ट नीचे अलग से भी बदल सकते हैं।</string>
+    <string name="style_gitaverse_detail">गोल और जीवंत, तैरता बार</string>
+    <string name="style_manuscript">पांडुलिपि</string>
+    <string name="style_manuscript_detail">छपे पन्ने जैसा चौकोर, सेरिफ़, नीचे जुड़ा बार</string>
+    <string name="style_minimal">सादा</string>
+    <string name="style_minimal_detail">शांत धूसर, साफ़ सैन्स, नीचे जुड़ा बार</string>
+    <string name="style_soft">कोमल</string>
+    <string name="style_soft_detail">और भी गोल, गुलाबी, तैरता बार</string>
     <string name="me_font_help">अंग्रेज़ी, लिप्यंतरण और ऐप के अपने शब्दों के लिए</string>
     <string name="font_sans">सैन्स</string>
     <string name="font_serif">सेरिफ़</string>

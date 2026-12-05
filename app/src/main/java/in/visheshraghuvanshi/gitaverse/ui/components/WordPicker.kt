@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -144,7 +146,7 @@ private fun WordChip(text: String, selected: Boolean, scale: Float, unselectedCo
     Surface(
         onClick = onClick,
         modifier = Modifier.defaultMinSize(minHeight = 44.dp).pressScale(source).semantics { role = Role.Button; this.selected = selected },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = container,
         contentColor = if (selected) scheme.onPrimary else scheme.onSurface,
         interactionSource = source,

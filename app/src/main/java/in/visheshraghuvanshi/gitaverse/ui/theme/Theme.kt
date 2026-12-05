@@ -14,6 +14,8 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -77,15 +79,20 @@ fun GitaVerseTheme(
     palette: ColorPalette = ColorPalette.GitaVerse,
     amoled: Boolean = false,
     font: AppFont = AppFont.PaperMono,
+    style: AppStyle = AppStyle.GitaVerse,
     content: @Composable () -> Unit,
 ) {
     val hindiInterface = LocalConfiguration.current.locales[0].language == "hi"
     val target = colorSchemeFor(palette, isDarkTheme(mode), amoled)
-    CompositionLocalProvider(LocalUiFont provides font) {
+    CompositionLocalProvider(
+        LocalUiFont provides font,
+        LocalCornerScale provides style.cornerScale,
+        LocalNavBarStyle provides style.navBar,
+    ) {
         MaterialExpressiveTheme(
             colorScheme = target.animated(),
             motionScheme = MotionScheme.expressive(),
-            shapes = GitaShapes,
+            shapes = remember(style) { gitaShapes(style.cornerScale) },
             typography = gitaTypography(font, hindiInterface),
             content = content,
         )

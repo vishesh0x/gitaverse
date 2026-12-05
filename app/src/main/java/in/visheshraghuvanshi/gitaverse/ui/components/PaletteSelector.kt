@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -39,6 +41,12 @@ import `in`.visheshraghuvanshi.gitaverse.ui.icons.GitaIcons
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.MaterialYouSupported
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.colorSchemeFor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.text.font.FontFamily
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalCornerScale
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cornerScale
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.family
 import `in`.visheshraghuvanshi.gitaverse.R
 
 /** Name shown for each theme mode (System / Light / Dark). */
@@ -82,6 +90,38 @@ fun PaletteSelector(selected: ColorPalette, dark: Boolean, onSelect: (ColorPalet
     }
 }
 
+/** Name and description of each style. */
+private val AppStyle.names: Pair<Int, Int>
+    get() = when (this) {
+        AppStyle.GitaVerse -> R.string.common_gitaverse to R.string.style_gitaverse_detail
+        AppStyle.Manuscript -> R.string.style_manuscript to R.string.style_manuscript_detail
+        AppStyle.Minimal -> R.string.style_minimal to R.string.style_minimal_detail
+        AppStyle.Soft -> R.string.style_soft to R.string.style_soft_detail
+    }
+
+/** Every style, two to a row, each card drawn in its own corners, font and colours. */
+@Composable
+fun StyleSelector(selected: AppStyle, dark: Boolean, onSelect: (AppStyle) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        AppStyle.entries.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { style ->
+                    val (title, subtitle) = style.names
+                    CompositionLocalProvider(LocalCornerScale provides style.cornerScale) {
+                        PaletteCard(
+                            title = stringResource(title), subtitle = stringResource(subtitle),
+                            colors = swatches(style.palette, dark),
+                            selected = selected == style, enabled = true,
+                            onClick = { onSelect(style) }, modifier = Modifier.weight(1f).fillMaxHeight(),
+                            font = style.font.family,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
 /** Four colours that give a feel for a palette. Material You shows the phone's real wallpaper colours. */
 @Composable
 private fun swatches(palette: ColorPalette, dark: Boolean): List<Color> {
@@ -99,6 +139,7 @@ private fun PaletteCard(
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    font: FontFamily? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
     val source = remember { MutableInteractionSource() }
@@ -108,7 +149,7 @@ private fun PaletteCard(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.pressScale(source).semantics { role = Role.RadioButton; this.selected = selected },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = scheme.background,
         border = BorderStroke(border.coerceAtLeast(0.dp), if (selected) scheme.primary else scheme.outlineVariant),
         interactionSource = source,
@@ -120,8 +161,8 @@ private fun PaletteCard(
                 if (selected) Icon(GitaIcons.Check, null, Modifier.size(20.dp), tint = scheme.primary)
             }
             Column {
-                Text(title, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface.copy(alpha = if (enabled) 1f else 0.5f))
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.7f))
+                Text(title, style = MaterialTheme.typography.titleMedium, fontFamily = font, color = scheme.onSurface.copy(alpha = if (enabled) 1f else 0.5f))
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, fontFamily = font, color = scheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else 0.7f))
             }
         }
     }

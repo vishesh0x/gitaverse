@@ -14,6 +14,18 @@ enum class ColorPalette { GitaVerse, MaterialYou, Ocean, Forest, Lotus, Graphite
 /** Typeface for English, transliteration and the interface. Devanagari is always Noto Sans Devanagari. */
 enum class AppFont { PaperMono, Sans, Serif }
 
+/**
+ * A whole look: the shapes and the navigation bar (see ui/theme/Styles.kt), plus the colours and font it starts
+ * with. Choosing a style applies its [palette] and [font]; both can still be changed on their own afterwards.
+ * Stored by name, so keep the names.
+ */
+enum class AppStyle(val palette: ColorPalette, val font: AppFont) {
+    GitaVerse(ColorPalette.GitaVerse, AppFont.PaperMono),
+    Manuscript(ColorPalette.GitaVerse, AppFont.Serif),
+    Minimal(ColorPalette.Graphite, AppFont.Sans),
+    Soft(ColorPalette.Lotus, AppFont.Sans),
+}
+
 /** Preferences shared by every screen. */
 data class UserSettings(
     val name: String = "",
@@ -21,6 +33,7 @@ data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.System,
     val palette: ColorPalette = ColorPalette.GitaVerse,
     val font: AppFont = AppFont.PaperMono,
+    val style: AppStyle = AppStyle.GitaVerse,
     /** Pure black backgrounds in the dark theme (saves power on OLED screens). Has no effect in the light theme. */
     val amoled: Boolean = false,
     /** Language of word-by-word and glossary meanings. */

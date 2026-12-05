@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import `in`.visheshraghuvanshi.gitaverse.data.local.SampleUserData
 import `in`.visheshraghuvanshi.gitaverse.data.migration.LegacyUserData
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
 import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingLog
@@ -51,6 +52,7 @@ class DataStoreUserRepository(
         val theme = stringPreferencesKey("theme")
         val palette = stringPreferencesKey("palette")
         val font = stringPreferencesKey("font")
+        val style = stringPreferencesKey("style")
         val amoled = booleanPreferencesKey("amoled")
         val wordLanguage = stringPreferencesKey("word_language")
         val votdFeatured = booleanPreferencesKey("votd_featured_only")
@@ -98,6 +100,7 @@ class DataStoreUserRepository(
             themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: d.themeMode,
             palette = p[Keys.palette]?.let { runCatching { ColorPalette.valueOf(it) }.getOrNull() } ?: d.palette,
             font = p[Keys.font]?.let { runCatching { AppFont.valueOf(it) }.getOrNull() } ?: d.font,
+            style = p[Keys.style]?.let { runCatching { AppStyle.valueOf(it) }.getOrNull() } ?: d.style,
             amoled = p[Keys.amoled] ?: d.amoled,
             verseOfTheDayFeaturedOnly = p[Keys.votdFeatured] ?: d.verseOfTheDayFeaturedOnly,
             wordLanguage = p[Keys.wordLanguage]?.let { runCatching { WordLanguage.valueOf(it) }.getOrNull() } ?: d.wordLanguage,
@@ -132,6 +135,13 @@ class DataStoreUserRepository(
 
     override suspend fun setPalette(palette: ColorPalette) { store.edit { it[Keys.palette] = palette.name } }
     override suspend fun setFont(font: AppFont) { store.edit { it[Keys.font] = font.name } }
+    override suspend fun setStyle(style: AppStyle) {
+        store.edit {
+            it[Keys.style] = style.name
+            it[Keys.palette] = style.palette.name
+            it[Keys.font] = style.font.name
+        }
+    }
     override suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { store.edit { it[Keys.votdFeatured] = enabled } }
 
     override val verseOfTheDayOverride: Flow<DayVerse?> = store.data.map { p ->

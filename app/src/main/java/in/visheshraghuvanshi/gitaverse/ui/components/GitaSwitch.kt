@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -37,8 +39,8 @@ fun GitaSwitch(checked: Boolean, modifier: Modifier = Modifier, enabled: Boolean
     Box(
         modifier
             .size(width = 56.dp, height = 32.dp)
-            .background(track, RoundedCornerShape(16.dp))
-            .border(2.dp, outline, RoundedCornerShape(16.dp)),
+            .background(track, corners(16.dp))
+            .border(2.dp, outline, corners(16.dp)),
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(
@@ -47,7 +49,7 @@ fun GitaSwitch(checked: Boolean, modifier: Modifier = Modifier, enabled: Boolean
                 .size(thumbSize.coerceAtLeast(0.dp))
                 .background(
                     if (enabled) thumbColor else thumbColor.copy(alpha = 0.38f),
-                    RoundedCornerShape(thumbCorner.coerceAtLeast(0.dp)),
+                    corners(thumbCorner.coerceAtLeast(0.dp)),
                 ),
         )
     }

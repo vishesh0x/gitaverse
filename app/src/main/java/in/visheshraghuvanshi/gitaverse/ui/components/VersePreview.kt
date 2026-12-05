@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,7 +39,7 @@ fun VersePreview(
     modifier: Modifier = Modifier,
     container: Color = MaterialTheme.colorScheme.background,
 ) {
-    Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp), color = container) {
+    Surface(modifier.fillMaxWidth(), shape = corners(28.dp), color = container) {
         Column(Modifier.padding(20.dp).animateContentSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (VerseLanguage.Sanskrit in languages) {
                 Text("कर्मण्येवाधिकारस्ते\nमा फलेषु कदाचन ।", textAlign = TextAlign.Center, style = TextStyle(fontFamily = DevanagariFont, fontWeight = FontWeight.Bold, fontSize = 22.sp, lineHeight = 37.sp).scaled(scale))

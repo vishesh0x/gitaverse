@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -68,7 +70,7 @@ private fun SectionLabel(@StringRes text: Int) {
 private fun ShortcutRow(@StringRes description: Int, @StringRes keys: Int) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(description), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.surfaceContainerHighest) {
+        Surface(shape = corners(8.dp), color = MaterialTheme.colorScheme.surfaceContainerHighest) {
             Text(
                 stringResource(keys),
                 style = MaterialTheme.typography.labelLarge,

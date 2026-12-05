@@ -151,6 +151,15 @@
     <string name="me_colours">Colours</string>
     <string name="me_use_the_gitaverse_palette_or">Pick a palette, or match your wallpaper with Material You</string>
     <string name="me_font">Font</string>
+    <string name="me_style">Style</string>
+    <string name="me_style_help">Shapes, navigation bar, colours and font in one go. Colours and font can still be changed below.</string>
+    <string name="style_gitaverse_detail">Round and expressive, floating bar</string>
+    <string name="style_manuscript">Manuscript</string>
+    <string name="style_manuscript_detail">Square like a printed page, serif, docked bar</string>
+    <string name="style_minimal">Minimal</string>
+    <string name="style_minimal_detail">Quiet greys, clean sans, docked bar</string>
+    <string name="style_soft">Soft</string>
+    <string name="style_soft_detail">Extra round and rosy, floating bar</string>
     <string name="me_font_help">For English, transliteration and the app\'s own text</string>
     <string name="font_paper_mono" translatable="false">Paper Mono</string>
     <string name="font_sans">Sans</string>

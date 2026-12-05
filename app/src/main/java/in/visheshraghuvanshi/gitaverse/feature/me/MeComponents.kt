@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.me
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.expandVertically
@@ -63,6 +65,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import `in`.visheshraghuvanshi.gitaverse.core.util.formatClock
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
+import `in`.visheshraghuvanshi.gitaverse.ui.components.StyleSelector
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.family
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
@@ -191,7 +195,7 @@ fun NameDialog(initial: String, onSave: (String) -> Unit, onDismiss: () -> Unit)
                     onValueChange = { if (it.length <= 24) text = it },
                     singleLine = true,
                     placeholder = { Text(stringResource(R.string.me_what_should_we_call_you)) },
-                    shape = RoundedCornerShape(28.dp),
+                    shape = corners(28.dp),
                     supportingText = {
                         Text(stringResource(R.string.me_24, text.length), Modifier.fillMaxWidth(), textAlign = TextAlign.End)
                     },
@@ -284,7 +288,7 @@ private fun StepperButton(symbol: String, description: String, enabled: Boolean,
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier.size(40.dp).pressScale(source).semantics { role = Role.Button; contentDescription = description },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.38f),
         interactionSource = source,
@@ -308,6 +312,7 @@ fun AppearanceSection(
     onThemeMode: (ThemeMode) -> Unit,
     onPalette: (ColorPalette) -> Unit,
     onFont: (AppFont) -> Unit,
+    onStyle: (AppStyle) -> Unit,
     onAmoled: (Boolean) -> Unit,
     onTextScale: (Float) -> Unit,
     onWidgetsDynamicColor: (Boolean) -> Unit,
@@ -346,6 +351,9 @@ fun AppearanceSection(
                 font = { if (it == AppLanguages.HINDI) DevanagariFont else null },
                 container = MaterialTheme.colorScheme.background,
             )
+            GroupLabel(stringResource(R.string.me_style), stringResource(R.string.me_style_help))
+            StyleSelector(settings.style, dark, onStyle, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
+
             GroupLabel(stringResource(R.string.me_theme))
             ExpressiveChoiceGroup(
                 ThemeMode.entries, settings.themeMode, { it.label }, onThemeMode,
@@ -473,7 +481,7 @@ fun ReminderTimeDialog(initialMinutes: Int, onConfirm: (Int) -> Unit, onDismiss:
     ) {
         Surface(
             Modifier.padding(16.dp),
-            shape = RoundedCornerShape(28.dp),
+            shape = corners(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
             Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {

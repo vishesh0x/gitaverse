@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.expandHorizontally
@@ -140,7 +142,7 @@ private fun GroupButton(
             .heightIn(min = 52.dp)
             .pressScale(source)
             .semantics { role = if (multi) Role.Checkbox else Role.RadioButton; this.selected = selected },
-        shape = RoundedCornerShape(
+        shape = corners(
             topStart = startCorner.coerceAtLeast(0.dp), bottomStart = startCorner.coerceAtLeast(0.dp),
             topEnd = endCorner.coerceAtLeast(0.dp), bottomEnd = endCorner.coerceAtLeast(0.dp),
         ),

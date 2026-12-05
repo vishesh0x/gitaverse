@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.chapter
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
@@ -185,7 +187,7 @@ fun ReadingVerse(verse: Verse, languages: Set<VerseLanguage>, scale: Float, modi
 fun ChapterEndCard(text: String, modifier: Modifier = Modifier) {
     SurfaceCard(
         modifier = modifier.padding(top = 8.dp),
-        shape = RoundedCornerShape(topStart = 48.dp, topEnd = 16.dp, bottomEnd = 48.dp, bottomStart = 48.dp),
+        shape = corners(topStart = 48.dp, topEnd = 16.dp, bottomEnd = 48.dp, bottomStart = 48.dp),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(24.dp),
     ) {
         Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())

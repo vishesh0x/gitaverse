@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.search
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -40,7 +42,7 @@ import `in`.visheshraghuvanshi.gitaverse.R
 @Composable
 fun RecentRow(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-    Surface(onClick = onClick, modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).focusRing(source, 20.dp), shape = RoundedCornerShape(20.dp), color = androidx.compose.ui.graphics.Color.Transparent, interactionSource = source) {
+    Surface(onClick = onClick, modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).focusRing(source, 20.dp), shape = corners(20.dp), color = androidx.compose.ui.graphics.Color.Transparent, interactionSource = source) {
         Row(Modifier.padding(horizontal = 8.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(GitaIcons.History, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
@@ -86,7 +88,7 @@ fun ChapterResultCard(chapter: Chapter, query: String, onClick: () -> Unit, modi
             NumberBadge(
                 56.dp, text = stringResource(R.string.common_text, chapter.number),
                 container = scheme.secondaryContainer, content = scheme.onSecondaryContainer,
-                shape = RoundedCornerShape(16.dp), textStyle = MaterialTheme.typography.headlineSmall,
+                shape = corners(16.dp), textStyle = MaterialTheme.typography.headlineSmall,
             )
             Column(Modifier.weight(1f)) {
                 Text(chapter.sanskritName, style = MaterialTheme.typography.titleMedium.devanagari().copy(fontSize = 19.sp))
@@ -108,7 +110,7 @@ fun VerseResultCard(verse: Verse, query: String, onClick: () -> Unit, modifier: 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             VerseTag(verse.id.toString())
             verse.tags.take(2).forEach { tag ->
-                Surface(shape = RoundedCornerShape(10.dp), color = scheme.surfaceContainerHigh) {
+                Surface(shape = corners(10.dp), color = scheme.surfaceContainerHigh) {
                     Text(
                         highlighted(tag, query, scheme.primaryContainer, scheme.onPrimaryContainer),
                         style = MaterialTheme.typography.labelMedium,

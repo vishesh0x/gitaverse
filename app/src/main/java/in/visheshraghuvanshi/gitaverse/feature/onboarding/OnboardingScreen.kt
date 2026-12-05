@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.onboarding
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -188,7 +190,7 @@ fun OnboardingScreen(
         // Phones use the whole screen; tablets show the tour on a centred rounded card.
         Surface(
             modifier = (if (wide) Modifier.padding(24.dp).widthIn(max = 640.dp).heightIn(max = 820.dp) else Modifier).fillMaxSize(),
-            shape = RoundedCornerShape(if (wide) 56.dp else 0.dp),
+            shape = corners(if (wide) 56.dp else 0.dp),
             color = MaterialTheme.colorScheme.background,
             shadowElevation = if (wide) 12.dp else 0.dp,
         ) {
@@ -339,7 +341,7 @@ private fun WordsStep(wordLanguage: WordLanguage, onWordLanguage: (WordLanguage)
         containerColor = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         bordered = false,
-        shape = RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp, bottomEnd = 40.dp, bottomStart = 12.dp),
+        shape = corners(topStart = 40.dp, topEnd = 40.dp, bottomEnd = 40.dp, bottomStart = 12.dp),
         contentPadding = PaddingValues(24.dp),
     ) {
         ExpressiveChoiceGroup(
@@ -417,7 +419,7 @@ private fun DoneStep(name: String, onName: (String) -> Unit, languages: Set<Vers
     OutlinedTextField(
         value = name, onValueChange = onName, singleLine = true,
         placeholder = { Text(stringResource(R.string.common_your_name)) },
-        shape = RoundedCornerShape(28.dp),
+        shape = corners(28.dp),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
         modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
@@ -453,7 +455,7 @@ private fun BottomBar(step: Int, compact: Boolean, onBack: () -> Unit, onNext: (
     val verticalPadding by animateDpAsState(if (compact) 8.dp else 12.dp, if (reduceMotion) snap() else motion.defaultSpatialSpec(), label = "barPadding")
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(40.dp),
+        shape = corners(40.dp),
         color = scheme.surfaceContainerHigh,
         shadowElevation = 6.dp,
     ) {
@@ -521,7 +523,7 @@ private fun MorphingNextButton(step: Int, size: androidx.compose.ui.unit.Dp, onC
     Surface(
         onClick = onClick,
         modifier = Modifier.size(size).pressScale(source, 0.92f).graphicsLayer { rotationZ = turn },
-        shape = RoundedCornerShape(topStart.coerceAtLeast(0.dp), topEnd.coerceAtLeast(0.dp), bottomEnd.coerceAtLeast(0.dp), bottomStart.coerceAtLeast(0.dp)),
+        shape = corners(topStart.coerceAtLeast(0.dp), topEnd.coerceAtLeast(0.dp), bottomEnd.coerceAtLeast(0.dp), bottomStart.coerceAtLeast(0.dp)),
         color = scheme.primary,
         contentColor = scheme.onPrimary,
         interactionSource = source,

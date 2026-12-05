@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.reader
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -121,7 +123,7 @@ fun ToolPill(
     Surface(
         onClick = onClick,
         modifier = modifier.heightIn(min = 48.dp).pressScale(source).semantics { role = Role.Button; this.selected = selected },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = container,
         contentColor = if (selected) scheme.onTertiaryContainer else scheme.onSurface,
         border = if (selected) null else BorderStroke(1.dp, scheme.outlineVariant),
@@ -247,7 +249,7 @@ fun ReaderDock(
     val scheme = MaterialTheme.colorScheme
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(36.dp),
+        shape = corners(36.dp),
         color = scheme.surfaceContainerHigh,
         shadowElevation = 6.dp,
     ) {
@@ -256,7 +258,7 @@ fun ReaderDock(
             Surface(
                 onClick = onPrevious, enabled = hasPrevious,
                 modifier = Modifier.size(56.dp).pressScale(prevSource).semantics { role = Role.Button },
-                shape = RoundedCornerShape(28.dp), color = scheme.background, contentColor = scheme.onSurface,
+                shape = corners(28.dp), color = scheme.background, contentColor = scheme.onSurface,
                 interactionSource = prevSource,
             ) {
                 Box(Modifier.alphaIf(!hasPrevious), contentAlignment = Alignment.Center) {
@@ -271,7 +273,7 @@ fun ReaderDock(
             Surface(
                 onClick = onNext, enabled = hasNext,
                 modifier = Modifier.weight(1f).heightIn(min = 56.dp).pressScale(nextSource),
-                shape = RoundedCornerShape(28.dp), color = scheme.primary, contentColor = scheme.onPrimary,
+                shape = corners(28.dp), color = scheme.primary, contentColor = scheme.onPrimary,
                 interactionSource = nextSource,
             ) {
                 Row(Modifier.alphaIf(!hasNext).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {

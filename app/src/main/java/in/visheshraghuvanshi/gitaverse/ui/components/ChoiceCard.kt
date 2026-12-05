@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -58,7 +60,7 @@ fun ChoiceCard(
     Surface(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().pressScale(source).semantics { role = Role.RadioButton; this.selected = selected },
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        shape = corners(corner.coerceAtLeast(0.dp)),
         color = container,
         contentColor = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
         interactionSource = source,
@@ -66,7 +68,7 @@ fun ChoiceCard(
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(
                 Modifier.size(52.dp),
-                shape = RoundedCornerShape(tileCorner.coerceAtLeast(0.dp)),
+                shape = corners(tileCorner.coerceAtLeast(0.dp)),
                 color = tile,
                 contentColor = if (selected) scheme.onPrimary else scheme.onSecondaryContainer,
             ) { Box(contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(26.dp)) } }
@@ -100,13 +102,13 @@ fun ToggleCard(
     Surface(
         onClick = { onCheckedChange(!checked) },
         modifier = modifier.fillMaxWidth().pressScale(source).semantics { role = Role.Switch; toggleableState = if (checked) ToggleableState.On else ToggleableState.Off },
-        shape = RoundedCornerShape(28.dp),
+        shape = corners(28.dp),
         color = container,
         contentColor = if (checked) scheme.onPrimaryContainer else scheme.onSurface,
         interactionSource = source,
     ) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(Modifier.size(52.dp), shape = RoundedCornerShape(16.dp), color = if (checked) scheme.primary else scheme.secondaryContainer, contentColor = if (checked) scheme.onPrimary else scheme.onSecondaryContainer) {
+            Surface(Modifier.size(52.dp), shape = corners(16.dp), color = if (checked) scheme.primary else scheme.secondaryContainer, contentColor = if (checked) scheme.onPrimary else scheme.onSecondaryContainer) {
                 Box(contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(26.dp)) }
             }
             Column(Modifier.weight(1f)) {

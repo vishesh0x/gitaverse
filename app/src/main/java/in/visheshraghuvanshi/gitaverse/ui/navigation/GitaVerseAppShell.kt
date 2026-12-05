@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.navigation
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalNavBarStyle
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.NavBarStyle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -122,7 +124,8 @@ fun GitaVerseAppShell(modifier: Modifier = Modifier, deepLink: DeepLink? = null)
                     enter = slideInVertically(motion.defaultSpatialSpec<IntOffset>()) { it } + fadeIn(motion.defaultEffectsSpec()),
                     exit = slideOutVertically(motion.defaultSpatialSpec<IntOffset>()) { it } + fadeOut(motion.defaultEffectsSpec()),
                 ) {
-                    FloatingNavBar(selected, onSelect, onSearch)
+                    if (LocalNavBarStyle.current == NavBarStyle.Docked) DockedNavBar(selected, onSelect, onSearch)
+                    else FloatingNavBar(selected, onSelect, onSearch)
                 }
             } else {
                 Row(Modifier.fillMaxSize()) {

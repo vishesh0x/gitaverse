@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.saved
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,7 +78,7 @@ fun SortButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
     Surface(
         onClick = onClick,
         modifier = modifier.heightIn(min = 48.dp),
-        shape = RoundedCornerShape(24.dp),
+        shape = corners(24.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     ) {
@@ -126,7 +128,7 @@ fun SavedVerseCard(
         Surface(
             onClick = onPickCollection,
             modifier = Modifier.padding(top = 16.dp).heightIn(min = 32.dp),
-            shape = RoundedCornerShape(12.dp),
+            shape = corners(12.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
             Text(

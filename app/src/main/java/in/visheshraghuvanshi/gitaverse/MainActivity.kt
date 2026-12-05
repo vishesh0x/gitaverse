@@ -149,7 +149,7 @@ class MainActivity : ComponentActivity() {
                 }
 
                 CompositionLocalProvider(LocalAppLanguage provides appLanguage, LocalKeyShortcuts provides keyShortcuts) {
-                    GitaVerseTheme(mode = settings.themeMode, palette = settings.palette, amoled = settings.amoled, font = settings.font) {
+                    GitaVerseTheme(mode = settings.themeMode, palette = settings.palette, amoled = settings.amoled, font = settings.font, style = settings.style) {
                         AppRoot(onboardingDone = settings.onboardingDone, deepLink = deepLink)
                     }
                 }
