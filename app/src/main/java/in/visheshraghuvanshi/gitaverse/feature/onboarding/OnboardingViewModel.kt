@@ -3,8 +3,7 @@ package `in`.visheshraghuvanshi.gitaverse.feature.onboarding
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import `in`.visheshraghuvanshi.gitaverse.core.util.launchSafely
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.UserSettings
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseLanguage
@@ -24,13 +23,12 @@ data class OnboardingChoices(
 )
 
 class OnboardingViewModel(private val user: UserRepository) : ViewModel() {
-    /** Live settings, so choosing a theme, palette or word language in the tour re-themes the screen straight away. */
+    /** Live settings, so choosing a theme, light or dark, or a word language in the tour re-themes the screen straight away. */
     val settings: StateFlow<UserSettings> =
         user.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UserSettings())
 
     fun setThemeMode(mode: ThemeMode) { launchSafely { user.setThemeMode(mode) } }
-    fun setPalette(palette: ColorPalette) { launchSafely { user.setPalette(palette) } }
-    fun setStyle(style: AppStyle) { launchSafely { user.setStyle(style) } }
+    fun setTheme(theme: AppTheme) { launchSafely { user.setTheme(theme) } }
     fun setAmoled(enabled: Boolean) { launchSafely { user.setAmoled(enabled) } }
     fun setWordLanguage(language: WordLanguage) { launchSafely { user.setWordLanguage(language) } }
 

@@ -1,8 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.testing
 
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingProgress
 import `in`.visheshraghuvanshi.gitaverse.domain.model.SavedVerse
@@ -54,9 +52,7 @@ class FakeUserRepository(initial: UserSettings = UserSettings()) : UserRepositor
     override suspend fun setLanguages(languages: Set<VerseLanguage>) = state.update { it.copy(languages = languages) }
     override suspend fun setThemeMode(mode: ThemeMode) = state.update { it.copy(themeMode = mode) }
     override suspend fun setTextScale(scale: Float) = state.update { it.copy(textScale = scale) }
-    override suspend fun setPalette(palette: ColorPalette) = state.update { it.copy(palette = palette) }
-    override suspend fun setFont(font: AppFont) = state.update { it.copy(font = font) }
-    override suspend fun setStyle(style: AppStyle) = state.update { it.copy(style = style, palette = style.palette, font = style.font) }
+    override suspend fun setTheme(theme: AppTheme) = state.update { it.copy(theme = theme) }
     override suspend fun setAmoled(enabled: Boolean) = state.update { it.copy(amoled = enabled) }
     override suspend fun setWordLanguage(language: WordLanguage) = state.update { it.copy(wordLanguage = language) }
     override suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) = state.update { it.copy(verseOfTheDayFeaturedOnly = enabled) }

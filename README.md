@@ -47,11 +47,17 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 
 **Look and feel**
 - Material 3 Expressive design: springy buttons, tonal cards, large rounded shapes.
-- Light, dark or follow the system, with an optional pure-black AMOLED theme. Six colour themes: GitaVerse, Material You, Ocean, Forest, Lotus and Graphite.
-- Font choice: Paper Mono, Sans or Serif (the phone's own, so nothing is downloaded). Each option is shown in its own font.
-- Four styles, each a complete look: GitaVerse (round and expressive, floating pill), Manuscript (square like a printed page, serif, docked bar), Minimal (quiet greys, clean sans, docked bar) and Soft (extra round and rosy). A style sets the corners of every card and button, the navigation bar, and its own colours and font, which can still be changed on their own.
-- Five app icons (Classic, Saffron, Lotus, Sky, Leaf) under Me > Appearance > App icon.
-- Floating navigation pill; swipe it to change tab.
+- Eight themes under Me > Appearance, each a complete look designed as a whole (colours for light and dark, typeface, corner shapes, card style and navigation bar), and each previewed in its own look:
+  - **GitaVerse**: saffron and indigo on warm paper, Paper Mono, soft round cards and the floating pill.
+  - **Material You**: the wallpaper's colours in the phone's own type (Android 12+).
+  - **Festival**: violet night, marigold and rose; round Fredoka and very round, borderless cards.
+  - **Timetable**: the verse on a navy departure board, line-blue actions and signal-yellow notes on cool white; Barlow signage type, crisp ruled cards, docked bar.
+  - **Honey**: honey yellow and glossy black on soft greys; white grouped cards, the phone's own type, docked bar.
+  - **Sticker**: coral, cream and pastels; bold ink outlines with hard shadows and chunky Space Grotesk.
+  - **Palm Leaf**: an old manuscript, ink on parchment with kumkum red and turmeric gold; EB Garamond, square corners.
+  - **Ink**: black ink on rice paper with a vermilion seal for every action; geometric Jost, square and quiet.
+- Light, dark or follow the system in every theme, with an optional pure-black AMOLED mode.
+- Floating navigation pill (swipe it to change tab), or a full-width docked bar in the Timetable, Honey, Palm Leaf and Ink themes.
 - Phones, tablets, foldables and desktop windows, portrait and landscape. Layouts follow the Material window size classes (Compact under 600dp, Medium from 600dp with a side rail, Expanded from 840dp with two columns); on Expanded windows the chapter list sits beside the open chapter.
 - Predictive back gestures.
 - Full keyboard support: Tab/arrows and Enter/Space for every control, Ctrl+1 to Ctrl+4 switch tab, `/` or Ctrl+K opens search, Esc or Alt+← goes back, `?` lists all shortcuts. In the reader: N/→/Page Down and P/←/Page Up for next and previous verse, B to bookmark, T for text size, Ctrl+C copies the verse. Anywhere: Ctrl+= / Ctrl+− / Ctrl+0 change the text size, Ctrl+N opens a new window, F11 toggles full screen.
@@ -68,7 +74,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 **Home-screen widgets and shortcuts** (Jetpack Glance)
 - Streak and goal: your streak and today's progress towards your goal.
 - Verse of the day: today's verse in your languages; tap to read it. Resizes from 2×2 (reference and start of the verse) to 4×3 (whole verse and a translation).
-- Both redraw just after midnight and follow the app's theme, colours and font, with their own Material You switch under Me > Appearance (Android 12+).
+- Both redraw just after midnight and follow the app's theme (colours and font), with their own Material You switch under Me > Appearance (Android 12+).
 - Launcher shortcuts (long-press the app icon): Continue reading, Verse of the day, Search.
 
 **Private by design**
@@ -83,7 +89,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 |---|---|---|
 | Sanskrit verses, transliteration, Hindi and English translations | Gita app by the Ved Vyas Foundation, [github.com/gita/gita](https://github.com/gita/gita) | Unlicense (public domain) |
 | Word-by-word meanings, glossary, chapter overviews, verse takeaways and reflections | Written with **Claude** (Anthropic), an AI assistant | AI-generated, may contain mistakes |
-| Fonts: Paper Mono, Noto Sans Devanagari | Their authors | SIL Open Font License 1.1 (texts in `app/src/main/assets/fonts/`) |
+| Fonts: Paper Mono, Noto Sans Devanagari, Fredoka, Barlow, Space Grotesk, EB Garamond, Jost | Their authors | SIL Open Font License 1.1 (texts in `app/src/main/assets/fonts/`) |
 
 Please check the word meanings against a trusted teacher or edition before relying on them for serious study.
 The credits shown in the app live in `app/src/main/assets/content/credits.json`.
@@ -166,7 +172,7 @@ For release signing, create `keystore.properties` next to `settings.gradle.kts` 
 | Feedback email, privacy, terms, website and source links | `core/config/AppInfo.kt` (a blank link hides its button) |
 | Demo reader for screenshots | `USE_SAMPLE_USER_DATA` in `AppInfo.kt` (keep `false` for release) |
 | Fonts | `app/src/main/assets/fonts/`, loaded by `ui/theme/AppFonts.kt` |
-| Colours, shapes, type | `ui/theme/` |
+| Themes (colours, shapes, type, cards) | `ui/theme/Themes.kt`, `ui/theme/` |
 | R8 rules | `app/proguard-rules.pro` |
 
 ## Before a release
@@ -174,7 +180,7 @@ For release signing, create `keystore.properties` next to `settings.gradle.kts` 
 1. Set `WEBSITE_URL` in `AppInfo.kt` if you want a website button, and make sure `USE_SAMPLE_USER_DATA` is `false`.
 2. Check the licence details of the translators whose work appears in the Ved Vyas Foundation data, and keep that proof.
 3. Create a signing key, build with `./gradlew :app:bundleRelease`, and raise `versionCode` above the one on Google Play.
-4. Test the **release** build on a phone, a tablet and a desktop window (Android Studio's "Desktop" emulator or a Googlebook/Chromebook: resize the window, open a second one, right-click, keyboard only, Ctrl+scroll) in light, dark and Material You, including the reminder, a chapter opened from a notification, and killing the app from recents then reopening it (also after locking and unlocking the screen).
+4. Test the **release** build on a phone, a tablet and a desktop window (Android Studio's "Desktop" emulator or a Googlebook/Chromebook: resize the window, open a second one, right-click, keyboard only, Ctrl+scroll) in light and dark and in every theme, including the reminder, a chapter opened from a notification, and killing the app from recents then reopening it (also after locking and unlocking the screen).
 5. In Play Console: fill in the Data safety form (the app collects and shares nothing), add the privacy policy URL, and complete the content rating and target audience forms.
 6. Replace screenshots with real captures of the Home, Reader, Chapters, Saved, Search, Me, welcome tour, dark theme, a tablet and the widget.
 

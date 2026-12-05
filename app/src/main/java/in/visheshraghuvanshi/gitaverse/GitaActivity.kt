@@ -133,23 +133,23 @@ class GitaActivity : ComponentActivity() {
             // light mode with the app set to dark would otherwise show a light flash behind the first screen.
             val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             val firstDark = when (first.themeMode) { ThemeMode.Dark -> true; ThemeMode.Light -> false; ThemeMode.System -> systemDark }
-            window.setBackgroundDrawable(ColorDrawable(colorSchemeFor(this@GitaActivity, first.palette, firstDark, first.amoled).background.toArgb()))
+            window.setBackgroundDrawable(ColorDrawable(colorSchemeFor(this@GitaActivity, first.theme, firstDark, first.amoled).background.toArgb()))
             setContent {
-                // The theme follows the reader's choices (System / Light / Dark and the colour palette) live.
+                // The theme follows the reader's choices (the theme, and System / Light / Dark) live.
                 val settings by container.userRepository.settings.collectAsStateWithLifecycle(initialValue = first)
                 val dark = isDarkTheme(settings.themeMode)
 
                 // Status and navigation bar icons must match the app's theme, not just the phone's.
-                val background = colorSchemeFor(settings.palette, dark, settings.amoled).background.toArgb()
+                val background = colorSchemeFor(settings.theme, dark, settings.amoled).background.toArgb()
                 DisposableEffect(dark, background) {
-                    // The window colour shows behind screen transitions, so it follows the palette and AMOLED too.
+                    // The window colour shows behind screen transitions, so it follows the theme and AMOLED too.
                     window.setBackgroundDrawable(ColorDrawable(background))
                     setBarIcons(dark)
                     onDispose {}
                 }
 
                 CompositionLocalProvider(LocalAppLanguage provides appLanguage, LocalKeyShortcuts provides keyShortcuts) {
-                    GitaVerseTheme(mode = settings.themeMode, palette = settings.palette, amoled = settings.amoled, font = settings.font, style = settings.style) {
+                    GitaVerseTheme(mode = settings.themeMode, theme = settings.theme, amoled = settings.amoled) {
                         AppRoot(onboardingDone = settings.onboardingDone, deepLink = deepLink)
                     }
                 }

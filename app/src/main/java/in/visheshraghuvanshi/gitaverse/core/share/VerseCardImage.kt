@@ -1,8 +1,8 @@
 package `in`.visheshraghuvanshi.gitaverse.core.share
 
 import androidx.compose.ui.graphics.toArgb
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.look
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.staticScheme
 import android.content.ClipData
 import android.content.Context
@@ -33,7 +33,7 @@ import kotlinx.coroutines.withContext
 /**
  * A verse as a picture to share (status updates, chats that do not keep line breaks, printing): the Sanskrit on the
  * app's hero card, the translations the reader has switched on, and the reference. Always in the light version of
- * the reader's palette (GitaVerse for Material You, whose colours depend on the phone), in the reader's font. 1080 x 1350 px (4:5), the size most apps show uncropped.
+ * the reader's theme (GitaVerse colours for Material You, whose colours depend on the phone), in the theme's font. 1080 x 1350 px (4:5), the size most apps show uncropped.
  */
 object VerseCardImage {
     const val WIDTH = 1080
@@ -44,10 +44,10 @@ object VerseCardImage {
         context: Context,
         verse: Verse,
         languages: Set<VerseLanguage>,
-        palette: ColorPalette = ColorPalette.GitaVerse,
-        font: AppFont = AppFont.PaperMono,
+        theme: AppTheme = AppTheme.GitaVerse,
     ): Bitmap {
-        val scheme = staticScheme(palette, dark = false)
+        val scheme = staticScheme(theme, dark = false)
+        val font = theme.look.font
         val background = scheme.surface.toArgb()
         val card = scheme.primaryContainer.toArgb()
         val onCard = scheme.onPrimaryContainer.toArgb()
@@ -118,12 +118,11 @@ object VerseCardImage {
         context: Context,
         verse: Verse,
         languages: Set<VerseLanguage>,
-        palette: ColorPalette = ColorPalette.GitaVerse,
-        font: AppFont = AppFont.PaperMono,
+        theme: AppTheme = AppTheme.GitaVerse,
     ): Boolean {
         val uri = try {
             withContext(Dispatchers.IO) {
-                save(context, render(context, verse, languages, palette, font), "verse_${verse.id.chapter}_${verse.id.verse}.png")
+                save(context, render(context, verse, languages, theme), "verse_${verse.id.chapter}_${verse.id.verse}.png")
             }
         } catch (e: CancellationException) {
             throw e

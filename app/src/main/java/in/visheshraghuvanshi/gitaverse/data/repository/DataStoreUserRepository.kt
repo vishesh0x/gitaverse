@@ -10,9 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import `in`.visheshraghuvanshi.gitaverse.data.local.SampleUserData
 import `in`.visheshraghuvanshi.gitaverse.data.migration.LegacyUserData
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingLog
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingProgress
@@ -50,6 +48,8 @@ class DataStoreUserRepository(
         val name = stringPreferencesKey("name")
         val languages = stringSetPreferencesKey("languages")
         val theme = stringPreferencesKey("theme")
+        val appTheme = stringPreferencesKey("app_theme")
+        // Before themes (2.3.0 and older): the colour palette, font and style were chosen one by one.
         val palette = stringPreferencesKey("palette")
         val font = stringPreferencesKey("font")
         val style = stringPreferencesKey("style")
@@ -98,9 +98,7 @@ class DataStoreUserRepository(
                 ?.mapNotNull { runCatching { VerseLanguage.valueOf(it) }.getOrNull() }
                 ?.toSet()?.takeIf { it.isNotEmpty() } ?: d.languages,
             themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: d.themeMode,
-            palette = p[Keys.palette]?.let { runCatching { ColorPalette.valueOf(it) }.getOrNull() } ?: d.palette,
-            font = p[Keys.font]?.let { runCatching { AppFont.valueOf(it) }.getOrNull() } ?: d.font,
-            style = p[Keys.style]?.let { runCatching { AppStyle.valueOf(it) }.getOrNull() } ?: d.style,
+            theme = p[Keys.appTheme]?.let { runCatching { AppTheme.valueOf(it) }.getOrNull() } ?: olderTheme(p) ?: d.theme,
             amoled = p[Keys.amoled] ?: d.amoled,
             verseOfTheDayFeaturedOnly = p[Keys.votdFeatured] ?: d.verseOfTheDayFeaturedOnly,
             wordLanguage = p[Keys.wordLanguage]?.let { runCatching { WordLanguage.valueOf(it) }.getOrNull() } ?: d.wordLanguage,
@@ -133,14 +131,22 @@ class DataStoreUserRepository(
 
     override suspend fun setTextScale(scale: Float) { store.edit { it[Keys.textScale] = scale.coerceIn(0.9f, 1.4f) } }
 
-    override suspend fun setPalette(palette: ColorPalette) { store.edit { it[Keys.palette] = palette.name } }
-    override suspend fun setFont(font: AppFont) { store.edit { it[Keys.font] = font.name } }
-    override suspend fun setStyle(style: AppStyle) {
+    override suspend fun setTheme(theme: AppTheme) {
         store.edit {
-            it[Keys.style] = style.name
-            it[Keys.palette] = style.palette.name
-            it[Keys.font] = style.font.name
+            it[Keys.appTheme] = theme.name
+            it.remove(Keys.palette); it.remove(Keys.font); it.remove(Keys.style)
         }
+    }
+
+    /**
+     * The closest theme to what was chosen before themes existed: Material You stays Material You, and the
+     * Manuscript and Minimal styles become Palm Leaf and Ink. Everything else was a variation on GitaVerse.
+     */
+    private fun olderTheme(p: Preferences): AppTheme? = when {
+        p[Keys.palette] == "MaterialYou" -> AppTheme.MaterialYou
+        p[Keys.style] == "Manuscript" -> AppTheme.PalmLeaf
+        p[Keys.style] == "Minimal" -> AppTheme.Ink
+        else -> null
     }
     override suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { store.edit { it[Keys.votdFeatured] = enabled } }
 
@@ -258,7 +264,7 @@ class DataStoreUserRepository(
             }
             fillIfAbsent(Keys.name, legacy.name)
             fillIfAbsent(Keys.theme, legacy.themeMode?.name)
-            fillIfAbsent(Keys.palette, legacy.palette?.name)
+            fillIfAbsent(Keys.appTheme, legacy.theme?.name)
             fillIfAbsent(Keys.onboarded, legacy.onboardingDone)
             fillIfAbsent(Keys.reminderOn, legacy.reminderEnabled)
             fillIfAbsent(Keys.reminderMinutes, legacy.reminderMinutes)

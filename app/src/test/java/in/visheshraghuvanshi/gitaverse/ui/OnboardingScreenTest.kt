@@ -1,8 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui
 
 import androidx.compose.ui.test.performScrollTo
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
@@ -149,11 +148,11 @@ class OnboardingScreenTest {
     @Test fun theLookStepSavesThemeAndAmoledStraightAway() {
         show()
         goToStep(6)
-        rule.onNodeWithText("Dark").performClick()
+        rule.onNodeWithText("Dark").performScrollTo().performClick()
         rule.waitForIdle()
         assertEquals(ThemeMode.Dark, repo.state.value.themeMode)
 
-        rule.onNodeWithText("AMOLED black").performClick()
+        rule.onNodeWithText("AMOLED black").performScrollTo().performClick()
         rule.waitForIdle()
         assertTrue(repo.state.value.amoled)
 
@@ -162,12 +161,11 @@ class OnboardingScreenTest {
         assertEquals(false, repo.state.value.amoled)
     }
 
-    @Test fun theLookStepOffersStylesAndAppliesTheirColoursAndFont() {
+    @Test fun theLookStepOffersTheThemes() {
         show()
         goToStep(6)
-        rule.onNodeWithText("Manuscript").performScrollTo().performClick()
+        rule.onNodeWithText("Palm Leaf").performScrollTo().performClick()
         rule.waitForIdle()
-        assertEquals(AppStyle.Manuscript, repo.state.value.style)
-        assertEquals(AppFont.Serif, repo.state.value.font)
+        assertEquals(AppTheme.PalmLeaf, repo.state.value.theme)
     }
 }

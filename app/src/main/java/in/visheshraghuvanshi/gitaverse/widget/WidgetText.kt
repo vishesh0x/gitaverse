@@ -28,7 +28,7 @@ import androidx.glance.layout.width
 import androidx.glance.unit.ColorProvider
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.AppFonts
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalUiFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.ThemeFont
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.scriptRuns
 import kotlin.math.ceil
 
@@ -90,7 +90,7 @@ internal fun renderWidgetText(
     weight: FontWeight,
     maxLines: Int,
     align: Layout.Alignment,
-    font: AppFont = AppFont.PaperMono,
+    font: ThemeFont = ThemeFont.PaperMono,
 ): RenderedText {
     val metrics = context.resources.displayMetrics
     val density = metrics.density

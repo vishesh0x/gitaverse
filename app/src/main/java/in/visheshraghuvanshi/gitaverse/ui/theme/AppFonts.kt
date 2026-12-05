@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.res.AssetManager
 import android.graphics.Typeface
 import android.os.Build
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
@@ -13,48 +12,45 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 
 /**
- * The app's two typefaces, loaded from `assets/fonts` (see the README in that folder): Paper Mono for English and
- * roman script, Noto Sans Devanagari for Hindi and Sanskrit. If a file is missing the system monospace or sans is used.
+ * The app's typefaces, loaded from `assets/fonts` (see the README in that folder): one Latin face per theme
+ * ([ThemeFont]) and Noto Sans Devanagari for Hindi and Sanskrit in every theme. If a file is missing the system
+ * font is used instead.
  *
  * An offline app has to ship its fonts; it cannot download them. Static files (one per weight) and variable
  * files (one file, all weights) are both understood.
  */
 object AppFonts {
-    /** English, roman script and all UI text (Paper Mono). */
-    var ui: FontFamily = FontFamily.Monospace
-        private set
-
     /** Hindi, Sanskrit and all Devanagari (Noto Sans Devanagari). */
     var devanagari: FontFamily = FontFamily.SansSerif
         private set
 
+    private val families = ConcurrentHashMap<ThemeFont, FontFamily>()
+
+    /** Paper Mono, the GitaVerse face. */
+    val ui: FontFamily get() = family(ThemeFont.PaperMono)
+
+    /** The Compose family for [font]: its bundled files, or the system font it stands in for. */
+    fun family(font: ThemeFont): FontFamily = families[font] ?: font.fallback
+
     fun init(context: Context) {
         val assets = context.assets
         val present = runCatching { assets.list(FOLDER)?.toSet() }.getOrNull().orEmpty()
-        ui = family(
-            assets, present, "papermono",
-            weights = ALL_WEIGHTS,
-        ) ?: FontFamily.Monospace
-        devanagari = family(
-            assets, present, "notosansdevanagari",
-            weights = ALL_WEIGHTS,
-        ) ?: FontFamily.SansSerif
+        devanagari = family(assets, present, "notosansdevanagari") ?: FontFamily.SansSerif
+        ThemeFont.entries.forEach { font ->
+            val file = font.file ?: return@forEach
+            family(assets, present, file)?.let { families[font] = it }
+        }
     }
 
-    private fun family(
-        assets: AssetManager,
-        present: Set<String>,
-        base: String,
-        weights: List<Pair<FontWeight, String>>,
-    ): FontFamily? {
+    private fun family(assets: AssetManager, present: Set<String>, base: String): FontFamily? {
         val variable = "${base}_variable.ttf"
         val fonts: List<Font> =
             if (variable in present) {
-                weights.map { (weight, _) ->
+                ALL_WEIGHTS.map { (weight, _) ->
                     Font("$FOLDER/$variable", assets, weight, variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)))
                 }
             } else {
-                weights.mapNotNull { (weight, suffix) ->
+                ALL_WEIGHTS.mapNotNull { (weight, suffix) ->
                     val file = "${base}_$suffix.ttf"
                     if (file in present) Font("$FOLDER/$file", assets, weight) else null
                 }
@@ -66,20 +62,19 @@ object AppFonts {
 
     /**
      * The same fonts as a platform [Typeface], for places Compose does not draw: the home-screen widgets and the
-     * shared verse picture draw their text onto a bitmap with these. Latin text follows the reader's [font]; the
-     * phone's own sans and serif need no file. Falls back to the system monospace or sans if a file is missing.
+     * shared verse picture draw their text onto a bitmap with these. Latin text is in the theme's [font]; the
+     * phone's own sans needs no file. Falls back to the system font if a file is missing.
      */
-    fun typeface(context: Context, devanagari: Boolean, weight: FontWeight, font: AppFont = AppFont.PaperMono): Typeface {
-        if (!devanagari && font != AppFont.PaperMono) {
-            val family = if (font == AppFont.Serif) Typeface.SERIF else Typeface.SANS_SERIF
-            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Typeface.create(family, weight.weight, false)
-            else Typeface.create(family, if (weight >= FontWeight.SemiBold) Typeface.BOLD else Typeface.NORMAL)
+    fun typeface(context: Context, devanagari: Boolean, weight: FontWeight, font: ThemeFont = ThemeFont.PaperMono): Typeface {
+        val base = if (devanagari) "notosansdevanagari" else font.file
+        if (base == null) {
+            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Typeface.create(Typeface.SANS_SERIF, weight.weight, false)
+            else Typeface.create(Typeface.SANS_SERIF, if (weight >= FontWeight.SemiBold) Typeface.BOLD else Typeface.NORMAL)
         }
-        val base = if (devanagari) "notosansdevanagari" else "papermono"
         val nearest = ALL_WEIGHTS.minBy { abs(it.first.weight - weight.weight) }
         return typefaces.getOrPut("$base/${nearest.second}") {
             loadTypeface(context.assets, base, nearest.second, nearest.first)
-                ?: if (devanagari) Typeface.SANS_SERIF else Typeface.MONOSPACE
+                ?: if (devanagari) Typeface.SANS_SERIF else font.fallbackTypeface
         }
     }
 

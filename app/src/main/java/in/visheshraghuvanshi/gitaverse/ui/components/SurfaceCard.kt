@@ -1,6 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
-import androidx.compose.foundation.BorderStroke
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardBorder
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardShadow
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -18,7 +19,8 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Container card (32dp corners by default). Passing [onClick] makes it tappable with a spring press.
- * [bordered] draws the hairline used on neutral surfaces; coloured containers (secondary, primary) skip it.
+ * [bordered] marks a neutral card, which gets the theme's line ([cardBorder]); coloured containers (secondary,
+ * primary) pass false. Sticker cards get an outline and a hard shadow either way.
  */
 @Composable
 fun SurfaceCard(
@@ -33,7 +35,7 @@ fun SurfaceCard(
     contentPadding: PaddingValues = PaddingValues(20.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val border = if (bordered) BorderStroke(borderWidth, borderColor) else null
+    val border = cardBorder(bordered, borderColor, borderWidth)
     val inner: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().padding(contentPadding), content = content)
     }
@@ -41,7 +43,7 @@ fun SurfaceCard(
         val source = remember { MutableInteractionSource() }
         Surface(
             onClick = onClick,
-            modifier = modifier.pressScale(source),
+            modifier = modifier.cardShadow(shape).pressScale(source),
             shape = shape,
             color = containerColor,
             contentColor = contentColor,
@@ -49,6 +51,6 @@ fun SurfaceCard(
             interactionSource = source,
         ) { inner() }
     } else {
-        Surface(modifier = modifier, shape = shape, color = containerColor, contentColor = contentColor, border = border) { inner() }
+        Surface(modifier = modifier.cardShadow(shape), shape = shape, color = containerColor, contentColor = contentColor, border = border) { inner() }
     }
 }

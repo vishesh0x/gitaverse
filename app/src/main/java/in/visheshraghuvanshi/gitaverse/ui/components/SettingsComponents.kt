@@ -1,6 +1,8 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardBorder
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardShadow
 
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.withScriptFonts
 import androidx.compose.foundation.BorderStroke
@@ -47,11 +49,12 @@ fun SettingsHeader(text: String, modifier: Modifier = Modifier) {
 /** Rounded card that holds settings rows and controls, with a hairline border. */
 @Composable
 fun SettingsGroup(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val shape = corners(36.dp)
     Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = corners(36.dp),
+        modifier = modifier.fillMaxWidth().cardShadow(shape),
+        shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = cardBorder(),
     ) { Column(content = content) }
 }
 

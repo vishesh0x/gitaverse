@@ -1,6 +1,10 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.navigation
 
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.CardStyle
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalCardStyle
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardBorder
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardShadow
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -97,6 +101,8 @@ fun FloatingNavBar(
 
     // The page fades out behind the bar, so text no longer shows through the gaps around it.
     val fade = Brush.verticalGradient(listOf(Color.Transparent, scheme.background.copy(alpha = 0.92f)))
+    val pillShape = corners(36.dp)
+    val sticker = LocalCardStyle.current == CardStyle.Sticker
     Box(modifier.fillMaxWidth().background(fade), contentAlignment = Alignment.BottomCenter) {
         Row(
             modifier = Modifier
@@ -126,10 +132,12 @@ fun FloatingNavBar(
                                 drag = 0f
                             },
                         ) { _, amount -> drag += amount }
-                    },
-                shape = corners(36.dp),
+                    }
+                    .cardShadow(pillShape),
+                shape = pillShape,
                 color = scheme.surfaceContainerHigh,
-                shadowElevation = 6.dp,
+                border = cardBorder(neutral = false),
+                shadowElevation = if (sticker) 0.dp else 6.dp,
             ) {
                 Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
                     tabs.forEach { d ->
@@ -332,13 +340,16 @@ private fun SearchButton(onClick: () -> Unit, size: androidx.compose.ui.unit.Dp)
         label = "fabCorner",
     )
     val searchLabel = stringResource(R.string.nav_search_verses)
+    val shape = corners(corner.coerceAtLeast(0.dp))
+    val sticker = LocalCardStyle.current == CardStyle.Sticker
     Surface(
         onClick = onClick,
-        modifier = Modifier.size(size).semantics { contentDescription = searchLabel },
-        shape = corners(corner.coerceAtLeast(0.dp)),
+        modifier = Modifier.size(size).cardShadow(shape).semantics { contentDescription = searchLabel },
+        shape = shape,
         color = MaterialTheme.colorScheme.primary,
         contentColor = MaterialTheme.colorScheme.onPrimary,
-        shadowElevation = 6.dp,
+        border = cardBorder(neutral = false),
+        shadowElevation = if (sticker) 0.dp else 6.dp,
         interactionSource = source,
     ) {
         Box(contentAlignment = Alignment.Center) { Icon(GitaIcons.Search, null, Modifier.size(32.dp)) }

@@ -64,12 +64,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import `in`.visheshraghuvanshi.gitaverse.core.util.formatClock
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.ui.components.StyleSelector
-import `in`.visheshraghuvanshi.gitaverse.ui.components.AppIconPicker
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
-import `in`.visheshraghuvanshi.gitaverse.ui.theme.family
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.components.ThemeSelector
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHeroBlob
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardBorder
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardShadow
+import androidx.compose.foundation.border
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.BackupData
 import `in`.visheshraghuvanshi.gitaverse.domain.model.WordLanguage
@@ -80,7 +80,6 @@ import `in`.visheshraghuvanshi.gitaverse.ui.components.GitaFilterChip
 import `in`.visheshraghuvanshi.gitaverse.ui.components.GitaIconButton
 import `in`.visheshraghuvanshi.gitaverse.ui.components.LanguageFilterRow
 import `in`.visheshraghuvanshi.gitaverse.ui.components.NumberBadge
-import `in`.visheshraghuvanshi.gitaverse.ui.components.PaletteSelector
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.MaterialYouSupported
 import `in`.visheshraghuvanshi.gitaverse.ui.components.label
 import `in`.visheshraghuvanshi.gitaverse.ui.components.SettingsGroup
@@ -109,12 +108,17 @@ fun ProfileCard(name: String, streakDays: Int, versesRead: Int, savedCount: Int,
     val onC = MaterialTheme.colorScheme.onPrimaryContainer
     val shown = name.ifBlank { stringResource(R.string.me_reader) }
     val initial = name.trim().firstOrNull()?.uppercase()
+    val shape = VerseHeroShape
+    val border = cardBorder(neutral = false)
+    val showBlob = LocalHeroBlob.current
     Column(
         modifier
             .fillMaxWidth()
-            .clip(VerseHeroShape)
+            .cardShadow(shape)
+            .clip(shape)
             .background(MaterialTheme.colorScheme.primaryContainer)
-            .drawBehind { drawCircle(blob.copy(alpha = 0.14f), 88.dp.toPx(), Offset(size.width - 8.dp.toPx(), 8.dp.toPx())) }
+            .then(if (border != null) Modifier.border(border, shape) else Modifier)
+            .drawBehind { if (showBlob) drawCircle(blob.copy(alpha = 0.14f), 88.dp.toPx(), Offset(size.width - 8.dp.toPx(), 8.dp.toPx())) }
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
@@ -142,7 +146,7 @@ fun ProfileCard(name: String, streakDays: Int, versesRead: Int, savedCount: Int,
 
 @Composable
 private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
-    Surface(modifier, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.background) {
+    Surface(modifier, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.background, border = cardBorder(neutral = false)) {
         Column(
             Modifier.fillMaxHeight().padding(horizontal = 8.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -311,9 +315,7 @@ fun AppearanceSection(
     settings: UserSettings,
     dark: Boolean,
     onThemeMode: (ThemeMode) -> Unit,
-    onPalette: (ColorPalette) -> Unit,
-    onFont: (AppFont) -> Unit,
-    onStyle: (AppStyle) -> Unit,
+    onTheme: (AppTheme) -> Unit,
     onAmoled: (Boolean) -> Unit,
     onTextScale: (Float) -> Unit,
     onWidgetsDynamicColor: (Boolean) -> Unit,
@@ -352,13 +354,10 @@ fun AppearanceSection(
                 font = { if (it == AppLanguages.HINDI) DevanagariFont else null },
                 container = MaterialTheme.colorScheme.background,
             )
-            GroupLabel(stringResource(R.string.me_style), stringResource(R.string.me_style_help))
-            StyleSelector(settings.style, dark, onStyle, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
+            GroupLabel(stringResource(R.string.me_theme), stringResource(R.string.me_theme_help))
+            ThemeSelector(settings.theme, settings.themeMode, onTheme, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
 
-            GroupLabel(stringResource(R.string.me_app_icon), stringResource(R.string.me_app_icon_help))
-            AppIconPicker(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
-
-            GroupLabel(stringResource(R.string.me_theme))
+            GroupLabel(stringResource(R.string.me_light_or_dark))
             ExpressiveChoiceGroup(
                 ThemeMode.entries, settings.themeMode, { it.label }, onThemeMode,
                 Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
@@ -372,19 +371,6 @@ fun AppearanceSection(
                 checked = settings.amoled,
                 onCheckedChange = onAmoled,
                 modifier = Modifier.padding(bottom = 12.dp),
-            )
-
-            GroupLabel(stringResource(R.string.me_colours), stringResource(R.string.me_use_the_gitaverse_palette_or))
-            PaletteSelector(settings.palette, dark, onPalette, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
-
-            GroupLabel(stringResource(R.string.me_font), stringResource(R.string.me_font_help))
-            ExpressiveChoiceGroup(
-                AppFont.entries, settings.font,
-                { stringResource(when (it) { AppFont.PaperMono -> R.string.font_paper_mono; AppFont.Sans -> R.string.font_sans; AppFont.Serif -> R.string.font_serif }) },
-                onFont,
-                Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
-                font = { it.family },
-                container = MaterialTheme.colorScheme.background,
             )
 
             // Widgets have their own switch. Below Android 12 there are no wallpaper colours, so it is not offered.

@@ -2,9 +2,9 @@ package `in`.visheshraghuvanshi.gitaverse
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import `in`.visheshraghuvanshi.gitaverse.data.repository.DataStoreUserRepository
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
 import java.io.File
 import kotlinx.coroutines.flow.first
@@ -29,21 +29,35 @@ class ReadingProgressStorageTest {
     }
 }
 
-/** A style brings its own colours and font; each can still be changed on its own afterwards. */
-class StyleStorageTest {
+/** The theme is one stored choice; what 2.3 stored instead (palette, font, style) becomes the closest theme. */
+class ThemeStorageTest {
     @get:Rule val tmp = TemporaryFolder()
 
-    @Test fun choosingAStyleAppliesItsColoursAndFont() = runBlocking {
-        val store = PreferenceDataStoreFactory.create(produceFile = { File(tmp.root, "user.preferences_pb") })
+    private fun store() = PreferenceDataStoreFactory.create(produceFile = { File(tmp.root, "user.preferences_pb") })
+
+    @Test fun theChosenThemeIsSaved() = runBlocking {
+        val repo = DataStoreUserRepository(store(), Json { ignoreUnknownKeys = true })
+        assertEquals(AppTheme.GitaVerse, repo.settings.first().theme)
+        repo.setTheme(AppTheme.Timetable)
+        assertEquals(AppTheme.Timetable, repo.settings.first().theme)
+    }
+
+    @Test fun olderChoicesBecomeTheClosestTheme() = runBlocking {
+        val store = store()
         val repo = DataStoreUserRepository(store, Json { ignoreUnknownKeys = true })
-        repo.setStyle(AppStyle.Minimal)
-        repo.settings.first().let {
-            assertEquals(AppStyle.Minimal, it.style)
-            assertEquals(ColorPalette.Graphite, it.palette)
-            assertEquals(AppFont.Sans, it.font)
-        }
-        repo.setFont(AppFont.Serif)
-        assertEquals(AppStyle.Minimal, repo.settings.first().style)
-        assertEquals(AppFont.Serif, repo.settings.first().font)
+        val palette = stringPreferencesKey("palette")
+        val style = stringPreferencesKey("style")
+        store.edit { it[palette] = "MaterialYou" }
+        assertEquals(AppTheme.MaterialYou, repo.settings.first().theme)
+        store.edit { it[palette] = "Ocean"; it[style] = "Manuscript" }
+        assertEquals(AppTheme.PalmLeaf, repo.settings.first().theme)
+        store.edit { it[style] = "Minimal" }
+        assertEquals(AppTheme.Ink, repo.settings.first().theme)
+        store.edit { it[style] = "Soft" }
+        assertEquals(AppTheme.GitaVerse, repo.settings.first().theme)
+        // Choosing a theme replaces the older keys for good.
+        repo.setTheme(AppTheme.Honey)
+        assertEquals(AppTheme.Honey, repo.settings.first().theme)
+        assertEquals(null, store.data.first()[style])
     }
 }

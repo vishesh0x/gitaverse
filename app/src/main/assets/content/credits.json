@@ -83,6 +83,46 @@
           "licence": "SIL Open Font License 1.1",
           "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
           "note": "Licence text is bundled with the app fonts."
+        },
+        {
+          "name": "Fredoka",
+          "author": "The Fredoka Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Fredoka"
+        },
+        {
+          "name": "Barlow",
+          "author": "The Barlow Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Barlow"
+        },
+        {
+          "name": "Space Grotesk",
+          "author": "The Space Grotesk Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Space+Grotesk"
+        },
+        {
+          "name": "EB Garamond",
+          "author": "The EB Garamond Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/EB+Garamond"
+        },
+        {
+          "name": "Jost",
+          "author": "The Jost Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Jost"
         }
       ]
     },

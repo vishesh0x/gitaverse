@@ -4,7 +4,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.domain.model.SavedVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 
@@ -16,7 +16,7 @@ import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 data class LegacyUserData(
     val name: String? = null,
     val themeMode: ThemeMode? = null,
-    val palette: ColorPalette? = null,
+    val theme: AppTheme? = null,
     val onboardingDone: Boolean? = null,
     val reminderEnabled: Boolean? = null,
     /** Minutes after midnight. */
@@ -49,7 +49,7 @@ internal fun legacyUserData(prefs: Preferences, favorites: List<SavedVerse>): Le
             else -> null
         },
         // 1.x followed the wallpaper colours unless the reader switched that off, so "never set" meant on.
-        palette = if (prefs[LegacyKeys.materialYou] ?: true) ColorPalette.MaterialYou else ColorPalette.GitaVerse,
+        theme = if (prefs[LegacyKeys.materialYou] ?: true) AppTheme.MaterialYou else AppTheme.GitaVerse,
         onboardingDone = prefs[LegacyKeys.onboardingCompleted],
         reminderEnabled = enabled,
         // 1.x defaulted to 7:00 when only one of hour/minute had been stored.

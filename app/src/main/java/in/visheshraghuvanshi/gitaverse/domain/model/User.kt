@@ -6,34 +6,18 @@ enum class ThemeMode { System, Light, Dark }
 enum class WordLanguage { English, Hindi, Both }
 
 /**
- * Where the app's colours come from. MaterialYou follows the wallpaper and needs Android 12 or newer; the others are
- * fixed palettes (stored by name, so keep the names).
- */
-enum class ColorPalette { GitaVerse, MaterialYou, Ocean, Forest, Lotus, Graphite }
-
-/** Typeface for English, transliteration and the interface. Devanagari is always Noto Sans Devanagari. */
-enum class AppFont { PaperMono, Sans, Serif }
-
-/**
- * A whole look: the shapes and the navigation bar (see ui/theme/Styles.kt), plus the colours and font it starts
- * with. Choosing a style applies its [palette] and [font]; both can still be changed on their own afterwards.
+ * A complete look: colours (light and dark), typeface, corner shapes, card style and navigation bar, designed
+ * together (see ui/theme/Themes.kt). MaterialYou takes its colours from the wallpaper and needs Android 12 or newer.
  * Stored by name, so keep the names.
  */
-enum class AppStyle(val palette: ColorPalette, val font: AppFont) {
-    GitaVerse(ColorPalette.GitaVerse, AppFont.PaperMono),
-    Manuscript(ColorPalette.GitaVerse, AppFont.Serif),
-    Minimal(ColorPalette.Graphite, AppFont.Sans),
-    Soft(ColorPalette.Lotus, AppFont.Sans),
-}
+enum class AppTheme { GitaVerse, MaterialYou, Festival, Timetable, Honey, Sticker, PalmLeaf, Ink }
 
 /** Preferences shared by every screen. */
 data class UserSettings(
     val name: String = "",
     val languages: Set<VerseLanguage> = VerseLanguage.entries.toSet(),
     val themeMode: ThemeMode = ThemeMode.System,
-    val palette: ColorPalette = ColorPalette.GitaVerse,
-    val font: AppFont = AppFont.PaperMono,
-    val style: AppStyle = AppStyle.GitaVerse,
+    val theme: AppTheme = AppTheme.GitaVerse,
     /** Pure black backgrounds in the dark theme (saves power on OLED screens). Has no effect in the light theme. */
     val amoled: Boolean = false,
     /** Language of word-by-word and glossary meanings. */
@@ -43,7 +27,7 @@ data class UserSettings(
     /** Reader text scale, 0.9 to 1.4. */
     val textScale: Float = 1f,
     val dailyGoal: Int = 3,
-    /** Home-screen widgets use the wallpaper colours (Android 12+). Off = the app's palette (Material You there gives the GitaVerse colours). */
+    /** Home-screen widgets use the wallpaper colours (Android 12+). Off = the app's theme (Material You there gives the GitaVerse colours). */
     val widgetsDynamicColor: Boolean = true,
     /** Whether the verse reader opens with the transliteration showing. */
     val showTransliteration: Boolean = false,

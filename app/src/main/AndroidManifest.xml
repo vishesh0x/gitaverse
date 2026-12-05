@@ -33,7 +33,7 @@
         <property
             android:name="android.window.PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI"
             android:value="true" />
-        <!-- The one real activity. The launcher reaches it through one of the aliases below (the app icons). -->
+        <!-- The one real activity. The launcher reaches it through the alias below. -->
         <activity
             android:name=".GitaActivity"
             android:exported="true"
@@ -50,10 +50,9 @@
                 android:minHeight="480dp" />
         </activity>
 
-        <!-- App icons (Me > Appearance > App icon): exactly one alias is enabled at a time (see core/icon/AppIcons).
-             The classic one keeps the name .MainActivity, the launcher activity's name before 2.3, so icons already on
-             home screens keep working after the update. Each carries the launcher shortcuts (Continue reading, Verse of
-             the day, Search). -->
+        <!-- The launcher entry keeps the name .MainActivity, the launcher activity's name before 2.3, so icons already
+             on home screens keep working. It carries the launcher shortcuts (Continue reading, Verse of the day,
+             Search). -->
         <activity-alias
             android:name=".MainActivity"
             android:targetActivity=".GitaActivity"
@@ -61,66 +60,6 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
-        <activity-alias
-            android:name=".IconSaffron"
-            android:targetActivity=".GitaActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_saffron"
-            android:roundIcon="@mipmap/ic_launcher_saffron">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
-        <activity-alias
-            android:name=".IconLotus"
-            android:targetActivity=".GitaActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_lotus"
-            android:roundIcon="@mipmap/ic_launcher_lotus">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
-        <activity-alias
-            android:name=".IconSky"
-            android:targetActivity=".GitaActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_sky"
-            android:roundIcon="@mipmap/ic_launcher_sky">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-        </activity-alias>
-        <activity-alias
-            android:name=".IconLeaf"
-            android:targetActivity=".GitaActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_leaf"
-            android:roundIcon="@mipmap/ic_launcher_leaf">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

@@ -1,8 +1,8 @@
 package `in`.visheshraghuvanshi.gitaverse.core.print
 
 import androidx.compose.ui.graphics.toArgb
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.look
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.staticScheme
 import android.annotation.SuppressLint
 import android.content.Context
@@ -31,10 +31,9 @@ object ChapterPrint {
         verses: List<Verse>,
         languages: Set<VerseLanguage>,
         jobName: String,
-        palette: ColorPalette = ColorPalette.GitaVerse,
-        font: AppFont = AppFont.PaperMono,
+        theme: AppTheme = AppTheme.GitaVerse,
     ) {
-        val html = html(chapter, verses, languages, palette, font)
+        val html = html(chapter, verses, languages, theme)
         val webView = WebView(context)
         webView.settings.javaScriptEnabled = false
         webView.settings.blockNetworkLoads = true
@@ -51,22 +50,25 @@ object ChapterPrint {
     }
 
     /**
-     * The printable page: the chapter's names, then every verse in the reader's languages, in the reader's font and
-     * the light version of their palette (paper is white, whatever the screen shows).
+     * The printable page: the chapter's names, then every verse in the reader's languages, in the theme's font and
+     * the light version of its colours (paper is white, whatever the screen shows).
      */
     fun html(
         chapter: Chapter,
         verses: List<Verse>,
         languages: Set<VerseLanguage>,
-        palette: ColorPalette = ColorPalette.GitaVerse,
-        font: AppFont = AppFont.PaperMono,
+        theme: AppTheme = AppTheme.GitaVerse,
     ): String = buildString {
-        val scheme = staticScheme(palette, dark = false)
+        val scheme = staticScheme(theme, dark = false)
         fun css(c: androidx.compose.ui.graphics.Color) = "#%06X".format(c.toArgb() and 0xFFFFFF)
-        val latin = when (font) {
-            AppFont.PaperMono -> "Mono, Deva, monospace"
-            AppFont.Sans -> "sans-serif, Deva"
-            AppFont.Serif -> "serif, Deva"
+        val font = theme.look.font
+        val file = font.file
+        val latin = if (file == null) "${font.css}, Deva" else "Latin, Deva, ${font.css}"
+        val latinFaces = when {
+            file == null -> ""
+            font.variable -> "@font-face { font-family: Latin; font-weight: 100 900; src: url('fonts/${file}_variable.ttf'); }"
+            else -> "@font-face { font-family: Latin; src: url('fonts/${file}_regular.ttf'); }\n" +
+                "@font-face { font-family: Latin; font-weight: bold; src: url('fonts/${file}_bold.ttf'); }"
         }
         append(
             """
@@ -74,8 +76,7 @@ object ChapterPrint {
             <style>
               @font-face { font-family: Deva; src: url('fonts/notosansdevanagari_regular.ttf'); }
               @font-face { font-family: Deva; font-weight: bold; src: url('fonts/notosansdevanagari_bold.ttf'); }
-              @font-face { font-family: Mono; src: url('fonts/papermono_regular.ttf'); }
-              @font-face { font-family: Mono; font-weight: bold; src: url('fonts/papermono_bold.ttf'); }
+              $latinFaces
               @page { margin: 18mm; }
               body { font-family: $latin; font-size: 11pt; line-height: 1.5; color: ${css(scheme.onSurface)}; }
               h1 { font-family: Deva, sans-serif; font-size: 22pt; margin: 0; }

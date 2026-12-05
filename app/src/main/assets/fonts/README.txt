@@ -1,12 +1,23 @@
 GitaVerse fonts (bundled; an offline app has to ship its own)
 =============================================================
 
-English and roman script (UI, English, transliteration): Paper Mono  (SIL Open Font License, OFL-PaperMono.txt)
-    papermono_regular.ttf   papermono_medium.ttf   papermono_semibold.ttf   papermono_bold.ttf
+English and roman script (UI, English, transliteration), one face per theme (ui/theme/Type.kt, ThemeFont):
+    GitaVerse   Paper Mono      papermono_regular/medium/semibold/bold.ttf   (OFL-PaperMono.txt)
+    Festival    Fredoka         fredoka_variable.ttf                         (OFL-Fredoka.txt)
+    Timetable   Barlow          barlow_regular/medium/semibold/bold.ttf      (OFL-Barlow.txt)
+    Sticker     Space Grotesk   spacegrotesk_variable.ttf                    (OFL-SpaceGrotesk.txt)
+    Palm Leaf   EB Garamond     ebgaramond_variable.ttf                      (OFL-EBGaramond.txt)
+    Ink         Jost            jost_variable.ttf                            (OFL-Jost.txt)
+    Material You and Honey use the phone's own sans: nothing bundled.
+All are under the SIL Open Font License. The Google Fonts files were cut down to Latin, Latin-1, Latin Extended-A
+and Latin Extended Additional (which has the dotted IAST letters) with fontTools' pyftsubset, without hinting, to
+keep the app small:
+    pyftsubset FONT.ttf --unicodes="U+0020-007E,U+00A0-00FF,U+0100-017F,U+1E00-1EFF,U+2010-2027,U+2030-2044,U+20B9,U+2122,U+2190-2193,U+2212" \
+      --layout-features='kern,liga,calt,ccmp,locl,mark,mkmk' --no-hinting --desubroutinize
 
 Hindi, Sanskrit and every Devanagari word: Noto Sans Devanagari  (SIL Open Font License, OFL-NotoSansDevanagari.txt)
     notosansdevanagari_regular.ttf   notosansdevanagari_medium.ttf   notosansdevanagari_semibold.ttf   notosansdevanagari_bold.ttf
 
 File names are lower case with underscores; AppFonts.kt loads them. If a file is missing the system font is used
-instead, so the app still runs. Neither font has the dotted IAST letters (ṛ ṣ ṅ ṭ ḍ ṇ ṁ ḥ): Android draws those from
+instead, so the app still runs. Paper Mono and Noto Sans Devanagari do not have the dotted IAST letters (ṛ ṣ ṅ ṭ ḍ ṇ ṁ ḥ): Android draws those from
 the system font, one letter at a time.
