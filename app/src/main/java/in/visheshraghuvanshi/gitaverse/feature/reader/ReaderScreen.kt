@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.reader
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalColorPalette
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalUiFont
 import `in`.visheshraghuvanshi.gitaverse.core.locale.isHindiInterface
 import android.content.ClipData
 import android.view.View
@@ -138,6 +140,8 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val layout = rememberScreenLayout()
+    val palette = LocalColorPalette.current
+    val font = LocalUiFont.current
 
     val saveFailure by viewModel.saveFailure.collectAsStateWithLifecycle()
     val pagerState = rememberPagerState(initialPage = data.initialPage, pageCount = { verses.size })
@@ -254,7 +258,7 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
                     onShare = { shareVerse(context, verses[page], data.languages) },
                     onShareImage = {
                         scope.launch {
-                            if (!VerseCardImage.share(context, verses[page], data.languages)) {
+                            if (!VerseCardImage.share(context, verses[page], data.languages, palette, font)) {
                                 toast.show(context.getString(R.string.share_image_failed))
                             }
                         }

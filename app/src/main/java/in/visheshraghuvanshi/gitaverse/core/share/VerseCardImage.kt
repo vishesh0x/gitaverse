@@ -1,11 +1,14 @@
 package `in`.visheshraghuvanshi.gitaverse.core.share
 
+import androidx.compose.ui.graphics.toArgb
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.staticScheme
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
@@ -29,27 +32,33 @@ import kotlinx.coroutines.withContext
 
 /**
  * A verse as a picture to share (status updates, chats that do not keep line breaks, printing): the Sanskrit on the
- * app's hero card, the translations the reader has switched on, and the reference. Always in the light GitaVerse
- * colours, so it looks the same wherever it is posted. 1080 x 1350 px (4:5), the size most apps show uncropped.
+ * app's hero card, the translations the reader has switched on, and the reference. Always in the light version of
+ * the reader's palette (GitaVerse for Material You, whose colours depend on the phone), in the reader's font. 1080 x 1350 px (4:5), the size most apps show uncropped.
  */
 object VerseCardImage {
     const val WIDTH = 1080
     const val HEIGHT = 1350
 
-    private val background = Color.parseColor("#FFF8F3")
-    private val card = Color.parseColor("#FFDCC3")
-    private val onCard = Color.parseColor("#331300")
-    private val accent = Color.parseColor("#9B4A00")
-    private val muted = Color.parseColor("#52443A")
-
     /** Draws the card. Heavy enough to keep off the main thread. */
-    fun render(context: Context, verse: Verse, languages: Set<VerseLanguage>): Bitmap {
+    fun render(
+        context: Context,
+        verse: Verse,
+        languages: Set<VerseLanguage>,
+        palette: ColorPalette = ColorPalette.GitaVerse,
+        font: AppFont = AppFont.PaperMono,
+    ): Bitmap {
+        val scheme = staticScheme(palette, dark = false)
+        val background = scheme.surface.toArgb()
+        val card = scheme.primaryContainer.toArgb()
+        val onCard = scheme.onPrimaryContainer.toArgb()
+        val accent = scheme.primary.toArgb()
+        val muted = scheme.onSurfaceVariant.toArgb()
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.drawColor(background)
 
-        val latin = AppFonts.typeface(context, devanagari = false, weight = FontWeight.Normal)
-        val latinBold = AppFonts.typeface(context, devanagari = false, weight = FontWeight.Bold)
+        val latin = AppFonts.typeface(context, devanagari = false, weight = FontWeight.Normal, font = font)
+        val latinBold = AppFonts.typeface(context, devanagari = false, weight = FontWeight.Bold, font = font)
         val deva = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Normal)
         val devaBold = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Bold)
 
@@ -105,10 +114,16 @@ object VerseCardImage {
      * the share sheet with the picture and, as text, the reference and the store link. Call from the main thread.
      * Returns false if the picture could not be made.
      */
-    suspend fun share(context: Context, verse: Verse, languages: Set<VerseLanguage>): Boolean {
+    suspend fun share(
+        context: Context,
+        verse: Verse,
+        languages: Set<VerseLanguage>,
+        palette: ColorPalette = ColorPalette.GitaVerse,
+        font: AppFont = AppFont.PaperMono,
+    ): Boolean {
         val uri = try {
             withContext(Dispatchers.IO) {
-                save(context, render(context, verse, languages), "verse_${verse.id.chapter}_${verse.id.verse}.png")
+                save(context, render(context, verse, languages, palette, font), "verse_${verse.id.chapter}_${verse.id.verse}.png")
             }
         } catch (e: CancellationException) {
             throw e

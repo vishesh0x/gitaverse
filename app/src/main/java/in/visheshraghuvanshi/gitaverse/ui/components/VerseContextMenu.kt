@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalColorPalette
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalUiFont
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -34,6 +36,8 @@ fun verseMenuActions(
     val copy = stringResource(R.string.context_copy_verse)
     val share = stringResource(R.string.reader_share)
     val shareImage = stringResource(R.string.share_as_image)
+    val palette = LocalColorPalette.current
+    val font = LocalUiFont.current
     val scope = rememberCoroutineScope()
     return {
         listOf(
@@ -41,7 +45,7 @@ fun verseMenuActions(
             ContextMenuAction(newWindow, GitaIcons.OpenInNew) { AppWindows.open(context, DeepLink.Chapter(verse.id.chapter, verse.id.verse)) },
             ContextMenuAction(copy, GitaIcons.Document) { copyVerse(context, verse) },
             ContextMenuAction(share, GitaIcons.Share) { shareVerse(context, verse, languages) },
-            ContextMenuAction(shareImage, GitaIcons.Quote) { scope.launch { VerseCardImage.share(context, verse, languages) } },
+            ContextMenuAction(shareImage, GitaIcons.Quote) { scope.launch { VerseCardImage.share(context, verse, languages, palette, font) } },
         ) + extra
     }
 }

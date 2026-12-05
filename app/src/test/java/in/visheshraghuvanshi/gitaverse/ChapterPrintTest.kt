@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse
 
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
 import `in`.visheshraghuvanshi.gitaverse.core.print.ChapterPrint
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Chapter
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Verse
@@ -35,5 +37,11 @@ class ChapterPrintTest {
     @Test fun itLoadsNothingFromTheNetwork() {
         val html = ChapterPrint.html(chapter, verses, VerseLanguage.entries.toSet())
         assertFalse("http" in html)
+    }
+
+    @Test fun itUsesTheReadersFontAndColours() {
+        val html = ChapterPrint.html(chapter, verses, VerseLanguage.entries.toSet(), ColorPalette.Ocean, AppFont.Serif)
+        assertTrue("font-family: serif, Deva" in html)
+        assertTrue("#0069A7" in html) // Ocean's light primary, for the verse numbers
     }
 }

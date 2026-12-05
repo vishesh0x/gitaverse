@@ -1,5 +1,9 @@
 package `in`.visheshraghuvanshi.gitaverse.core.print
 
+import androidx.compose.ui.graphics.toArgb
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.staticScheme
 import android.annotation.SuppressLint
 import android.content.Context
 import android.print.PrintAttributes
@@ -21,8 +25,16 @@ object ChapterPrint {
     @SuppressLint("StaticFieldLeak")
     private var printing: WebView? = null
 
-    fun print(context: Context, chapter: Chapter, verses: List<Verse>, languages: Set<VerseLanguage>, jobName: String) {
-        val html = html(chapter, verses, languages)
+    fun print(
+        context: Context,
+        chapter: Chapter,
+        verses: List<Verse>,
+        languages: Set<VerseLanguage>,
+        jobName: String,
+        palette: ColorPalette = ColorPalette.GitaVerse,
+        font: AppFont = AppFont.PaperMono,
+    ) {
+        val html = html(chapter, verses, languages, palette, font)
         val webView = WebView(context)
         webView.settings.javaScriptEnabled = false
         webView.settings.blockNetworkLoads = true
@@ -38,8 +50,24 @@ object ChapterPrint {
         webView.loadDataWithBaseURL("file:///android_asset/", html, "text/html", "UTF-8", null)
     }
 
-    /** The printable page: the chapter's names, then every verse in the reader's languages. */
-    fun html(chapter: Chapter, verses: List<Verse>, languages: Set<VerseLanguage>): String = buildString {
+    /**
+     * The printable page: the chapter's names, then every verse in the reader's languages, in the reader's font and
+     * the light version of their palette (paper is white, whatever the screen shows).
+     */
+    fun html(
+        chapter: Chapter,
+        verses: List<Verse>,
+        languages: Set<VerseLanguage>,
+        palette: ColorPalette = ColorPalette.GitaVerse,
+        font: AppFont = AppFont.PaperMono,
+    ): String = buildString {
+        val scheme = staticScheme(palette, dark = false)
+        fun css(c: androidx.compose.ui.graphics.Color) = "#%06X".format(c.toArgb() and 0xFFFFFF)
+        val latin = when (font) {
+            AppFont.PaperMono -> "Mono, Deva, monospace"
+            AppFont.Sans -> "sans-serif, Deva"
+            AppFont.Serif -> "serif, Deva"
+        }
         append(
             """
             <!doctype html><html><head><meta charset="utf-8">
@@ -49,11 +77,11 @@ object ChapterPrint {
               @font-face { font-family: Mono; src: url('fonts/papermono_regular.ttf'); }
               @font-face { font-family: Mono; font-weight: bold; src: url('fonts/papermono_bold.ttf'); }
               @page { margin: 18mm; }
-              body { font-family: Mono, Deva, monospace; font-size: 11pt; line-height: 1.5; color: #1f1b16; }
+              body { font-family: $latin; font-size: 11pt; line-height: 1.5; color: ${css(scheme.onSurface)}; }
               h1 { font-family: Deva, sans-serif; font-size: 22pt; margin: 0; }
-              h2 { font-size: 13pt; font-weight: normal; margin: 4pt 0 18pt; color: #52443c; }
-              .verse { break-inside: avoid; margin: 0 0 16pt; padding-top: 10pt; border-top: 0.5pt solid #d8c2b8; }
-              .num { font-weight: bold; color: #8b4a00; font-size: 10pt; }
+              h2 { font-size: 13pt; font-weight: normal; margin: 4pt 0 18pt; color: ${css(scheme.onSurfaceVariant)}; }
+              .verse { break-inside: avoid; margin: 0 0 16pt; padding-top: 10pt; border-top: 0.5pt solid ${css(scheme.outlineVariant)}; }
+              .num { font-weight: bold; color: ${css(scheme.primary)}; font-size: 10pt; }
               .sa { font-family: Deva, sans-serif; font-weight: bold; font-size: 13pt; margin: 4pt 0; }
               .hi { font-family: Deva, sans-serif; margin: 4pt 0; }
               .en { margin: 4pt 0; }
