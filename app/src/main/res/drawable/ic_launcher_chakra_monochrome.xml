@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: GitaVerse app icon "chakra" (made by docs/tools/app_icons.py). Monochrome (themed icon) layer of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M50.8,27L54,21L57.2,27ZM61.38,27.83L66.63,23.51L67.29,30.28ZM70.83,32.65L77.33,30.67L75.35,37.17ZM77.72,40.71L84.49,41.37L80.17,46.62ZM81,50.8L87,54L81,57.2ZM80.17,61.38L84.49,66.63L77.72,67.29ZM75.35,70.83L77.33,77.33L70.83,75.35ZM67.29,77.72L66.63,84.49L61.38,80.17ZM57.2,81L54,87L50.8,81ZM46.62,80.17L41.37,84.49L40.71,77.72ZM37.17,75.35L30.67,77.33L32.65,70.83ZM30.28,67.29L23.51,66.63L27.83,61.38ZM27,57.2L21,54L27,50.8ZM27.83,46.62L23.51,41.37L30.28,40.71ZM32.65,37.17L30.67,30.67L37.17,32.65ZM40.71,30.28L41.37,23.51L46.62,27.83Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M26,54a28,28 0 1,0 56,0a28,28 0 1,0 -56,0ZM32,54a22,22 0 1,0 44,0a22,22 0 1,0 -44,0Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M52.4,31.5L55.6,31.5L55.6,54L52.4,54ZM68.78,36.96L71.04,39.22L55.13,55.13L52.87,52.87ZM76.5,52.4L76.5,55.6L54,55.6L54,52.4ZM71.04,68.78L68.78,71.04L52.87,55.13L55.13,52.87ZM55.6,76.5L52.4,76.5L52.4,54L55.6,54ZM39.22,71.04L36.96,68.78L52.87,52.87L55.13,55.13ZM31.5,55.6L31.5,52.4L54,52.4L54,55.6ZM36.96,39.22L39.22,36.96L55.13,52.87L52.87,55.13Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M47,54a7,7 0 1,0 14,0a7,7 0 1,0 -14,0Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M51,54a3,3 0 1,0 6,0a3,3 0 1,0 -6,0Z" />
+</vector>

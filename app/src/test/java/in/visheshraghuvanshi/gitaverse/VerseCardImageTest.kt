@@ -1,7 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse
 
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.test.core.app.ApplicationProvider
@@ -42,11 +41,11 @@ class VerseCardImageTest {
         }
     }
 
-    @Test fun theCardFollowsThePalette() {
+    @Test fun theCardFollowsTheTheme() {
         val gita = VerseCardImage.render(context, verse, setOf(VerseLanguage.English)).getPixel(4, 4)
-        val ocean = VerseCardImage.render(context, verse, setOf(VerseLanguage.English), ColorPalette.Ocean, AppFont.Sans).getPixel(4, 4)
+        val palmLeaf = VerseCardImage.render(context, verse, setOf(VerseLanguage.English), AppTheme.PalmLeaf).getPixel(4, 4)
         assertEquals(0xFFFFF8F3.toInt(), gita) // the GitaVerse page colour, as before
-        assertTrue(gita != ocean)
+        assertEquals(0xFFF4E9D0.toInt(), palmLeaf) // Palm Leaf's parchment
     }
 
     @Test fun theSavedPictureIsAContentUriInTheCache() {

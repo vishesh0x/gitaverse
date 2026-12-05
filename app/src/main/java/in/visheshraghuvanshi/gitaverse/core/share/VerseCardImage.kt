@@ -1,8 +1,13 @@
 package `in`.visheshraghuvanshi.gitaverse.core.share
 
+import androidx.core.graphics.withTranslation
+import androidx.core.graphics.withSave
+import androidx.core.graphics.createBitmap
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.compose.ui.graphics.toArgb
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.ThemeFont
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.look
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.staticScheme
 import android.content.ClipData
 import android.content.Context
@@ -33,7 +38,7 @@ import kotlinx.coroutines.withContext
 /**
  * A verse as a picture to share (status updates, chats that do not keep line breaks, printing): the Sanskrit on the
  * app's hero card, the translations the reader has switched on, and the reference. Always in the light version of
- * the reader's palette (GitaVerse for Material You, whose colours depend on the phone), in the reader's font. 1080 x 1350 px (4:5), the size most apps show uncropped.
+ * the reader's theme (GitaVerse colours for Material You, whose colours depend on the phone), in the theme's font. 1080 x 1350 px (4:5), the size most apps show uncropped.
  */
 object VerseCardImage {
     const val WIDTH = 1080
@@ -44,23 +49,24 @@ object VerseCardImage {
         context: Context,
         verse: Verse,
         languages: Set<VerseLanguage>,
-        palette: ColorPalette = ColorPalette.GitaVerse,
-        font: AppFont = AppFont.PaperMono,
+        theme: AppTheme = AppTheme.GitaVerse,
+        font: ThemeFont = theme.look.font,
+        hindi: HindiFont = HindiFont.NotoSans,
     ): Bitmap {
-        val scheme = staticScheme(palette, dark = false)
+        val scheme = staticScheme(theme, dark = false)
         val background = scheme.surface.toArgb()
         val card = scheme.primaryContainer.toArgb()
         val onCard = scheme.onPrimaryContainer.toArgb()
         val accent = scheme.primary.toArgb()
         val muted = scheme.onSurfaceVariant.toArgb()
-        val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(WIDTH, HEIGHT)
         val canvas = Canvas(bitmap)
         canvas.drawColor(background)
 
         val latin = AppFonts.typeface(context, devanagari = false, weight = FontWeight.Normal, font = font)
         val latinBold = AppFonts.typeface(context, devanagari = false, weight = FontWeight.Bold, font = font)
-        val deva = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Normal)
-        val devaBold = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Bold)
+        val deva = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Normal, hindi = hindi)
+        val devaBold = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Bold, hindi = hindi)
 
         val margin = 72f
         val inner = WIDTH - margin * 2
@@ -72,12 +78,12 @@ object VerseCardImage {
         val tag = layout(context.getString(R.string.common_verse, verse.id), latinBold, 30f, accent, inner - 96, Layout.Alignment.ALIGN_CENTER)
         val cardHeight = 64f + tag.height + (if (showSanskrit) 32f + sanskrit.height else 0f) + 64f
         val cardRect = RectF(margin, y, WIDTH - margin, y + cardHeight)
-        canvas.save()
-        val clip = android.graphics.Path().apply { addRoundRect(cardRect, floatArrayOf(72f, 72f, 24f, 24f, 72f, 72f, 24f, 24f), android.graphics.Path.Direction.CW) }
-        canvas.clipPath(clip)
-        canvas.drawColor(card)
-        canvas.drawCircle(cardRect.right - 12f, cardRect.top + 12f, 190f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent; alpha = 36 })
-        canvas.restore()
+        canvas.withSave {
+            val clip = android.graphics.Path().apply { addRoundRect(cardRect, floatArrayOf(72f, 72f, 24f, 24f, 72f, 72f, 24f, 24f), android.graphics.Path.Direction.CW) }
+            clipPath(clip)
+            drawColor(card)
+            drawCircle(cardRect.right - 12f, cardRect.top + 12f, 190f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent; alpha = 36 })
+        }
         var cy = cardRect.top + 64f
         cy = draw(canvas, tag, margin + 48, cy)
         if (showSanskrit) draw(canvas, sanskrit, margin + 48, cy + 32f)
@@ -118,12 +124,13 @@ object VerseCardImage {
         context: Context,
         verse: Verse,
         languages: Set<VerseLanguage>,
-        palette: ColorPalette = ColorPalette.GitaVerse,
-        font: AppFont = AppFont.PaperMono,
+        theme: AppTheme = AppTheme.GitaVerse,
+        font: ThemeFont = theme.look.font,
+        hindi: HindiFont = HindiFont.NotoSans,
     ): Boolean {
         val uri = try {
             withContext(Dispatchers.IO) {
-                save(context, render(context, verse, languages, palette, font), "verse_${verse.id.chapter}_${verse.id.verse}.png")
+                save(context, render(context, verse, languages, theme, font, hindi), "verse_${verse.id.chapter}_${verse.id.verse}.png")
             }
         } catch (e: CancellationException) {
             throw e
@@ -176,10 +183,7 @@ object VerseCardImage {
 
     /** Draws [layout] with its top-left at ([x], [y]) and returns the y just below it. */
     private fun draw(canvas: Canvas, layout: StaticLayout, x: Float, y: Float): Float {
-        canvas.save()
-        canvas.translate(x, y)
-        layout.draw(canvas)
-        canvas.restore()
+        canvas.withTranslation(x, y) { layout.draw(this) }
         return y + layout.height
     }
 }

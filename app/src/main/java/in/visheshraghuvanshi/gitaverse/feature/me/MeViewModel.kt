@@ -7,8 +7,8 @@ import androidx.lifecycle.viewModelScope
 import `in`.visheshraghuvanshi.gitaverse.core.util.UiState
 import `in`.visheshraghuvanshi.gitaverse.core.util.launchSafely
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Chapter
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.WordLanguage
@@ -19,6 +19,7 @@ import `in`.visheshraghuvanshi.gitaverse.domain.repository.UserRepository
 import `in`.visheshraghuvanshi.gitaverse.data.backup.BackupCodec
 import `in`.visheshraghuvanshi.gitaverse.data.backup.BackupCrypto
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.BackupData
+import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.RestoreResult
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.buildChapterProgress
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.formatNotesExport
@@ -72,13 +73,14 @@ class MeViewModel(
     fun setReminderEnabled(enabled: Boolean) { launchSafely { user.setReminderEnabled(enabled) } }
     fun setReminderMinutes(minutes: Int) { launchSafely { user.setReminderMinutes(minutes) } }
     fun setThemeMode(mode: ThemeMode) { launchSafely { user.setThemeMode(mode) } }
-    fun setPalette(palette: ColorPalette) { launchSafely { user.setPalette(palette) } }
+    fun setTheme(theme: AppTheme) { launchSafely { user.setTheme(theme) } }
     fun setFont(font: AppFont) { launchSafely { user.setFont(font) } }
-    fun setStyle(style: AppStyle) { launchSafely { user.setStyle(style) } }
+    fun setHindiFont(font: HindiFont) { launchSafely { user.setHindiFont(font) } }
+    fun setImportedFont(file: String) { launchSafely { user.setImportedFont(file) } }
+    fun setImportedHindiFont(file: String) { launchSafely { user.setImportedHindiFont(file) } }
     fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { launchSafely { user.setVerseOfTheDayFeaturedOnly(enabled) } }
     fun setAmoled(enabled: Boolean) { launchSafely { user.setAmoled(enabled) } }
     fun setWordLanguage(language: WordLanguage) { launchSafely { user.setWordLanguage(language) } }
-    fun setWidgetsDynamicColor(enabled: Boolean) { launchSafely { user.setWidgetsDynamicColor(enabled) } }
     fun setTextScale(scale: Float) { launchSafely { user.setTextScale(scale) } }
     fun setLanguages(languages: Set<VerseLanguage>) { launchSafely { user.setLanguages(languages) } }
     fun replayTour() { launchSafely { user.replayOnboarding() } }
@@ -128,10 +130,14 @@ class MeViewModel(
     fun unlockBackup(text: String, password: CharArray, onDone: (BackupData?) -> Unit) {
         viewModelScope.launch {
             val data = withContext(Dispatchers.Default) {
-                when (val r = BackupCrypto.decrypt(text, password)) {
-                    is BackupCrypto.Result.Opened -> BackupCodec.decode(r.plain)
-                    else -> null
-                }
+                // A damaged or hand-made file can fail in ways a wrong password does not (odd key sizes, too
+                // little memory); all of them just mean "cannot open".
+                runCatching {
+                    when (val r = BackupCrypto.decrypt(text, password)) {
+                        is BackupCrypto.Result.Opened -> BackupCodec.decode(r.plain)
+                        else -> null
+                    }
+                }.getOrNull()
             }
             onDone(data)
         }
@@ -139,7 +145,17 @@ class MeViewModel(
 
     /** Adds the backup to what is on the phone. [onDone] gets null if it could not be saved. */
     fun restoreBackup(data: BackupData, onDone: (RestoreResult?) -> Unit) {
-        viewModelScope.launch { onDone(runCatching { user.restoreBackup(data) }.getOrNull()) }
+        viewModelScope.launch {
+            onDone(
+                runCatching {
+                    // Only verses that exist: a hand-edited or damaged backup could name 1.999, which no screen
+                    // could show or remove but every count would include.
+                    val counts = content.chapters().associate { it.number to it.verseCount }
+                    fun real(id: VerseId) = id.verse in 1..(counts[id.chapter] ?: 0)
+                    user.restoreBackup(BackupData(data.saved.filter { real(it.id) }, data.notes.filterKeys(::real)))
+                }.getOrNull(),
+            )
+        }
     }
 
     /** All the reader's notes as text, or null when there are none. */

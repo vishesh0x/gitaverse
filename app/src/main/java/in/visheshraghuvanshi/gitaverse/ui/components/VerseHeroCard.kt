@@ -7,6 +7,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHeroBlob
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardBorder
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardShadow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -45,15 +49,20 @@ fun VerseHeroCard(
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val blobColor = MaterialTheme.colorScheme.primary
+    val blob = LocalHeroBlob.current
     val motion = MaterialTheme.motionScheme
+    val shape = VerseHeroShape
+    val border = cardBorder(neutral = false)
     Column(
         modifier = modifier
             .fillMaxWidth()
             .animateContentSize(motion.defaultSpatialSpec<IntSize>())
-            .clip(VerseHeroShape)
+            .cardShadow(shape)
+            .clip(shape)
             .background(MaterialTheme.colorScheme.primaryContainer)
+            .then(if (border != null) Modifier.border(border, shape) else Modifier)
             .drawBehind {
-                drawCircle(
+                if (blob) drawCircle(
                     color = blobColor.copy(alpha = 0.14f),
                     radius = 88.dp.toPx(),
                     center = Offset(size.width - 8.dp.toPx(), 8.dp.toPx()),

@@ -1,11 +1,13 @@
 <resources>
     <color name="gv_bg">#FFF8F3</color>
     <color name="gv_icon_bg">#FFF6E5</color>
-    <!-- Alternative app icons: the same artwork on another background. All light, so the navy figure stays clear. -->
-    <color name="gv_icon_bg_saffron">#FFC58F</color>
-    <color name="gv_icon_bg_lotus">#FFD3E0</color>
-    <color name="gv_icon_bg_sky">#CFE5FF</color>
-    <color name="gv_icon_bg_leaf">#CDEBC9</color>
+    <!-- Other app icons (Me > Appearance > App icon), each its own artwork on its own background. -->
+    <color name="gv_icon_bg_om">#FFF6E5</color>
+    <color name="gv_icon_bg_lotus">#0F3D3E</color>
+    <color name="gv_icon_bg_diya">#1E1B4B</color>
+    <color name="gv_icon_bg_chakra">#2A2A6E</color>
+    <color name="gv_icon_bg_feather">#FFF8EC</color>
+    <color name="gv_icon_bg_monogram">#C2571A</color>
     <color name="gv_shortcut_bg">#FFDCC3</color>
     <color name="gv_shortcut_fg">#9B4A00</color>
 </resources>

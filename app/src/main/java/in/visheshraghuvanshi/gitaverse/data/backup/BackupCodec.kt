@@ -17,9 +17,12 @@ object BackupCodec {
     const val FORMAT_VERSION = 1
 
     /** A backup of thousands of notes is still far below this; anything bigger is not one of ours. */
-    const val MAX_BYTES = 5 * 1024 * 1024
+    // Room for every verse with a full-length note in Devanagari (3 bytes a letter), encrypted (base64 adds a third),
+    // so the app can always read back the backups it writes.
+    const val MAX_BYTES = 32 * 1024 * 1024
     private const val MAX_ENTRIES = 10_000
-    private const val MAX_NOTE = 20_000
+    /** The longest note: the note editor stops here too. */
+    const val MAX_NOTE = 20_000
     private const val MAX_COLLECTION = 60
 
     @Serializable

@@ -30,7 +30,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import `in`.visheshraghuvanshi.gitaverse.R
 import `in`.visheshraghuvanshi.gitaverse.core.icon.AppIcon
 import `in`.visheshraghuvanshi.gitaverse.core.icon.AppIcons
 
@@ -57,7 +56,7 @@ fun AppIconPicker(modifier: Modifier = Modifier) {
                     interactionSource = source,
                 ) {
                     // The foreground fills 108dp of which the middle 72dp shows: scale it the same way.
-                    Image(painterResource(R.mipmap.ic_launcher_foreground), null, Modifier.fillMaxSize())
+                    Image(painterResource(icon.foreground), null, Modifier.fillMaxSize())
                 }
                 Text(name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

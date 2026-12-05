@@ -15,11 +15,11 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "in.visheshraghuvanshi.gitaverse"
-    // The alpha Compose libraries (Material 3 Expressive) need API 37.1 to compile against.
+    // The alpha Compose libraries (Material 3 Expressive) need API 37.2 to compile against.
     // targetSdk stays 37: raising compileSdk does not change runtime behaviour.
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
 
@@ -27,8 +27,8 @@ android {
         applicationId = "in.visheshraghuvanshi.gitaverse"
         minSdk = 26
         targetSdk = 37
-        versionCode = 9
-        versionName = "2.3.0"
+        versionCode = 10
+        versionName = "2.4.0"
     }
 
     signingConfigs {
@@ -64,12 +64,15 @@ android {
         compose = true
     }
 
+    // The app switches its language itself (Me > App language), so every language has to be in the install, not only
+    // the phone's: no per-language split of the app bundle.
+    bundle {
+        language { enableSplit = false }
+    }
+
     lint {
         // Tests construct ViewModels directly on purpose.
         ignoreTestSources = true
-        // Flags every context.getString(), including the ones in click handlers and coroutines, where it is the right
-        // call. Strings read while composing use stringResource(); keep this visible as a warning, not a build stop.
-        warning += "LocalContextGetResourceValueCall"
     }
 
     testOptions {

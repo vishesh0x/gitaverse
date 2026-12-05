@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: GitaVerse app icon "lotus" (made by docs/tools/app_icons.py). Foreground of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F48FB1" android:fillType="nonZero"
+        android:pathData="M54,66C45.18,70.49 37.27,65.72 34.98,59.82C40.3,56.4 49.51,57.18 54,66Z" />
+    <path android:fillColor="#F48FB1" android:fillType="nonZero"
+        android:pathData="M54,66C58.49,57.18 67.7,56.4 73.02,59.82C70.73,65.72 62.82,70.49 54,66Z" />
+    <path android:fillColor="#F06292" android:fillType="nonZero"
+        android:pathData="M54,66C41.91,64.34 37,53.9 38.61,46.3C46.38,46.58 55.31,53.87 54,66Z" />
+    <path android:fillColor="#F06292" android:fillType="nonZero"
+        android:pathData="M54,66C52.69,53.87 61.62,46.58 69.39,46.3C71,53.9 66.09,64.34 54,66Z" />
+    <path android:fillColor="#EC407A" android:fillType="nonZero"
+        android:pathData="M54,66C44,55.85 47,42.8 54,37C61,42.8 64,55.85 54,66Z" />
+    <path android:fillColor="#FCE4EC" android:fillType="nonZero"
+        android:pathData="M54,66C49,59.7 50.5,51.6 54,48C57.5,51.6 59,59.7 54,66Z" />
+    <path android:fillColor="#80CBC4" android:fillType="nonZero"
+        android:pathData="M33,70C42,74 66,74 75,70C66,78 42,78 33,70Z" />
+</vector>

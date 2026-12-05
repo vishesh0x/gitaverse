@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.data.repository
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
@@ -11,8 +12,8 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import `in`.visheshraghuvanshi.gitaverse.data.local.SampleUserData
 import `in`.visheshraghuvanshi.gitaverse.data.migration.LegacyUserData
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingLog
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingProgress
@@ -34,6 +35,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
+import `in`.visheshraghuvanshi.gitaverse.domain.usecase.dayTicks
+import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.ListSerializer
@@ -50,6 +54,12 @@ class DataStoreUserRepository(
         val name = stringPreferencesKey("name")
         val languages = stringSetPreferencesKey("languages")
         val theme = stringPreferencesKey("theme")
+        val appTheme = stringPreferencesKey("app_theme")
+        val appFont = stringPreferencesKey("app_font")
+        val hindiFont = stringPreferencesKey("hindi_font")
+        val importedFont = stringPreferencesKey("imported_font")
+        val importedHindiFont = stringPreferencesKey("imported_hindi_font")
+        // Before themes (2.3.0 and older): the colour palette, font and style were chosen one by one.
         val palette = stringPreferencesKey("palette")
         val font = stringPreferencesKey("font")
         val style = stringPreferencesKey("style")
@@ -63,7 +73,6 @@ class DataStoreUserRepository(
         val onboarded = booleanPreferencesKey("onboarding_done")
         val textScale = floatPreferencesKey("text_scale")
         val dailyGoal = intPreferencesKey("daily_goal")
-        val widgetsDynamic = booleanPreferencesKey("widgets_dynamic_color")
         val log = stringPreferencesKey("reading_log")
         val saved = stringPreferencesKey("saved")
         val notes = stringPreferencesKey("notes")
@@ -90,7 +99,26 @@ class DataStoreUserRepository(
     private val notesSerializer = MapSerializer(String.serializer(), String.serializer())
     private val recentSerializer = ListSerializer(String.serializer())
 
-    override val settings: Flow<UserSettings> = store.data.map { p ->
+    /**
+     * The stored values. A read that fails (storage briefly unavailable) is tried again with growing pauses instead of
+     * crashing the screen; only if it keeps failing are the defaults shown meanwhile, and reading carries on trying, so
+     * the real values replace them as soon as storage is back.
+     */
+    private val data: Flow<Preferences> = flow {
+        var failures = 0
+        while (true) {
+            try {
+                store.data.collect { failures = 0; emit(it) }
+                return@flow
+            } catch (e: java.io.IOException) {
+                failures++
+                if (failures == 3) emit(emptyPreferences())
+                kotlinx.coroutines.delay((250L shl failures.coerceAtMost(7)).coerceAtMost(30_000))
+            }
+        }
+    }
+
+    override val settings: Flow<UserSettings> = data.map { p ->
         val d = SampleUserData.settings
         UserSettings(
             name = p[Keys.name] ?: d.name,
@@ -98,29 +126,32 @@ class DataStoreUserRepository(
                 ?.mapNotNull { runCatching { VerseLanguage.valueOf(it) }.getOrNull() }
                 ?.toSet()?.takeIf { it.isNotEmpty() } ?: d.languages,
             themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: d.themeMode,
-            palette = p[Keys.palette]?.let { runCatching { ColorPalette.valueOf(it) }.getOrNull() } ?: d.palette,
-            font = p[Keys.font]?.let { runCatching { AppFont.valueOf(it) }.getOrNull() } ?: d.font,
-            style = p[Keys.style]?.let { runCatching { AppStyle.valueOf(it) }.getOrNull() } ?: d.style,
+            theme = p[Keys.appTheme]?.let { runCatching { AppTheme.valueOf(it) }.getOrNull() } ?: olderTheme(p) ?: d.theme,
+            font = p[Keys.appFont]?.let { runCatching { AppFont.valueOf(it) }.getOrNull() } ?: d.font,
+            hindiFont = p[Keys.hindiFont]?.let { runCatching { HindiFont.valueOf(it) }.getOrNull() } ?: d.hindiFont,
+            importedFont = p[Keys.importedFont] ?: d.importedFont,
+            importedHindiFont = p[Keys.importedHindiFont] ?: d.importedHindiFont,
             amoled = p[Keys.amoled] ?: d.amoled,
             verseOfTheDayFeaturedOnly = p[Keys.votdFeatured] ?: d.verseOfTheDayFeaturedOnly,
             wordLanguage = p[Keys.wordLanguage]?.let { runCatching { WordLanguage.valueOf(it) }.getOrNull() } ?: d.wordLanguage,
             showTransliteration = p[Keys.translit] ?: d.showTransliteration,
             reminderEnabled = p[Keys.reminderOn] ?: d.reminderEnabled,
-            reminderMinutes = p[Keys.reminderMinutes] ?: d.reminderMinutes,
+            // Clamped like the setters, so a value from an older version or a bad write cannot break a screen.
+            reminderMinutes = (p[Keys.reminderMinutes] ?: d.reminderMinutes).coerceIn(0, 24 * 60 - 1),
             onboardingDone = p[Keys.onboarded] ?: d.onboardingDone,
-            textScale = p[Keys.textScale] ?: d.textScale,
-            dailyGoal = p[Keys.dailyGoal] ?: d.dailyGoal,
-            widgetsDynamicColor = p[Keys.widgetsDynamic] ?: d.widgetsDynamicColor,
+            textScale = (p[Keys.textScale] ?: d.textScale).let { if (it.isNaN()) d.textScale else it.coerceIn(0.9f, 1.4f) },
+            dailyGoal = (p[Keys.dailyGoal] ?: d.dailyGoal).coerceIn(1, 10),
         )
     }.distinctUntilChanged() // reading a verse or saving a note must not re-theme the whole app
 
-    override val progress: Flow<ReadingProgress> = store.data.map { p -> readLog(p).toProgress(today()) }
+    // Also redone at midnight, so "today" and the streak move on while the app is open.
+    override val progress: Flow<ReadingProgress> = combine(data, dayTicks()) { p, day -> readLog(p).toProgress(day) }
 
-    override val saved: Flow<List<SavedVerse>> = store.data.map { p -> readSaved(p) }
+    override val saved: Flow<List<SavedVerse>> = data.map { p -> readSaved(p) }
 
-    override val notes: Flow<Map<VerseId, String>> = store.data.map { p -> readNotes(p) }
+    override val notes: Flow<Map<VerseId, String>> = data.map { p -> readNotes(p) }
 
-    override val recentSearches: Flow<List<String>> = store.data.map { p -> readRecent(p) }
+    override val recentSearches: Flow<List<String>> = data.map { p -> readRecent(p) }
 
     override suspend fun setName(name: String) { store.edit { it[Keys.name] = name.trim() } }
 
@@ -133,18 +164,37 @@ class DataStoreUserRepository(
 
     override suspend fun setTextScale(scale: Float) { store.edit { it[Keys.textScale] = scale.coerceIn(0.9f, 1.4f) } }
 
-    override suspend fun setPalette(palette: ColorPalette) { store.edit { it[Keys.palette] = palette.name } }
-    override suspend fun setFont(font: AppFont) { store.edit { it[Keys.font] = font.name } }
-    override suspend fun setStyle(style: AppStyle) {
+    override suspend fun setTheme(theme: AppTheme) {
         store.edit {
-            it[Keys.style] = style.name
-            it[Keys.palette] = style.palette.name
-            it[Keys.font] = style.font.name
+            it[Keys.appTheme] = theme.name
+            it.remove(Keys.palette); it.remove(Keys.font); it.remove(Keys.style)
         }
+    }
+
+    override suspend fun setFont(font: AppFont) { store.edit { it[Keys.appFont] = font.name } }
+    override suspend fun setHindiFont(font: HindiFont) { store.edit { it[Keys.hindiFont] = font.name } }
+
+    override suspend fun setImportedFont(file: String) {
+        store.edit { it[Keys.appFont] = AppFont.Imported.name; it[Keys.importedFont] = file }
+    }
+
+    override suspend fun setImportedHindiFont(file: String) {
+        store.edit { it[Keys.hindiFont] = HindiFont.Imported.name; it[Keys.importedHindiFont] = file }
+    }
+
+    /**
+     * The closest theme to what was chosen before themes existed: Material You stays Material You, and the
+     * Manuscript and Minimal styles become Palm Leaf and Ink. Everything else was a variation on GitaVerse.
+     */
+    private fun olderTheme(p: Preferences): AppTheme? = when {
+        p[Keys.palette] == "MaterialYou" -> AppTheme.MaterialYou
+        p[Keys.style] == "Manuscript" -> AppTheme.PalmLeaf
+        p[Keys.style] == "Minimal" -> AppTheme.Ink
+        else -> null
     }
     override suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { store.edit { it[Keys.votdFeatured] = enabled } }
 
-    override val verseOfTheDayOverride: Flow<DayVerse?> = store.data.map { p ->
+    override val verseOfTheDayOverride: Flow<DayVerse?> = data.map { p ->
         p[Keys.votdOverride]?.split('|')?.takeIf { it.size == 2 }?.let { (day, id) ->
             val verse = VerseId.parse(id)
             val epochDay = day.toLongOrNull()
@@ -156,7 +206,6 @@ class DataStoreUserRepository(
 
     override suspend fun setAmoled(enabled: Boolean) { store.edit { it[Keys.amoled] = enabled } }
     override suspend fun setWordLanguage(language: WordLanguage) { store.edit { it[Keys.wordLanguage] = language.name } }
-    override suspend fun setWidgetsDynamicColor(enabled: Boolean) { store.edit { it[Keys.widgetsDynamic] = enabled } }
 
     override suspend fun setShowTransliteration(show: Boolean) { store.edit { it[Keys.translit] = show } }
 
@@ -210,7 +259,7 @@ class DataStoreUserRepository(
             val current = BackupData(readSaved(p), readNotes(p))
             val merged = mergeBackup(current, data)
             writeSaved(p, merged.saved)
-            p[Keys.notes] = json.encodeToString(notesSerializer, merged.notes.mapKeys { it.key.toString() })
+            writeNotes(p, merged.notes)
             result = restoreResult(current, merged)
         }
         return result
@@ -233,7 +282,7 @@ class DataStoreUserRepository(
         store.edit { p ->
             val next = readNotes(p).toMutableMap()
             if (text.isBlank()) next.remove(id) else next[id] = text.trim()
-            p[Keys.notes] = json.encodeToString(notesSerializer, next.mapKeys { it.key.toString() })
+            writeNotes(p, next)
         }
     }
 
@@ -258,7 +307,7 @@ class DataStoreUserRepository(
             }
             fillIfAbsent(Keys.name, legacy.name)
             fillIfAbsent(Keys.theme, legacy.themeMode?.name)
-            fillIfAbsent(Keys.palette, legacy.palette?.name)
+            fillIfAbsent(Keys.appTheme, legacy.theme?.name)
             fillIfAbsent(Keys.onboarded, legacy.onboardingDone)
             fillIfAbsent(Keys.reminderOn, legacy.reminderEnabled)
             fillIfAbsent(Keys.reminderMinutes, legacy.reminderMinutes)
@@ -295,7 +344,7 @@ class DataStoreUserRepository(
                     val target = chapter13Shift(id)
                     merged[target] = merged[target]?.let { "$it\n\n$text" } ?: text
                 }
-                p[Keys.notes] = json.encodeToString(notesSerializer, merged.mapKeys { it.key.toString() })
+                writeNotes(p, merged)
             }
             if (p.contains(Keys.log)) {
                 val log = readLog(p)
@@ -318,7 +367,23 @@ class DataStoreUserRepository(
     private fun chapter13Shift(id: VerseId): VerseId =
         if (id.chapter == 13) VerseId(13, (id.verse - 1).coerceIn(1, 34)) else id
 
+    /**
+     * Before a stored value that cannot be read is replaced, a copy of it is kept under "<key>_unreadable". Reading
+     * shows a damaged value as empty, so without this the next save (a bookmark, a note) would quietly wipe the
+     * reader's saved verses or notes for good; this way they can still be recovered.
+     */
+    private fun keepUnreadable(p: androidx.datastore.preferences.core.MutablePreferences, key: Preferences.Key<String>, readable: (String) -> Unit) {
+        val raw = p[key] ?: return
+        if (runCatching { readable(raw) }.isFailure) p[stringPreferencesKey(key.name + "_unreadable")] = raw
+    }
+
+    private fun writeNotes(p: androidx.datastore.preferences.core.MutablePreferences, notes: Map<VerseId, String>) {
+        keepUnreadable(p, Keys.notes) { json.decodeFromString(notesSerializer, it) }
+        p[Keys.notes] = json.encodeToString(notesSerializer, notes.mapKeys { it.key.toString() })
+    }
+
     private fun writeLog(p: androidx.datastore.preferences.core.MutablePreferences, log: ReadingLog) {
+        keepUnreadable(p, Keys.log) { json.decodeFromString(LogDto.serializer(), it) }
         p[Keys.log] = json.encodeToString(
             LogDto.serializer(),
             LogDto(
@@ -334,6 +399,7 @@ class DataStoreUserRepository(
     }
 
     private fun writeSaved(p: androidx.datastore.preferences.core.MutablePreferences, list: List<SavedVerse>) {
+        keepUnreadable(p, Keys.saved) { json.decodeFromString(savedSerializer, it) }
         p[Keys.saved] = json.encodeToString(
             savedSerializer,
             list.map { SavedDto(it.id.chapter, it.id.verse, it.savedAt, it.collection) },

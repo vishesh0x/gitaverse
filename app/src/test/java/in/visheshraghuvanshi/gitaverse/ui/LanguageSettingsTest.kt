@@ -28,7 +28,7 @@ import org.robolectric.annotation.Config
  * it is stopped (and its screens stop listening for changes), restarted, or switched to another tab and back.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w400dp-h5000dp") // tall, so every setting is on screen (the "हिन्दी" indexes below rely on it)
+@Config(qualifiers = "w400dp-h8000dp") // tall, so every setting is on screen (the "हिन्दी" indexes below rely on it)
 class LanguageSettingsTest {
     @get:Rule val rule = createEmptyComposeRule()
     private val app get() = ApplicationProvider.getApplicationContext<GitaVerseApp>()

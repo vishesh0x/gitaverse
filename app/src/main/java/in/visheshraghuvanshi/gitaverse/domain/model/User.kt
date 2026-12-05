@@ -6,24 +6,74 @@ enum class ThemeMode { System, Light, Dark }
 enum class WordLanguage { English, Hindi, Both }
 
 /**
- * Where the app's colours come from. MaterialYou follows the wallpaper and needs Android 12 or newer; the others are
- * fixed palettes (stored by name, so keep the names).
- */
-enum class ColorPalette { GitaVerse, MaterialYou, Ocean, Forest, Lotus, Graphite }
-
-/** Typeface for English, transliteration and the interface. Devanagari is always Noto Sans Devanagari. */
-enum class AppFont { PaperMono, Sans, Serif }
-
-/**
- * A whole look: the shapes and the navigation bar (see ui/theme/Styles.kt), plus the colours and font it starts
- * with. Choosing a style applies its [palette] and [font]; both can still be changed on their own afterwards.
+ * A complete look: colours (light and dark), typeface, corner shapes, card style and navigation bar, designed
+ * together (see ui/theme/Themes.kt). MaterialYou takes its colours from the wallpaper and needs Android 12 or newer.
  * Stored by name, so keep the names.
  */
-enum class AppStyle(val palette: ColorPalette, val font: AppFont) {
-    GitaVerse(ColorPalette.GitaVerse, AppFont.PaperMono),
-    Manuscript(ColorPalette.GitaVerse, AppFont.Serif),
-    Minimal(ColorPalette.Graphite, AppFont.Sans),
-    Soft(ColorPalette.Lotus, AppFont.Sans),
+enum class AppTheme { GitaVerse, MaterialYou, Festival, Timetable, Honey, Sticker, PalmLeaf, Ink }
+
+/**
+ * The font for the app's English and roman text, if the reader wants one other than their theme's. [Theme] keeps
+ * the theme's own; the rest are popular open-licence web fonts bundled with the app (see assets/fonts/README.txt),
+ * the [creative] ones display faces with more personality. Stored by name, so keep the names. [display] is the
+ * font's own name, the same in every language.
+ */
+enum class AppFont(val display: String, val creative: Boolean = false) {
+    Theme(""),
+    Roboto("Roboto"),
+    OpenSans("Open Sans"),
+    Inter("Inter"),
+    Poppins("Poppins"),
+    Montserrat("Montserrat"),
+    Lato("Lato"),
+    Nunito("Nunito"),
+    Raleway("Raleway"),
+    Rubik("Rubik"),
+    Oswald("Oswald"),
+    PlayfairDisplay("Playfair Display"),
+    Lora("Lora"),
+    RobotoSlab("Roboto Slab"),
+    JetBrainsMono("JetBrains Mono"),
+    BricolageGrotesque("Bricolage Grotesque", creative = true),
+    Syne("Syne", creative = true),
+    Unbounded("Unbounded", creative = true),
+    Fraunces("Fraunces", creative = true),
+    InstrumentSerif("Instrument Serif", creative = true),
+    Gloock("Gloock", creative = true),
+    Shrikhand("Shrikhand", creative = true),
+    BagelFatOne("Bagel Fat One", creative = true),
+    Caveat("Caveat", creative = true),
+    PixelifySans("Pixelify Sans", creative = true),
+    Jersey10("Jersey 10", creative = true),
+
+    /** A font file the reader imported; which one is [UserSettings.importedFont]. Not shown with the bundled ones. */
+    Imported(""),
+}
+
+/**
+ * The font for Hindi, Sanskrit and every Devanagari word. Noto Sans Devanagari is the default; the rest are popular
+ * open-licence Devanagari fonts bundled with the app, the [creative] ones with more personality. Stored by name, so
+ * keep the names. [display] is the font's own name.
+ */
+enum class HindiFont(val display: String, val creative: Boolean = false) {
+    NotoSans("Noto Sans"),
+    NotoSerif("Noto Serif"),
+    Hind("Hind"),
+    Mukta("Mukta"),
+    TiroSanskrit("Tiro Sanskrit"),
+    Martel("Martel"),
+    Baloo("Baloo 2"),
+    Kalam("Kalam", creative = true),
+    Amita("Amita", creative = true),
+    Yatra("Yatra One", creative = true),
+    Rozha("Rozha One", creative = true),
+    Eczar("Eczar", creative = true),
+    Teko("Teko", creative = true),
+    Jaini("Jaini", creative = true),
+    Modak("Modak", creative = true),
+
+    /** A font file the reader imported; which one is [UserSettings.importedHindiFont]. Not shown with the bundled ones. */
+    Imported(""),
 }
 
 /** Preferences shared by every screen. */
@@ -31,9 +81,15 @@ data class UserSettings(
     val name: String = "",
     val languages: Set<VerseLanguage> = VerseLanguage.entries.toSet(),
     val themeMode: ThemeMode = ThemeMode.System,
-    val palette: ColorPalette = ColorPalette.GitaVerse,
-    val font: AppFont = AppFont.PaperMono,
-    val style: AppStyle = AppStyle.GitaVerse,
+    val theme: AppTheme = AppTheme.GitaVerse,
+    /** Overrides the theme's font when not [AppFont.Theme]. */
+    val font: AppFont = AppFont.Theme,
+    /** The font for Devanagari (Hindi and Sanskrit) text, in every theme. */
+    val hindiFont: HindiFont = HindiFont.NotoSans,
+    /** File name (in the app's imported fonts) of the font used when [font] is [AppFont.Imported]. */
+    val importedFont: String = "",
+    /** File name of the font used when [hindiFont] is [HindiFont.Imported]. */
+    val importedHindiFont: String = "",
     /** Pure black backgrounds in the dark theme (saves power on OLED screens). Has no effect in the light theme. */
     val amoled: Boolean = false,
     /** Language of word-by-word and glossary meanings. */
@@ -43,8 +99,6 @@ data class UserSettings(
     /** Reader text scale, 0.9 to 1.4. */
     val textScale: Float = 1f,
     val dailyGoal: Int = 3,
-    /** Home-screen widgets use the wallpaper colours (Android 12+). Off = the app's palette (Material You there gives the GitaVerse colours). */
-    val widgetsDynamicColor: Boolean = true,
     /** Whether the verse reader opens with the transliteration showing. */
     val showTransliteration: Boolean = false,
     /** Off until the reader turns it on (and allows notifications). */

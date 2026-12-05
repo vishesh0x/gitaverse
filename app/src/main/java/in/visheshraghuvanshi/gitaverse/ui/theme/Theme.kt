@@ -14,12 +14,12 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 
 /** Material You (wallpaper colours) exists from Android 12 (API 31). */
@@ -34,19 +34,19 @@ fun isDarkTheme(mode: ThemeMode): Boolean = when (mode) {
 }
 
 /**
- * The colour scheme for a palette. MaterialYou falls back to the GitaVerse palette on Android 11 and older.
- * Both palettes define every role the app uses, so no screen needs to know which one is active.
+ * The colour scheme for a theme. Material You falls back to the GitaVerse colours on Android 11 and older.
+ * Every theme defines every role the app uses, so no screen needs to know which one is active.
  */
 @Composable
-fun colorSchemeFor(palette: ColorPalette, dark: Boolean, amoled: Boolean = false): ColorScheme =
-    colorSchemeFor(LocalContext.current, palette, dark, amoled)
+fun colorSchemeFor(theme: AppTheme, dark: Boolean, amoled: Boolean = false): ColorScheme =
+    colorSchemeFor(LocalContext.current, theme, dark, amoled)
 
 /** The same outside composition (the window background before the first frame). */
-fun colorSchemeFor(context: Context, palette: ColorPalette, dark: Boolean, amoled: Boolean = false): ColorScheme {
-    val base = if (palette == ColorPalette.MaterialYou && MaterialYouSupported) {
+fun colorSchemeFor(context: Context, theme: AppTheme, dark: Boolean, amoled: Boolean = false): ColorScheme {
+    val base = if (theme == AppTheme.MaterialYou && MaterialYouSupported) {
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else {
-        staticScheme(palette, dark)
+        staticScheme(theme, dark)
     }
     return if (dark && amoled) base.asAmoled() else base
 }
@@ -69,32 +69,39 @@ private fun ColorScheme.asAmoled(): ColorScheme = copy(
 )
 
 /**
- * Material 3 Expressive theme: expressive spring motion, the chosen palette and light/dark mode.
- * Switching palette or mode cross-fades every colour instead of snapping.
+ * Material 3 Expressive theme: expressive spring motion, the chosen [theme] (colours, type, shapes, cards and
+ * navigation bar) and light/dark mode, with the reader's [font] in place of the theme's if they chose one. Switching theme or mode cross-fades every colour instead of snapping;
+ * set [animate] to false for a theme drawn once, like the small previews in the theme picker.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun GitaVerseTheme(
     mode: ThemeMode = ThemeMode.System,
-    palette: ColorPalette = ColorPalette.GitaVerse,
+    theme: AppTheme = AppTheme.GitaVerse,
     amoled: Boolean = false,
-    font: AppFont = AppFont.PaperMono,
-    style: AppStyle = AppStyle.GitaVerse,
+    font: AppFont = AppFont.Theme,
+    hindiFont: HindiFont = HindiFont.NotoSans,
+    animate: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val hindiInterface = LocalConfiguration.current.locales[0].language == "hi"
-    val target = colorSchemeFor(palette, isDarkTheme(mode), amoled)
+    val look = theme.look
+    val uiFont = theme.fontWith(font)
+    val target = colorSchemeFor(theme, isDarkTheme(mode), amoled)
     CompositionLocalProvider(
-        LocalUiFont provides font,
-        LocalColorPalette provides palette,
-        LocalCornerScale provides style.cornerScale,
-        LocalNavBarStyle provides style.navBar,
+        LocalAppTheme provides theme,
+        LocalUiFont provides uiFont,
+        LocalHindiFont provides hindiFont,
+        LocalCornerScale provides look.corners,
+        LocalNavBarStyle provides look.navBar,
+        LocalCardStyle provides look.cards,
+        LocalHeroBlob provides look.heroBlob,
     ) {
         MaterialExpressiveTheme(
-            colorScheme = target.animated(),
+            colorScheme = if (animate) target.animated() else target,
             motionScheme = MotionScheme.expressive(),
-            shapes = remember(style) { gitaShapes(style.cornerScale) },
-            typography = gitaTypography(font, hindiInterface),
+            shapes = remember(look) { gitaShapes(look.corners) },
+            typography = gitaTypography(uiFont, hindiInterface, look.headingWeight, hindiFont),
             content = content,
         )
     }

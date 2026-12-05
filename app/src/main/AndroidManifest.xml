@@ -19,8 +19,11 @@
     <application
         android:name=".GitaVerseApp"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:localeConfig="@xml/locales_config"
         android:enableOnBackInvokedCallback="true"
+        tools:targetApi="33"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -70,12 +73,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconSaffron"
+            android:name=".IconOm"
             android:targetActivity=".GitaActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_saffron"
-            android:roundIcon="@mipmap/ic_launcher_saffron">
+            android:icon="@mipmap/ic_launcher_om"
+            android:roundIcon="@mipmap/ic_launcher_om">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -100,12 +103,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconSky"
+            android:name=".IconDiya"
             android:targetActivity=".GitaActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_sky"
-            android:roundIcon="@mipmap/ic_launcher_sky">
+            android:icon="@mipmap/ic_launcher_diya"
+            android:roundIcon="@mipmap/ic_launcher_diya">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -115,12 +118,42 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".IconLeaf"
+            android:name=".IconChakra"
             android:targetActivity=".GitaActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_leaf"
-            android:roundIcon="@mipmap/ic_launcher_leaf">
+            android:icon="@mipmap/ic_launcher_chakra"
+            android:roundIcon="@mipmap/ic_launcher_chakra">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconFeather"
+            android:targetActivity=".GitaActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_feather"
+            android:roundIcon="@mipmap/ic_launcher_feather">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name=".IconMonogram"
+            android:targetActivity=".GitaActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_monogram"
+            android:roundIcon="@mipmap/ic_launcher_monogram">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -155,6 +188,17 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_votd_info" />
+        </receiver>
+
+        <!-- Books the midnight widget refresh and the reminder again when the clock or the time zone changes.
+             Not exported: these are protected system broadcasts, which still reach it. -->
+        <receiver
+            android:name=".widget.TimeChangeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
         </receiver>
 
         <!-- Lets the share sheet read a verse picture from the cache; nothing else is exposed. -->

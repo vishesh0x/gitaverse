@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The soft circle in the top corner of the verse card, for widgets: drawn at 14% and tinted with the theme's
+     primary colour. The circle is centred near the top-right corner, so only its lower-left part shows. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.14"
+        android:pathData="M176,8 A88,88 0 1,1 0,8 A88,88 0 1,1 176,8 Z" />
+</vector>

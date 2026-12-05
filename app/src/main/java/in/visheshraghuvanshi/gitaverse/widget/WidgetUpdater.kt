@@ -11,6 +11,8 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /**
@@ -28,6 +30,8 @@ class WidgetUpdater(
     fun start(scope: CoroutineScope) {
         scope.launch {
             combine(settings, progress, verseOfTheDayPick) { s, p, v -> Triple(s, p, v) }
+                .distinctUntilChanged() // a note or a search changes nothing a widget shows
+                .drop(1) // what the widgets already show; they were drawn with it
                 .debounce(600) // a burst of changes (reading a verse changes progress twice) redraws once
                 .collect { refreshAllWidgets(context) }
         }

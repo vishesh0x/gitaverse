@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.saved
 
+import androidx.compose.ui.platform.LocalResources
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
 
 import androidx.compose.foundation.layout.Arrangement
@@ -187,7 +188,7 @@ fun CollectionSheet(current: String?, options: List<String>, onSelect: (String?)
 /** "today", "3 days ago"... in the app's language. */
 @Composable
 private fun SavedAge.text(): String {
-    val resources = LocalContext.current.resources
+    val resources = LocalResources.current
     return when (this) {
         SavedAge.Today -> stringResource(R.string.saved_age_today)
         SavedAge.Yesterday -> stringResource(R.string.saved_age_yesterday)

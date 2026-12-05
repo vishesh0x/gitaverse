@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: GitaVerse app icon "feather" (made by docs/tools/app_icons.py). Monochrome (themed icon) layer of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M54,20C71,22 78,39 72,53C68,62 60,70 54,77C48,70 40,62 36,53C30,39 37,22 54,20Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M54.52,44.3L53.48,43.7L42.22,62.6L43.78,63.5ZM54.43,44.42L53.57,43.58L37.99,59.12L39.28,60.38ZM54.31,44.51L53.69,43.49L34.76,54.7L35.7,56.24ZM54.18,44.57L53.82,43.43L32.71,49.62L33.24,51.34ZM54.03,44.6L53.97,43.4L31.98,44.2L32.07,46ZM53.88,44.59L54.12,43.41L32.61,38.76L32.26,40.52ZM53.74,44.54L54.26,43.46L34.57,33.64L33.79,35.27ZM53.61,44.46L54.39,43.54L37.73,29.17L36.57,30.55ZM53.51,44.35L54.49,43.65L41.89,25.61L40.43,26.66ZM53.44,44.22L54.56,43.78L46.8,23.19L45.12,23.85ZM53.4,44.07L54.6,43.93L52.16,22.06L50.37,22.28ZM53.4,43.93L54.6,44.07L57.63,22.28L55.84,22.06ZM53.44,43.78L54.56,44.22L62.88,23.85L61.2,23.19ZM53.51,43.65L54.49,44.35L67.57,26.66L66.11,25.61ZM53.61,43.54L54.39,44.46L71.43,30.55L70.27,29.17ZM53.74,43.46L54.26,44.54L74.21,35.27L73.43,33.64ZM53.88,43.41L54.12,44.59L75.74,40.52L75.39,38.76ZM54.03,43.4L53.97,44.6L75.93,46L76.02,44.2ZM54.18,43.43L53.82,44.57L74.76,51.34L75.29,49.62ZM54.31,43.49L53.69,44.51L72.3,56.24L73.24,54.7ZM54.43,43.58L53.57,44.42L68.72,60.38L70.01,59.12ZM54.52,43.7L53.48,44.3L64.22,63.5L65.78,62.6Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M41.5,42a12.5,14.5 0 1,0 25,0a12.5,14.5 0 1,0 -25,0Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M44.5,43a9.5,11 0 1,0 19,0a9.5,11 0 1,0 -19,0Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M47.2,44a6.8,7.8 0 1,0 13.6,0a6.8,7.8 0 1,0 -13.6,0Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M50.2,45a3.8,4.4 0 1,0 7.6,0a3.8,4.4 0 1,0 -7.6,0Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="nonZero"
+        android:pathData="M53,70L55,70L55.6,88L52.4,88Z" />
+</vector>

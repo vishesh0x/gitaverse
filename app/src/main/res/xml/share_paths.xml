@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The only files GitaVerse ever hands to another app: verse pictures in cache/shared/ (VerseCardImage). -->
+<!-- The only files GitaVerse ever hands to another app, in cache/shared/: verse pictures (VerseCardImage) and a long
+     notes export (shareText). -->
 <paths>
     <cache-path name="shared" path="shared/" />
 </paths>

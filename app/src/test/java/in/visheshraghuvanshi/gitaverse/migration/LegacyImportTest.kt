@@ -7,7 +7,7 @@ import `in`.visheshraghuvanshi.gitaverse.data.migration.LegacyKeys
 import `in`.visheshraghuvanshi.gitaverse.data.migration.LegacyUserData
 import `in`.visheshraghuvanshi.gitaverse.data.migration.legacyUserData
 import `in`.visheshraghuvanshi.gitaverse.data.repository.DataStoreUserRepository
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.domain.model.SavedVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
@@ -40,7 +40,7 @@ class LegacyImportTest {
 
     @Test fun anEmptyOldFileMeansWhatOneDotXDidByDefault() {
         val data = legacyUserData(preferencesOf(), emptyList())
-        assertEquals(ColorPalette.MaterialYou, data.palette) // 1.x followed the wallpaper unless switched off
+        assertEquals(AppTheme.MaterialYou, data.theme) // 1.x followed the wallpaper unless switched off
         assertNull(data.name); assertNull(data.themeMode); assertNull(data.onboardingDone); assertNull(data.reminderMinutes)
     }
 
@@ -57,7 +57,7 @@ class LegacyImportTest {
         val data = legacyUserData(prefs, favorites)
         assertEquals("Vishesh", data.name)
         assertEquals(ThemeMode.Dark, data.themeMode)
-        assertEquals(ColorPalette.GitaVerse, data.palette)
+        assertEquals(AppTheme.GitaVerse, data.theme)
         assertEquals(true, data.onboardingDone)
         assertEquals(true, data.reminderEnabled)
         assertEquals(6 * 60 + 30, data.reminderMinutes)

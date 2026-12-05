@@ -1,8 +1,8 @@
 package `in`.visheshraghuvanshi.gitaverse.domain.repository
 
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingProgress
 import `in`.visheshraghuvanshi.gitaverse.domain.model.SavedVerse
@@ -30,14 +30,16 @@ interface UserRepository {
     suspend fun setLanguages(languages: Set<VerseLanguage>)
     suspend fun setThemeMode(mode: ThemeMode)
     suspend fun setTextScale(scale: Float)
-    suspend fun setPalette(palette: ColorPalette)
+    suspend fun setTheme(theme: AppTheme)
     suspend fun setFont(font: AppFont)
-    /** Switches to [style] and to the colours and font it comes with. */
-    suspend fun setStyle(style: AppStyle)
+    suspend fun setHindiFont(font: HindiFont)
+    /** Uses the imported font file [file] for English and roman text. */
+    suspend fun setImportedFont(file: String)
+    /** Uses the imported font file [file] for Devanagari text. */
+    suspend fun setImportedHindiFont(file: String)
     suspend fun setAmoled(enabled: Boolean)
     suspend fun setWordLanguage(language: WordLanguage)
     suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean)
-    suspend fun setWidgetsDynamicColor(enabled: Boolean)
     suspend fun setShowTransliteration(show: Boolean)
     suspend fun setReminderEnabled(enabled: Boolean)
     suspend fun setReminderMinutes(minutes: Int)

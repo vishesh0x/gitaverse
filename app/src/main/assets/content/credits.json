@@ -83,6 +83,358 @@
           "licence": "SIL Open Font License 1.1",
           "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
           "note": "Licence text is bundled with the app fonts."
+        },
+        {
+          "name": "Fredoka",
+          "author": "The Fredoka Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Fredoka"
+        },
+        {
+          "name": "Barlow",
+          "author": "The Barlow Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Barlow"
+        },
+        {
+          "name": "Space Grotesk",
+          "author": "The Space Grotesk Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Space+Grotesk"
+        },
+        {
+          "name": "EB Garamond",
+          "author": "The EB Garamond Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/EB+Garamond"
+        },
+        {
+          "name": "Jost",
+          "author": "The Jost Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Jost"
+        },
+        {
+          "name": "Roboto",
+          "author": "The Roboto Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Roboto"
+        },
+        {
+          "name": "Open Sans",
+          "author": "The Open Sans Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Open+Sans"
+        },
+        {
+          "name": "Inter",
+          "author": "The Inter Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Inter"
+        },
+        {
+          "name": "Poppins",
+          "author": "The Poppins Project Authors (Indian Type Foundry)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Poppins"
+        },
+        {
+          "name": "Montserrat",
+          "author": "The Montserrat Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Montserrat"
+        },
+        {
+          "name": "Lato",
+          "author": "Łukasz Dziedzic",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Lato"
+        },
+        {
+          "name": "Nunito",
+          "author": "The Nunito Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Nunito"
+        },
+        {
+          "name": "Raleway",
+          "author": "The Raleway Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Raleway"
+        },
+        {
+          "name": "Rubik",
+          "author": "The Rubik Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Rubik"
+        },
+        {
+          "name": "Oswald",
+          "author": "The Oswald Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Oswald"
+        },
+        {
+          "name": "Playfair Display",
+          "author": "The Playfair Display Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Playfair+Display"
+        },
+        {
+          "name": "Lora",
+          "author": "The Lora Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Lora"
+        },
+        {
+          "name": "Roboto Slab",
+          "author": "Christian Robertson (Google)",
+          "source": "Google Fonts",
+          "licence": "Apache License 2.0",
+          "licenceHi": "अपाचे लाइसेंस 2.0",
+          "url": "https://fonts.google.com/specimen/Roboto+Slab"
+        },
+        {
+          "name": "JetBrains Mono",
+          "author": "The JetBrains Mono Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/JetBrains+Mono"
+        },
+        {
+          "name": "Bricolage Grotesque",
+          "author": "Mathieu Triay",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+        },
+        {
+          "name": "Syne",
+          "author": "Bonjour Monde",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Syne"
+        },
+        {
+          "name": "Unbounded",
+          "author": "The Unbounded Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Unbounded"
+        },
+        {
+          "name": "Fraunces",
+          "author": "Undercase Type (Phaedra Charles, Flavia Zimbardi)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Fraunces"
+        },
+        {
+          "name": "Instrument Serif",
+          "author": "Instrument (Rodrigo Fuenzalida, Jordan Egstad)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Instrument+Serif"
+        },
+        {
+          "name": "Gloock",
+          "author": "Duarte Pinto",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Gloock"
+        },
+        {
+          "name": "Shrikhand",
+          "author": "Jonny Pinhorn",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Shrikhand"
+        },
+        {
+          "name": "Bagel Fat One",
+          "author": "The Bagel Fat Project Authors (JAMO)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Bagel+Fat+One"
+        },
+        {
+          "name": "Caveat",
+          "author": "Impallari Type",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Caveat"
+        },
+        {
+          "name": "Pixelify Sans",
+          "author": "Stefie Justprince",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Pixelify+Sans"
+        },
+        {
+          "name": "Jersey 10",
+          "author": "Sarah Cadigan-Fried (Soft Type)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Jersey+10"
+        },
+        {
+          "name": "Noto Serif Devanagari",
+          "author": "The Noto Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Noto+Serif+Devanagari"
+        },
+        {
+          "name": "Hind",
+          "author": "Indian Type Foundry (Manushi Parikh)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Hind"
+        },
+        {
+          "name": "Mukta",
+          "author": "Ek Type (Girish Dalvi)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Mukta"
+        },
+        {
+          "name": "Tiro Devanagari Sanskrit",
+          "author": "Tiro Typeworks (John Hudson, Fiona Ross)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Tiro+Devanagari+Sanskrit"
+        },
+        {
+          "name": "Martel",
+          "author": "Dan Reynolds",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Martel"
+        },
+        {
+          "name": "Baloo 2",
+          "author": "Ek Type",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Baloo+2"
+        },
+        {
+          "name": "Kalam",
+          "author": "Indian Type Foundry",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Kalam"
+        },
+        {
+          "name": "Amita",
+          "author": "Eduardo Rodríguez Tunni",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Amita"
+        },
+        {
+          "name": "Yatra One",
+          "author": "Catherine Leigh Schmidt",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Yatra+One"
+        },
+        {
+          "name": "Rozha One",
+          "author": "Indian Type Foundry",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Rozha+One"
+        },
+        {
+          "name": "Eczar",
+          "author": "Rosetta (Vaibhav Singh)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Eczar"
+        },
+        {
+          "name": "Teko",
+          "author": "Indian Type Foundry",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Teko"
+        },
+        {
+          "name": "Jaini",
+          "author": "Ek Type (Girish Dalvi, Maithili Shingre)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Jaini"
+        },
+        {
+          "name": "Modak",
+          "author": "Ek Type",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Modak"
         }
       ]
     },

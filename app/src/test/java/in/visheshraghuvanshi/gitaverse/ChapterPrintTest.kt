@@ -1,7 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse
 
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.core.print.ChapterPrint
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Chapter
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Verse
@@ -39,9 +38,12 @@ class ChapterPrintTest {
         assertFalse("http" in html)
     }
 
-    @Test fun itUsesTheReadersFontAndColours() {
-        val html = ChapterPrint.html(chapter, verses, VerseLanguage.entries.toSet(), ColorPalette.Ocean, AppFont.Serif)
-        assertTrue("font-family: serif, Deva" in html)
-        assertTrue("#0069A7" in html) // Ocean's light primary, for the verse numbers
+    @Test fun itUsesTheThemesFontAndColours() {
+        val html = ChapterPrint.html(chapter, verses, VerseLanguage.entries.toSet(), AppTheme.PalmLeaf)
+        assertTrue("fonts/ebgaramond_variable.ttf" in html)
+        assertTrue("font-family: Latin, Deva, serif" in html)
+        assertTrue("#8E1B1B" in html) // Palm Leaf's kumkum red, for the verse numbers
+        val honey = ChapterPrint.html(chapter, verses, VerseLanguage.entries.toSet(), AppTheme.Honey)
+        assertTrue("font-family: sans-serif, Deva" in honey) // the phone's own sans: nothing to load
     }
 }

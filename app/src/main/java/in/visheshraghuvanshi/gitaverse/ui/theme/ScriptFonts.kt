@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.theme
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -45,7 +47,12 @@ fun String.scriptRuns(): List<ScriptRun> {
  * the Text's style says (Paper Mono). A single font family cannot do this, so "गीता · Read & reflect" would otherwise
  * be drawn in one font with the other script borrowed from the system.
  */
-fun String.withScriptFonts(devanagari: FontFamily = DevanagariFont): AnnotatedString {
+@Composable
+@ReadOnlyComposable
+fun String.withScriptFonts(): AnnotatedString = withScriptFonts(DevanagariFont)
+
+/** [withScriptFonts] with the Devanagari [devanagari] family given, for use outside composition. */
+fun String.withScriptFonts(devanagari: FontFamily): AnnotatedString {
     if (none { it.isDevanagari() }) return AnnotatedString(this)
     val text = this
     return buildAnnotatedString {

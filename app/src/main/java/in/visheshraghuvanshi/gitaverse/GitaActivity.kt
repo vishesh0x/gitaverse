@@ -1,7 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse
 
+import androidx.core.graphics.drawable.toDrawable
 import android.content.res.Configuration
-import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
@@ -129,32 +129,57 @@ class GitaActivity : ComponentActivity() {
                 android.util.Log.w("GitaVerse", "Could not open $launchRequest", e)
                 null
             }
+            if (deepLink != null) link.value = `in`.visheshraghuvanshi.gitaverse.core.window.LinkRequest(System.nanoTime(), deepLink)
             // Colour the window for the reader's own theme before the first frame, not the phone's: a phone in
             // light mode with the app set to dark would otherwise show a light flash behind the first screen.
             val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             val firstDark = when (first.themeMode) { ThemeMode.Dark -> true; ThemeMode.Light -> false; ThemeMode.System -> systemDark }
-            window.setBackgroundDrawable(ColorDrawable(colorSchemeFor(this@GitaActivity, first.palette, firstDark, first.amoled).background.toArgb()))
+            window.setBackgroundDrawable(colorSchemeFor(this@GitaActivity, first.theme, firstDark, first.amoled).background.toArgb().toDrawable())
             setContent {
-                // The theme follows the reader's choices (System / Light / Dark and the colour palette) live.
+                // The theme follows the reader's choices (the theme, and System / Light / Dark) live.
                 val settings by container.userRepository.settings.collectAsStateWithLifecycle(initialValue = first)
                 val dark = isDarkTheme(settings.themeMode)
 
                 // Status and navigation bar icons must match the app's theme, not just the phone's.
-                val background = colorSchemeFor(settings.palette, dark, settings.amoled).background.toArgb()
+                val background = colorSchemeFor(settings.theme, dark, settings.amoled).background.toArgb()
                 DisposableEffect(dark, background) {
-                    // The window colour shows behind screen transitions, so it follows the palette and AMOLED too.
-                    window.setBackgroundDrawable(ColorDrawable(background))
+                    // The window colour shows behind screen transitions, so it follows the theme and AMOLED too.
+                    window.setBackgroundDrawable(background.toDrawable())
                     setBarIcons(dark)
                     onDispose {}
                 }
 
                 CompositionLocalProvider(LocalAppLanguage provides appLanguage, LocalKeyShortcuts provides keyShortcuts) {
-                    GitaVerseTheme(mode = settings.themeMode, palette = settings.palette, amoled = settings.amoled, font = settings.font, style = settings.style) {
-                        AppRoot(onboardingDone = settings.onboardingDone, deepLink = deepLink)
+                    GitaVerseTheme(mode = settings.themeMode, theme = settings.theme, amoled = settings.amoled, font = settings.font, hindiFont = settings.hindiFont) {
+                        AppRoot(onboardingDone = settings.onboardingDone, deepLink = link.value)
                     }
                 }
             }
             ready = true
+        }
+    }
+
+    /** The place the open window should go to next (from a widget or shortcut tapped while the app is open). */
+    private val link = androidx.compose.runtime.mutableStateOf<`in`.visheshraghuvanshi.gitaverse.core.window.LinkRequest?>(null)
+
+    /**
+     * A widget or shortcut tapped while the app is already open brings this window forward with a new request,
+     * instead of closing it and starting over (which would lose whatever the reader was doing).
+     */
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val request = AppWindows.requestFrom(intent) ?: return
+        lifecycleScope.launch {
+            val resolved = try {
+                request.resolve(container.contentRepository, container.userRepository)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w("GitaVerse", "Could not open $request", e)
+                null
+            }
+            if (resolved != null) link.value = `in`.visheshraghuvanshi.gitaverse.core.window.LinkRequest(System.nanoTime(), resolved)
         }
     }
 

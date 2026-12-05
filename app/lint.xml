@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Kotlin stays on 2.4.x on purpose: CodeQL (.github/workflows/codeql.yml) cannot analyse code built with
+         Kotlin 2.4.30 or newer yet. Move up when CodeQL supports it. -->
+    <issue id="NewerVersionAvailable">
+        <ignore regexp="org\.jetbrains\.kotlin" />
+    </issue>
+</lint>

@@ -28,6 +28,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import `in`.visheshraghuvanshi.gitaverse.core.window.DeepLink
+import `in`.visheshraghuvanshi.gitaverse.core.window.LinkRequest
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -46,20 +48,21 @@ import `in`.visheshraghuvanshi.gitaverse.ui.components.LocalNavigationPadding
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun GitaVerseAppShell(modifier: Modifier = Modifier, deepLink: DeepLink? = null) {
+fun GitaVerseAppShell(modifier: Modifier = Modifier, deepLink: LinkRequest? = null) {
     val navigationState = rememberNavigationState(
         startRoute = HomeRoute,
         topLevelRoutes = TopLevelDestination.entries.map { it.route }.toSet(),
     )
     val navigator = remember(navigationState) { Navigator(navigationState) }
 
-    // A window opened for a chapter or verse ("Open in new window") goes there once; after rotation or a resize the
-    // reader stays wherever they have moved to since.
-    var deepLinkHandled by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(deepLink) {
-        if (deepLink != null && !deepLinkHandled) {
-            deepLinkHandled = true
-            when (deepLink) {
+    // Each request (a new window, a widget or shortcut tap) is followed once; after rotation or a resize the reader
+    // stays wherever they have moved to since.
+    var handledLink by rememberSaveable { mutableLongStateOf(Long.MIN_VALUE) }
+    LaunchedEffect(deepLink?.id) {
+        val request = deepLink ?: return@LaunchedEffect
+        if (request.id != handledLink) {
+            handledLink = request.id
+            when (val deepLink = request.link) {
                 is DeepLink.Chapter -> {
                     navigator.navigate(TopLevelDestination.Chapters)
                     navigator.openChapter(deepLink.chapter, replaceOpenChapter = true)

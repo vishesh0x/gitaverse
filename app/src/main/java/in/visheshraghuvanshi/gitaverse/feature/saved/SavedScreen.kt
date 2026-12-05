@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.saved
 
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import `in`.visheshraghuvanshi.gitaverse.ui.components.asHeading
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
@@ -94,6 +96,7 @@ private fun SavedContent(
     onStartReading: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val toast = rememberToastState()
     val now = remember { System.currentTimeMillis() }
@@ -112,7 +115,7 @@ private fun SavedContent(
                             buildAnnotatedString {
                                 append(stringResource(R.string.saved_saved_2))
                                 withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary)) {
-                                    append(if (data.totalCount == 1) stringResource(R.string.saved_1_verse) else stringResource(R.string.common_verses, data.totalCount))
+                                    append(if (data.totalCount == 1) stringResource(R.string.saved_1_verse) else pluralStringResource(R.plurals.common_verses, data.totalCount, data.totalCount))
                                 }
                             },
                             style = MaterialTheme.typography.displayMedium,
@@ -165,7 +168,7 @@ private fun SavedContent(
                     SingleChoiceChips(data.filterOptions, data.filter, { filterLabel(it) }, viewModel::setFilter)
                     LanguageFilterRow(
                         data.languages, viewModel::setLanguages,
-                        onLastSelectedBlocked = { scope.launch { toast.show(context.getString(R.string.common_keep_at_least_one_language)) } },
+                        onLastSelectedBlocked = { scope.launch { toast.show(resources.getString(R.string.common_keep_at_least_one_language)) } },
                     )
                 }
             }
@@ -191,7 +194,7 @@ private fun SavedContent(
                         val remove = {
                             viewModel.remove(item.verse.id)
                             scope.launch {
-                                toast.show(context.getString(R.string.saved_removed, item.verse.id), millis = 3_500, actionLabel = context.getString(R.string.saved_undo)) { viewModel.undoRemove(item.saved) }
+                                toast.show(resources.getString(R.string.saved_removed, item.verse.id), millis = 3_500, actionLabel = resources.getString(R.string.saved_undo)) { viewModel.undoRemove(item.saved) }
                             }
                             Unit
                         }

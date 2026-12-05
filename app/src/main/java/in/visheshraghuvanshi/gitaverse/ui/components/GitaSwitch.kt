@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import androidx.compose.ui.unit.IntOffset
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
 
 import androidx.compose.animation.animateColorAsState
@@ -45,7 +46,7 @@ fun GitaSwitch(checked: Boolean, modifier: Modifier = Modifier, enabled: Boolean
     ) {
         Box(
             Modifier
-                .offset(x = thumbX)
+                .offset { IntOffset(thumbX.roundToPx(), 0) }
                 .size(thumbSize.coerceAtLeast(0.dp))
                 .background(
                     if (enabled) thumbColor else thumbColor.copy(alpha = 0.38f),

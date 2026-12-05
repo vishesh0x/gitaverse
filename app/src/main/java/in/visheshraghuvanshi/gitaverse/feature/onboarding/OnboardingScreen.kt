@@ -43,7 +43,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -86,7 +87,7 @@ import `in`.visheshraghuvanshi.gitaverse.core.adaptive.ScreenSize
 import `in`.visheshraghuvanshi.gitaverse.core.util.rememberReduceMotion
 import `in`.visheshraghuvanshi.gitaverse.core.adaptive.rememberScreenSize
 import `in`.visheshraghuvanshi.gitaverse.core.di.containerViewModelFactory
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseLanguage
 import `in`.visheshraghuvanshi.gitaverse.domain.model.WordLanguage
@@ -95,9 +96,7 @@ import `in`.visheshraghuvanshi.gitaverse.ui.components.ChoiceCard
 import `in`.visheshraghuvanshi.gitaverse.ui.components.ExpressiveChoiceGroup
 import `in`.visheshraghuvanshi.gitaverse.ui.components.HeroTag
 import `in`.visheshraghuvanshi.gitaverse.ui.components.LanguageFilterRow
-import `in`.visheshraghuvanshi.gitaverse.ui.components.PaletteSelector
-import `in`.visheshraghuvanshi.gitaverse.ui.components.StyleSelector
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
+import `in`.visheshraghuvanshi.gitaverse.ui.components.ThemeSelector
 import `in`.visheshraghuvanshi.gitaverse.ui.components.StorageFullDialog
 import `in`.visheshraghuvanshi.gitaverse.ui.components.SurfaceCard
 import `in`.visheshraghuvanshi.gitaverse.ui.components.ToastHost
@@ -233,7 +232,7 @@ fun OnboardingScreen(
                             4 -> LanguagesStep(languages, showTransliteration, { languages = it }, { showTransliteration = it }) {
                                 scope.launch { toast.show(keepOneLanguage) }
                             }
-                            5 -> LookStep(settings.themeMode, settings.style, settings.palette, settings.amoled, viewModel::setThemeMode, viewModel::setStyle, viewModel::setPalette, viewModel::setAmoled)
+                            5 -> LookStep(settings.themeMode, settings.theme, settings.amoled, viewModel::setThemeMode, viewModel::setTheme, viewModel::setAmoled)
                             6 -> GoalStep(goal) { goal = it }
                             else -> DoneStep(name, { if (it.length <= 24) name = it }, languages, showTransliteration, settings.wordLanguage, goal, keyboardOpen)
                         }
@@ -374,32 +373,28 @@ private fun LanguagesStep(
 }
 
 /**
- * Light, dark or system, AMOLED black, the style and the colour palette. Every change is saved and applied at once,
- * so the page itself is the preview (a style re-shapes and re-fonts this very page).
+ * The theme, then light, dark or system and AMOLED black. Every change is saved and applied at once, so the page
+ * itself is the preview (a theme re-colours, re-shapes and re-fonts this very page).
  */
 @Composable
 private fun LookStep(
     mode: ThemeMode,
-    style: AppStyle,
-    palette: ColorPalette,
+    theme: AppTheme,
     amoled: Boolean,
     onMode: (ThemeMode) -> Unit,
-    onStyle: (AppStyle) -> Unit,
-    onPalette: (ColorPalette) -> Unit,
+    onTheme: (AppTheme) -> Unit,
     onAmoled: (Boolean) -> Unit,
 ) {
     Headline(stringResource(R.string.onboarding_headline_look))
     Lead(stringResource(R.string.onboarding_light_dark_or_follow_your), Modifier.padding(bottom = 24.dp))
-    Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    ThemeSelector(theme, mode, onTheme, Modifier.padding(bottom = 24.dp))
+    Text(stringResource(R.string.me_light_or_dark), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 12.dp))
+    Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ChoiceCard(stringResource(R.string.common_system), stringResource(R.string.onboarding_follows_your_phone), GitaIcons.AutoMode, mode == ThemeMode.System, { onMode(ThemeMode.System) })
         ChoiceCard(stringResource(R.string.common_light), stringResource(R.string.onboarding_warm_and_bright), GitaIcons.LightMode, mode == ThemeMode.Light, { onMode(ThemeMode.Light) })
         ChoiceCard(stringResource(R.string.common_dark), stringResource(R.string.onboarding_easy_on_the_eyes_at), GitaIcons.DarkMode, mode == ThemeMode.Dark, { onMode(ThemeMode.Dark) })
         ToggleCard(stringResource(R.string.common_amoled_black), if (isDarkTheme(mode)) stringResource(R.string.common_pure_black_backgrounds) else stringResource(R.string.common_applies_when_the_dark_theme), GitaIcons.DarkMode, amoled, onAmoled)
     }
-    Text(stringResource(R.string.me_style), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp, bottom = 12.dp))
-    StyleSelector(style, isDarkTheme(mode), onStyle, Modifier.padding(bottom = 24.dp))
-    Text(stringResource(R.string.me_colours), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 12.dp))
-    PaletteSelector(palette, isDarkTheme(mode), onPalette, Modifier.padding(bottom = 8.dp))
 }
 
 @Composable
@@ -426,12 +421,14 @@ private fun DoneStep(name: String, onName: (String) -> Unit, languages: Set<Vers
 
     Text(stringResource(R.string.onboarding_what_should_we_call_you), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), modifier = Modifier.padding(bottom = 8.dp))
     val focus = LocalFocusManager.current
+    val field = androidx.compose.foundation.text.input.rememberTextFieldState(name)
+    LaunchedEffect(field) { snapshotFlow { field.text.toString() }.collect { if (it != name) onName(it) } }
     OutlinedTextField(
-        value = name, onValueChange = onName, singleLine = true,
+        state = field, lineLimits = androidx.compose.foundation.text.input.TextFieldLineLimits.SingleLine,
         placeholder = { Text(stringResource(R.string.common_your_name)) },
         shape = corners(28.dp),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+        onKeyboardAction = { focus.clearFocus() },
         modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
     )
 

@@ -1,11 +1,12 @@
 package `in`.visheshraghuvanshi.gitaverse.migration
 
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import android.graphics.Typeface
 import android.text.Layout
 import androidx.compose.ui.text.font.FontWeight
 import org.robolectric.RuntimeEnvironment
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.AppFonts
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.ThemeFont
 import `in`.visheshraghuvanshi.gitaverse.widget.renderWidgetText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
@@ -39,10 +40,25 @@ class WidgetTextRenderTest {
         assertEquals(height(3), height(10).coerceAtMost(height(3)), 0.5f)
     }
 
+    @Test fun everyThemesFontLoads() {
+        ThemeFont.entries.filter { it.file != null }.forEach { font ->
+            assertNotSame(font.name, font.fallbackTypeface, AppFonts.typeface(context, devanagari = false, weight = FontWeight.SemiBold, font = font))
+        }
+    }
+
+    @Test fun everyDevanagariFontLoads() {
+        HindiFont.entries.forEach { hindi ->
+            listOf(FontWeight.Normal, FontWeight.SemiBold).forEach { weight ->
+                assertNotSame(hindi.name, android.graphics.Typeface.SANS_SERIF, AppFonts.typeface(context, devanagari = true, weight = weight, hindi = hindi))
+            }
+        }
+    }
+
     @Test fun theChosenFontIsUsed() {
-        fun width(font: AppFont) = renderWidgetText(context, "iiii llll", 16f, 300f, FontWeight.Normal, 1, Layout.Alignment.ALIGN_NORMAL, font).widthDp
-        // Paper Mono gives every letter the same width; a proportional serif draws i and l much narrower.
-        assertTrue(width(AppFont.Serif) < width(AppFont.PaperMono))
+        fun width(font: ThemeFont) = renderWidgetText(context, "iiii llll", 16f, 300f, FontWeight.Normal, 1, Layout.Alignment.ALIGN_NORMAL, font).widthDp
+        // Paper Mono gives every letter the same width; a proportional face draws i and l much narrower.
+        assertTrue(width(ThemeFont.Garamond) < width(ThemeFont.PaperMono))
+        assertTrue(width(ThemeFont.Barlow) < width(ThemeFont.PaperMono))
     }
 
     @Test fun devanagariTextRendersToo() {

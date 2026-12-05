@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: GitaVerse app icon "monogram" (made by docs/tools/app_icons.py). Foreground of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:fillType="nonZero"
+        android:pathData="M46.46 53.79V63.75Q46.46 65.32 45.84 66.09Q45.21 66.86 44 66.86Q43.07 66.86 42.12 66.32Q41.18 65.79 40.39 64.95Q39.61 64.11 39.11 63.14Q38.61 62.18 38.61 61.29Q38.61 60.25 39.2 59.61Q39.79 58.96 41.43 58.96L41.46 59.04V53.79H37.46V49.79H60.04V53.79H56.75V72H51.75V53.79ZM51.39 50.04Q50.86 48.96 50.59 47.89Q50.32 46.82 50.32 45.79Q50.32 43.14 52.05 41.57Q53.79 40 56.93 40Q59.93 40 61.88 41.27Q63.82 42.54 65 44.8Q66.18 47.07 66.86 50.04H62.29Q61.61 47.07 60.52 45.54Q59.43 44 57.75 44Q56.5 44 55.89 44.7Q55.29 45.39 55.29 46.61Q55.29 47.5 55.57 48.36Q55.86 49.21 56.25 50.04ZM67.25 53.79V72H62.25V53.79H59.5V49.79H70.54V53.79Z" />
+</vector>

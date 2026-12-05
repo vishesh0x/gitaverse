@@ -20,13 +20,19 @@ sealed interface DeepLink {
  * What an intent asks for before it is turned into a [DeepLink]. "Continue reading" and "Verse of the day" (the
  * launcher shortcuts) depend on the reader's data, so they are worked out when the window opens.
  */
+/** A place to open, with an id so the same place asked for twice (two widget taps) is opened twice. */
+data class LinkRequest(val id: Long, val link: DeepLink)
+
 sealed interface LaunchRequest {
     data class Open(val link: DeepLink) : LaunchRequest
     data object ContinueReading : LaunchRequest
     data object VerseOfTheDay : LaunchRequest
 
     suspend fun resolve(content: ContentRepository, user: UserRepository): DeepLink? = when (this) {
-        is Open -> link
+        // A verse past the end of its chapter (a mistyped or made-up link) opens the chapter instead of guessing a
+        // verse, which the reader would then count as read.
+        is Open -> (link as? DeepLink.Chapter)?.takeIf { it.verse != null && it.verse > (content.chapter(it.chapter)?.verseCount ?: 0) }
+            ?.let { DeepLink.Chapter(it.chapter, null) } ?: link
         ContinueReading -> (user.progress.first().lastRead ?: VerseId(1, 1)).let { DeepLink.Chapter(it.chapter, it.verse) }
         VerseOfTheDay -> resolveVerseOfTheDay(content, user)?.id?.let { DeepLink.Chapter(it.chapter, it.verse) }
     }
@@ -73,9 +79,14 @@ object AppWindows {
             ACTION_VERSE_OF_THE_DAY -> return LaunchRequest.VerseOfTheDay
             ACTION_SEARCH -> return LaunchRequest.Open(DeepLink.Search)
         }
-        val chapter = intent.getIntExtra(EXTRA_CHAPTER, 0)
+        // The activity is exported, so any app can start it with any extras. Reading them unpacks the whole bundle,
+        // which throws on classes this app does not have: such a request just opens the app as normal.
+        val (chapter, verse) = try {
+            intent.getIntExtra(EXTRA_CHAPTER, 0) to intent.getIntExtra(EXTRA_VERSE, 0)
+        } catch (_: RuntimeException) {
+            return null
+        }
         if (chapter !in 1..18) return null
-        val verse = intent.getIntExtra(EXTRA_VERSE, 0).takeIf { it >= 1 }
-        return LaunchRequest.Open(DeepLink.Chapter(chapter, verse))
+        return LaunchRequest.Open(DeepLink.Chapter(chapter, verse.takeIf { it >= 1 }))
     }
 }

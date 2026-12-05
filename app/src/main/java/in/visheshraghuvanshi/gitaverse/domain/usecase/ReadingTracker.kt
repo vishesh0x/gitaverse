@@ -15,8 +15,10 @@ import kotlin.math.max
  */
 fun ReadingLog.recordRead(id: VerseId, today: Long): ReadingLog {
     val read = (readVerses[id.chapter] ?: (1..(versesRead[id.chapter] ?: 0)).toSet()) + id.verse
+    // A last day after today means the clock went back (flying west, a corrected clock): it counts as today, so
+    // the streak is kept rather than restarted.
     val streak = when {
-        lastActiveDay == today -> max(streakDays, 1)
+        lastActiveDay != null && lastActiveDay >= today -> max(streakDays, 1)
         lastActiveDay == today - 1 -> streakDays + 1
         else -> 1
     }
@@ -25,9 +27,9 @@ fun ReadingLog.recordRead(id: VerseId, today: Long): ReadingLog {
         readVerses = readVerses + (id.chapter to read),
         lastRead = id,
         streakDays = streak,
-        lastActiveDay = today,
-        todayDay = today,
-        todayVerses = if (todayDay == today) todayVerses + id else setOf(id),
+        lastActiveDay = if (lastActiveDay != null && lastActiveDay > today) lastActiveDay else today,
+        todayDay = if (todayDay != null && todayDay > today) todayDay else today,
+        todayVerses = if (todayDay != null && todayDay >= today) todayVerses + id else setOf(id),
     )
 }
 
@@ -38,6 +40,6 @@ fun ReadingLog.toProgress(today: Long): ReadingProgress {
         versesRead = versesRead,
         lastRead = lastRead,
         streakDays = if (streakAlive) streakDays else 0,
-        versesToday = if (todayDay == today) todayVerses.size else 0,
+        versesToday = if (todayDay != null && todayDay >= today) todayVerses.size else 0,
     )
 }

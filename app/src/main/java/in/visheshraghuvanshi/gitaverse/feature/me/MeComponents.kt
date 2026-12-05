@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.me
 
+import androidx.compose.foundation.layout.Spacer
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
 
 import androidx.compose.animation.AnimatedVisibility
@@ -36,6 +37,8 @@ import `in`.visheshraghuvanshi.gitaverse.ui.components.GitaButtonStyle
 import `in`.visheshraghuvanshi.gitaverse.ui.components.GitaButton
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.maxLengthReject
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.material3.rememberSliderState
@@ -65,11 +68,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import `in`.visheshraghuvanshi.gitaverse.core.util.formatClock
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
-import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
-import `in`.visheshraghuvanshi.gitaverse.ui.components.StyleSelector
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import `in`.visheshraghuvanshi.gitaverse.ui.components.AppIconPicker
-import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
-import `in`.visheshraghuvanshi.gitaverse.ui.theme.family
+import `in`.visheshraghuvanshi.gitaverse.ui.components.FontActions
+import `in`.visheshraghuvanshi.gitaverse.ui.components.FontSettings
+import `in`.visheshraghuvanshi.gitaverse.ui.components.ThemeSelector
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHeroBlob
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardBorder
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardShadow
+import androidx.compose.foundation.border
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.BackupData
 import `in`.visheshraghuvanshi.gitaverse.domain.model.WordLanguage
@@ -80,7 +88,6 @@ import `in`.visheshraghuvanshi.gitaverse.ui.components.GitaFilterChip
 import `in`.visheshraghuvanshi.gitaverse.ui.components.GitaIconButton
 import `in`.visheshraghuvanshi.gitaverse.ui.components.LanguageFilterRow
 import `in`.visheshraghuvanshi.gitaverse.ui.components.NumberBadge
-import `in`.visheshraghuvanshi.gitaverse.ui.components.PaletteSelector
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.MaterialYouSupported
 import `in`.visheshraghuvanshi.gitaverse.ui.components.label
 import `in`.visheshraghuvanshi.gitaverse.ui.components.SettingsGroup
@@ -109,12 +116,17 @@ fun ProfileCard(name: String, streakDays: Int, versesRead: Int, savedCount: Int,
     val onC = MaterialTheme.colorScheme.onPrimaryContainer
     val shown = name.ifBlank { stringResource(R.string.me_reader) }
     val initial = name.trim().firstOrNull()?.uppercase()
+    val shape = VerseHeroShape
+    val border = cardBorder(neutral = false)
+    val showBlob = LocalHeroBlob.current
     Column(
         modifier
             .fillMaxWidth()
-            .clip(VerseHeroShape)
+            .cardShadow(shape)
+            .clip(shape)
             .background(MaterialTheme.colorScheme.primaryContainer)
-            .drawBehind { drawCircle(blob.copy(alpha = 0.14f), 88.dp.toPx(), Offset(size.width - 8.dp.toPx(), 8.dp.toPx())) }
+            .then(if (border != null) Modifier.border(border, shape) else Modifier)
+            .drawBehind { if (showBlob) drawCircle(blob.copy(alpha = 0.14f), 88.dp.toPx(), Offset(size.width - 8.dp.toPx(), 8.dp.toPx())) }
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
@@ -142,7 +154,7 @@ fun ProfileCard(name: String, streakDays: Int, versesRead: Int, savedCount: Int,
 
 @Composable
 private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
-    Surface(modifier, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.background) {
+    Surface(modifier, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.background, border = cardBorder(neutral = false)) {
         Column(
             Modifier.fillMaxHeight().padding(horizontal = 8.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -165,7 +177,8 @@ private fun StatTile(value: String, label: String, modifier: Modifier = Modifier
  */
 @Composable
 fun NameDialog(initial: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
-    var text by rememberSaveable { mutableStateOf(initial) }
+    val field = androidx.compose.foundation.text.input.rememberTextFieldState(initial)
+    val text = field.text.toString()
     val focusRequester = remember { androidx.compose.ui.focus.FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
@@ -192,9 +205,9 @@ fun NameDialog(initial: String, onSave: (String) -> Unit, onDismiss: () -> Unit)
                     )
                 }
                 OutlinedTextField(
-                    value = text,
-                    onValueChange = { if (it.length <= 24) text = it },
-                    singleLine = true,
+                    state = field,
+                    inputTransformation = InputTransformation.maxLengthReject(24),
+                    lineLimits = androidx.compose.foundation.text.input.TextFieldLineLimits.SingleLine,
                     placeholder = { Text(stringResource(R.string.me_what_should_we_call_you)) },
                     shape = corners(28.dp),
                     supportingText = {
@@ -204,7 +217,7 @@ fun NameDialog(initial: String, onSave: (String) -> Unit, onDismiss: () -> Unit)
                         capitalization = KeyboardCapitalization.Words,
                         imeAction = androidx.compose.ui.text.input.ImeAction.Done,
                     ),
-                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { save() }),
+                    onKeyboardAction = { save() },
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -311,12 +324,11 @@ fun AppearanceSection(
     settings: UserSettings,
     dark: Boolean,
     onThemeMode: (ThemeMode) -> Unit,
-    onPalette: (ColorPalette) -> Unit,
-    onFont: (AppFont) -> Unit,
-    onStyle: (AppStyle) -> Unit,
+    onTheme: (AppTheme) -> Unit,
+    fontActions: FontActions,
     onAmoled: (Boolean) -> Unit,
     onTextScale: (Float) -> Unit,
-    onWidgetsDynamicColor: (Boolean) -> Unit,
+    onMessage: (String) -> Unit,
 ) {
     // The slider moves freely while dragging (live preview) and is saved once the finger lifts.
     val sliderState = rememberSliderState(
@@ -352,13 +364,13 @@ fun AppearanceSection(
                 font = { if (it == AppLanguages.HINDI) DevanagariFont else null },
                 container = MaterialTheme.colorScheme.background,
             )
-            GroupLabel(stringResource(R.string.me_style), stringResource(R.string.me_style_help))
-            StyleSelector(settings.style, dark, onStyle, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
+            GroupLabel(stringResource(R.string.me_theme), stringResource(R.string.me_theme_help))
+            ThemeSelector(settings.theme, settings.themeMode, onTheme, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
 
-            GroupLabel(stringResource(R.string.me_app_icon), stringResource(R.string.me_app_icon_help))
-            AppIconPicker(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
+            FontSettings(settings, fontActions, onMessage)
+            Spacer(Modifier.height(12.dp))
 
-            GroupLabel(stringResource(R.string.me_theme))
+            GroupLabel(stringResource(R.string.me_light_or_dark))
             ExpressiveChoiceGroup(
                 ThemeMode.entries, settings.themeMode, { it.label }, onThemeMode,
                 Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
@@ -374,33 +386,12 @@ fun AppearanceSection(
                 modifier = Modifier.padding(bottom = 12.dp),
             )
 
-            GroupLabel(stringResource(R.string.me_colours), stringResource(R.string.me_use_the_gitaverse_palette_or))
-            PaletteSelector(settings.palette, dark, onPalette, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
 
-            GroupLabel(stringResource(R.string.me_font), stringResource(R.string.me_font_help))
-            ExpressiveChoiceGroup(
-                AppFont.entries, settings.font,
-                { stringResource(when (it) { AppFont.PaperMono -> R.string.font_paper_mono; AppFont.Sans -> R.string.font_sans; AppFont.Serif -> R.string.font_serif }) },
-                onFont,
-                Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
-                font = { it.family },
-                container = MaterialTheme.colorScheme.background,
-            )
-
-            // Widgets have their own switch. Below Android 12 there are no wallpaper colours, so it is not offered.
-            if (MaterialYouSupported) {
-                SettingsSwitchRow(
-                    icon = GitaIcons.Palette,
-                    title = stringResource(R.string.me_widgets_use_material_you_colours),
-                    subtitle = if (settings.widgetsDynamicColor) stringResource(R.string.me_widget_colours_follow_your_wallpaper) else stringResource(R.string.me_widgets_use_the_gitaverse_palette),
-                    checked = settings.widgetsDynamicColor,
-                    onCheckedChange = onWidgetsDynamicColor,
-                    modifier = Modifier.padding(bottom = 8.dp),
-                )
-            }
+            GroupLabel(stringResource(R.string.me_app_icon), stringResource(R.string.me_app_icon_help))
+            AppIconPicker(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
 
             GroupLabel(stringResource(R.string.me_text_size), stringResource(R.string.common_text_2, (dragScale * 100).roundToInt()))
-            Slider(state = sliderState, interactionSource = sliderSource, modifier = Modifier.padding(horizontal = 12.dp))
+            Slider(state = sliderState, onValueChange = { sliderState.value = it }, interactionSource = sliderSource, modifier = Modifier.padding(horizontal = 12.dp))
             VersePreview(dragScale, settings.languages, settings.showTransliteration, Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp))
         }
     }

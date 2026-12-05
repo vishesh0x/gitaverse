@@ -29,12 +29,33 @@ fun shareFooter(context: Context, id: VerseId): String = buildString {
     if (AppInfo.PLAY_STORE_URL.isNotBlank()) append('\n').append(context.getString(R.string.share_get_app, AppInfo.PLAY_STORE_URL))
 }
 
-/** Opens the share sheet with plain text (used to export notes). */
-fun shareText(context: Context, text: String, subject: String) {
+/**
+ * Opens the share sheet with plain text (used to export notes). Android passes shared text in one message of at most
+ * about 1 MB, so long text (a reader with many long notes) goes as a .txt file instead. Returns false if nothing could
+ * be opened.
+ */
+fun shareText(context: Context, text: String, subject: String): Boolean {
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_SUBJECT, subject)
-        putExtra(Intent.EXTRA_TEXT, text)
     }
-    context.startActivity(Intent.createChooser(send, subject).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    return try {
+        if (text.length <= MAX_INLINE_SHARE) {
+            send.putExtra(Intent.EXTRA_TEXT, text)
+        } else {
+            val dir = java.io.File(context.cacheDir, "shared").apply { mkdirs() }
+            val file = java.io.File(dir, "GitaVerse notes.txt").apply { writeText(text) }
+            val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.share", file)
+            send.putExtra(Intent.EXTRA_STREAM, uri)
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.startActivity(Intent.createChooser(send, subject).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (e: Exception) { // no share target, or the file could not be written (storage full)
+        android.util.Log.w("GitaVerse", "Share failed", e)
+        false
+    }
 }
+
+/** Characters of text sent inline; past this, a file (UTF-8 Devanagari is 3 bytes a letter, the limit ~1 MB). */
+private const val MAX_INLINE_SHARE = 100_000
