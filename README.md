@@ -19,7 +19,7 @@
 
 ---
 
-**Version 2.3.0** (versionCode 9) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
+**Version 2.4.0** (versionCode 10) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
 
 Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Terms](https://gitaverse.visheshraghuvanshi.in/terms) · [Source code](https://github.com/vishesh0x/gitaverse) · Feedback: [mail@visheshraghuvanshi.in](mailto:mail@visheshraghuvanshi.in)
 
@@ -56,7 +56,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
   - **Sticker**: coral, cream and pastels; bold ink outlines with hard shadows and chunky Space Grotesk.
   - **Palm Leaf**: an old manuscript, ink on parchment with kumkum red and turmeric gold; EB Garamond, square corners.
   - **Ink**: black ink on rice paper with a vermilion seal for every action; geometric Jost, square and quiet.
-- Font: keep the theme's own, or pick one of 14 popular web fonts (Roboto, Open Sans, Inter, Poppins, Montserrat, Lato, Nunito, Raleway, Rubik, Oswald, Playfair Display, Lora, Roboto Slab, JetBrains Mono) or 11 creative display faces (Bricolage Grotesque, Syne, Unbounded, Fraunces, Instrument Serif, Gloock, Shrikhand, Bagel Fat One, Caveat, Pixelify Sans, Jersey 10, Noto Serif Devanagari, Hind, Mukta, Tiro Devanagari Sanskrit, Martel, Baloo 2, Kalam, Amita, Yatra One, Rozha One, Eczar, Teko, Jaini, Modak) for English and roman text in any theme. Widgets, shared verse pictures and printed chapters use it too.
+- Font: keep the theme's own, or pick one of 14 popular web fonts (Roboto, Open Sans, Inter, Poppins, Montserrat, Lato, Nunito, Raleway, Rubik, Oswald, Playfair Display, Lora, Roboto Slab, JetBrains Mono) or 11 creative display faces (Bricolage Grotesque, Syne, Unbounded, Fraunces, Instrument Serif, Gloock, Shrikhand, Bagel Fat One, Caveat, Pixelify Sans, Jersey 10) for English and roman text in any theme. Widgets, shared verse pictures and printed chapters use it too.
 - Hindi and Sanskrit font: Noto Sans Devanagari, or one of 14 other Devanagari fonts: readable ones (Noto Serif, Hind, Mukta, Tiro Devanagari Sanskrit with its Vedic signs, Martel, Baloo 2) and creative ones (Kalam, Amita, Yatra One, Rozha One, Eczar, Teko, Jaini, Modak). Used for verses, Hindi translations, the Hindi interface, widgets, shared pictures and print.
 - Import your own fonts: Me > Appearance > Font (or Hindi and Sanskrit font) > Your fonts > Import. Any TrueType or OpenType file up to 20 MB; the app checks it is a real font, reads its name and which scripts it covers, and keeps a private copy (nothing leaves the phone). Imported fonts work in widgets, shared pictures and print too, and can be removed again. Both font settings fold away and show the current choice.
 - App icon: seven launcher icons designed for GitaVerse: Classic, Om, Lotus (on teal), Diya (on indigo), Chakra (gold on indigo), Peacock feather and the गी Monogram, each with a themed-icon (monochrome) layer for Android 13+.
@@ -76,9 +76,11 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 - Full screen with F11 (on Android 14+ a desktop window fills the display and returns to its old size; Esc leaves).
 
 **Home-screen widgets and shortcuts** (Jetpack Glance)
-- Streak and goal: your streak and today's progress towards your goal.
-- Verse of the day: today's verse in your languages; tap to read it. Resizes from 2×2 (reference and start of the verse) to 4×3 (whole verse and a translation).
-- Both redraw just after midnight and follow the app's theme (colours and font), with their own Material You switch under Me > Appearance (Android 12+).
+- Streak and goal: your streak, today's progress towards your goal and a nudge to keep it going; tap to continue reading. The flame turns grey when the streak has lapsed.
+- Verse of the day: today's verse in your languages; tap to read it, or shuffle for another. Resizes from 2×2 (reference and start of the verse) to 4×3 (whole verse and a translation), fitting as many lines as there is room for.
+- Both follow the app's theme: its colours, corners, frame (Sticker shadow, Outlined ring) and fonts. Colours come from the wallpaper only with the Material You theme (Android 12+).
+- Text is measured before it is placed, so large phone font sizes, Hindi and long streaks shrink or drop a line instead of being cut off.
+- Both redraw just after midnight and when the clock or time zone changes.
 - Launcher shortcuts (long-press the app icon): Continue reading, Verse of the day, Search.
 
 **Private by design**
