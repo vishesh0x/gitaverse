@@ -3,6 +3,7 @@ package `in`.visheshraghuvanshi.gitaverse.feature.onboarding
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import `in`.visheshraghuvanshi.gitaverse.core.util.launchSafely
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.UserSettings
@@ -29,6 +30,7 @@ class OnboardingViewModel(private val user: UserRepository) : ViewModel() {
 
     fun setThemeMode(mode: ThemeMode) { launchSafely { user.setThemeMode(mode) } }
     fun setPalette(palette: ColorPalette) { launchSafely { user.setPalette(palette) } }
+    fun setStyle(style: AppStyle) { launchSafely { user.setStyle(style) } }
     fun setAmoled(enabled: Boolean) { launchSafely { user.setAmoled(enabled) } }
     fun setWordLanguage(language: WordLanguage) { launchSafely { user.setWordLanguage(language) } }
 

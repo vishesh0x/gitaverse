@@ -1,5 +1,8 @@
 package `in`.visheshraghuvanshi.gitaverse.ui
 
+import androidx.compose.ui.test.performScrollTo
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
@@ -157,5 +160,14 @@ class OnboardingScreenTest {
         rule.onNodeWithText("AMOLED black").performClick()
         rule.waitForIdle()
         assertEquals(false, repo.state.value.amoled)
+    }
+
+    @Test fun theLookStepOffersStylesAndAppliesTheirColoursAndFont() {
+        show()
+        goToStep(6)
+        rule.onNodeWithText("Manuscript").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(AppStyle.Manuscript, repo.state.value.style)
+        assertEquals(AppFont.Serif, repo.state.value.font)
     }
 }
