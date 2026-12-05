@@ -78,14 +78,15 @@ class StreakGoalWidget : GlanceAppWidget() {
         // Wide: two columns with a 16dp gap. Small: one column as wide as the widget.
         val column = if (wide) (inner - 16.dp) / 2 else inner
         val numberSize = when { tall -> 52f; wide -> 40f; else -> 30f }
-        val flame = when { tall -> 38.dp; wide -> 30.dp; else -> 24.dp }
+        // The flame gives up room before the number does: at most 28% of a column (a narrow tall widget).
+        val flame = minOf(when { tall -> 38.dp; wide -> 30.dp; else -> 24.dp }, column * 0.28f).coerceAtLeast(18.dp)
         val streakLabel = context.resources.getQuantityString(R.plurals.widget_streak_days, d.streak, d.streak)
         val description = "$streakLabel. $progressText"
 
         // Everything is measured first, so what does not fit (large phone font, long words, a 5-digit streak) is
         // shrunk or left out instead of being cut off at the widget's edge. The progress bar always stays.
         val streakText = if (d.streak > 9999) "9999+" else d.streak.toString()
-        val number = rememberFittedText(streakText, listOf(1f, 0.8f, 0.65f, 0.52f, 0.42f, 0.34f).map { numberSize * it }, column - flame - 6.dp, FontWeight.Bold)
+        val number = rememberFittedText(streakText, listOf(1f, 0.8f, 0.65f, 0.52f, 0.42f, 0.34f, 0.28f, 0.24f).map { numberSize * it }, column - flame - 6.dp, FontWeight.Bold)
         val label = rememberWidgetText(context.getString(R.string.widget_streak_day_streak), if (wide) 13f else 12f, column, FontWeight.Medium)
         val progressSize = if (wide) 13f else 11f
         val bar = 6f

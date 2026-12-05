@@ -164,7 +164,10 @@ internal fun renderWidgetText(
     val bitmapWidth = if (align == Layout.Alignment.ALIGN_NORMAL) (widest + 2).coerceIn(1, maxWidthPx) else maxWidthPx
     val bitmap = createBitmap(bitmapWidth, layout.height.coerceAtLeast(1))
     layout.draw(Canvas(bitmap))
-    val ellipsized = layout.lineCount > 0 && layout.getEllipsisCount(layout.lineCount - 1) > 0
+    // The ellipsis count alone misses a single word wider than the line (a 5-digit streak), so on one line the
+    // text's natural width is checked too.
+    val ellipsized = (layout.lineCount > 0 && layout.getEllipsisCount(layout.lineCount - 1) > 0) ||
+        (maxLines <= 1 && Layout.getDesiredWidth(spannable, paint) > maxWidthPx)
     return RenderedText(bitmap, density, layout.lineCount, ellipsized)
 }
 
