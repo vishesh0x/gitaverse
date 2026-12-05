@@ -52,6 +52,14 @@
     <string name="common_material_you">Material You</string>
     <string name="common_from_your_wallpaper">From your wallpaper</string>
     <string name="common_needs_android_12_or_newer">Needs Android 12 or newer</string>
+    <string name="palette_ocean">Ocean</string>
+    <string name="palette_ocean_detail">Sea blue and teal</string>
+    <string name="palette_forest">Forest</string>
+    <string name="palette_forest_detail">Leaf green and amber</string>
+    <string name="palette_lotus">Lotus</string>
+    <string name="palette_lotus_detail">Rose and plum</string>
+    <string name="palette_graphite">Graphite</string>
+    <string name="palette_graphite_detail">Quiet greys</string>
     <string name="common_clear_search">Clear search</string>
     <string name="common_loading">Loading</string>
     <string name="common_this_didn_t_load">This didn\'t load</string>

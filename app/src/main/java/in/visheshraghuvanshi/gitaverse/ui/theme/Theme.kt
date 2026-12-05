@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
+import android.content.Context
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
@@ -33,12 +34,15 @@ fun isDarkTheme(mode: ThemeMode): Boolean = when (mode) {
  * Both palettes define every role the app uses, so no screen needs to know which one is active.
  */
 @Composable
-fun colorSchemeFor(palette: ColorPalette, dark: Boolean, amoled: Boolean = false): ColorScheme {
+fun colorSchemeFor(palette: ColorPalette, dark: Boolean, amoled: Boolean = false): ColorScheme =
+    colorSchemeFor(LocalContext.current, palette, dark, amoled)
+
+/** The same outside composition (the window background before the first frame). */
+fun colorSchemeFor(context: Context, palette: ColorPalette, dark: Boolean, amoled: Boolean = false): ColorScheme {
     val base = if (palette == ColorPalette.MaterialYou && MaterialYouSupported) {
-        val context = LocalContext.current
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else {
-        if (dark) DarkColors else LightColors
+        staticScheme(palette, dark)
     }
     return if (dark && amoled) base.asAmoled() else base
 }

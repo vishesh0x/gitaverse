@@ -1,7 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse
 
 import android.content.res.Configuration
-import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
@@ -31,9 +30,8 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import `in`.visheshraghuvanshi.gitaverse.ui.navigation.AppRoot
-import `in`.visheshraghuvanshi.gitaverse.ui.theme.DarkColors
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.GitaVerseTheme
-import `in`.visheshraghuvanshi.gitaverse.ui.theme.LightColors
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.colorSchemeFor
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.isDarkTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -135,17 +133,17 @@ class MainActivity : ComponentActivity() {
             // light mode with the app set to dark would otherwise show a light flash behind the first screen.
             val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             val firstDark = when (first.themeMode) { ThemeMode.Dark -> true; ThemeMode.Light -> false; ThemeMode.System -> systemDark }
-            window.setBackgroundDrawable(ColorDrawable(windowBackground(firstDark, first.amoled)))
+            window.setBackgroundDrawable(ColorDrawable(colorSchemeFor(this@MainActivity, first.palette, firstDark, first.amoled).background.toArgb()))
             setContent {
                 // The theme follows the reader's choices (System / Light / Dark and the colour palette) live.
                 val settings by container.userRepository.settings.collectAsStateWithLifecycle(initialValue = first)
                 val dark = isDarkTheme(settings.themeMode)
 
                 // Status and navigation bar icons must match the app's theme, not just the phone's.
-                val amoled = dark && settings.amoled
-                DisposableEffect(dark, amoled) {
-                    // The window colour shows behind screen transitions, so it follows the AMOLED switch too.
-                    window.setBackgroundDrawable(ColorDrawable(windowBackground(dark, amoled)))
+                val background = colorSchemeFor(settings.palette, dark, settings.amoled).background.toArgb()
+                DisposableEffect(dark, background) {
+                    // The window colour shows behind screen transitions, so it follows the palette and AMOLED too.
+                    window.setBackgroundDrawable(ColorDrawable(background))
                     setBarIcons(dark)
                     onDispose {}
                 }
@@ -224,10 +222,3 @@ class MainActivity : ComponentActivity() {
 }
 
 private const val SPLASH_FADE_MS = 280L
-
-/** The colour behind every screen: the theme's background, or pure black for AMOLED. */
-private fun windowBackground(dark: Boolean, amoled: Boolean): Int = when {
-    dark && amoled -> Color.BLACK
-    dark -> DarkColors.background.toArgb()
-    else -> LightColors.background.toArgb()
-}

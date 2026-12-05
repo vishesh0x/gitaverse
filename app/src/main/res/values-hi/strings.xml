@@ -45,6 +45,14 @@
     <string name="common_material_you">Material You</string>
     <string name="common_from_your_wallpaper">आपके वॉलपेपर से</string>
     <string name="common_needs_android_12_or_newer">Android 12 या नया चाहिए</string>
+    <string name="palette_ocean">सागर</string>
+    <string name="palette_ocean_detail">समुद्री नीला और फ़िरोज़ी</string>
+    <string name="palette_forest">वन</string>
+    <string name="palette_forest_detail">पत्तों का हरा और अंबर</string>
+    <string name="palette_lotus">कमल</string>
+    <string name="palette_lotus_detail">गुलाबी और बैंगनी</string>
+    <string name="palette_graphite">ग्रेफ़ाइट</string>
+    <string name="palette_graphite_detail">शांत धूसर रंग</string>
     <string name="common_clear_search">खोज साफ़ करें</string>
     <string name="common_loading">लोड हो रहा है</string>
     <string name="common_this_didn_t_load">यह लोड नहीं हुआ</string>

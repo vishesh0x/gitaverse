@@ -5,8 +5,11 @@ enum class ThemeMode { System, Light, Dark }
 /** Which meanings to show for each word of a verse and for glossary terms. */
 enum class WordLanguage { English, Hindi, Both }
 
-/** Where the app's colours come from. MaterialYou follows the wallpaper and needs Android 12 or newer. */
-enum class ColorPalette { GitaVerse, MaterialYou }
+/**
+ * Where the app's colours come from. MaterialYou follows the wallpaper and needs Android 12 or newer; the others are
+ * fixed palettes (stored by name, so keep the names).
+ */
+enum class ColorPalette { GitaVerse, MaterialYou, Ocean, Forest, Lotus, Graphite }
 
 /** Preferences shared by every screen. */
 data class UserSettings(

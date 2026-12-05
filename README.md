@@ -47,7 +47,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 
 **Look and feel**
 - Material 3 Expressive design: springy buttons, tonal cards, large rounded shapes.
-- Light, dark or follow the system, with an optional pure-black AMOLED theme. GitaVerse palette or Material You colours.
+- Light, dark or follow the system, with an optional pure-black AMOLED theme. Six colour themes: GitaVerse, Material You, Ocean, Forest, Lotus and Graphite.
 - Floating navigation pill; swipe it to change tab.
 - Phones, tablets, foldables and desktop windows, portrait and landscape. Layouts follow the Material window size classes (Compact under 600dp, Medium from 600dp with a side rail, Expanded from 840dp with two columns); on Expanded windows the chapter list sits beside the open chapter.
 - Predictive back gestures.

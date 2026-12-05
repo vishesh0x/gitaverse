@@ -8,6 +8,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -46,22 +49,36 @@ val ThemeMode.label: String
         ThemeMode.Dark -> stringResource(R.string.common_theme_dark)
     }
 
+/** Name and one-line description of each palette. */
+private val ColorPalette.names: Pair<Int, Int>
+    get() = when (this) {
+        ColorPalette.GitaVerse -> R.string.common_gitaverse to R.string.common_saffron_and_indigo
+        ColorPalette.MaterialYou -> R.string.common_material_you to
+            if (MaterialYouSupported) R.string.common_from_your_wallpaper else R.string.common_needs_android_12_or_newer
+        ColorPalette.Ocean -> R.string.palette_ocean to R.string.palette_ocean_detail
+        ColorPalette.Forest -> R.string.palette_forest to R.string.palette_forest_detail
+        ColorPalette.Lotus -> R.string.palette_lotus to R.string.palette_lotus_detail
+        ColorPalette.Graphite -> R.string.palette_graphite to R.string.palette_graphite_detail
+    }
+
+/** Every palette, two to a row. */
 @Composable
 fun PaletteSelector(selected: ColorPalette, dark: Boolean, onSelect: (ColorPalette) -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        PaletteCard(
-            title = stringResource(R.string.common_gitaverse), subtitle = stringResource(R.string.common_saffron_and_indigo),
-            colors = swatches(ColorPalette.GitaVerse, dark),
-            selected = selected == ColorPalette.GitaVerse, enabled = true,
-            onClick = { onSelect(ColorPalette.GitaVerse) }, modifier = Modifier.weight(1f),
-        )
-        PaletteCard(
-            title = stringResource(R.string.common_material_you),
-            subtitle = if (MaterialYouSupported) stringResource(R.string.common_from_your_wallpaper) else stringResource(R.string.common_needs_android_12_or_newer),
-            colors = swatches(ColorPalette.MaterialYou, dark),
-            selected = selected == ColorPalette.MaterialYou && MaterialYouSupported, enabled = MaterialYouSupported,
-            onClick = { onSelect(ColorPalette.MaterialYou) }, modifier = Modifier.weight(1f),
-        )
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        ColorPalette.entries.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { palette ->
+                    val enabled = palette != ColorPalette.MaterialYou || MaterialYouSupported
+                    val (title, subtitle) = palette.names
+                    PaletteCard(
+                        title = stringResource(title), subtitle = stringResource(subtitle),
+                        colors = swatches(palette, dark),
+                        selected = selected == palette && enabled, enabled = enabled,
+                        onClick = { onSelect(palette) }, modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                }
+            }
+        }
     }
 }
 
