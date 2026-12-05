@@ -57,10 +57,11 @@ class FakeUserRepository(initial: UserSettings = UserSettings()) : UserRepositor
     override suspend fun setTheme(theme: AppTheme) = state.update { it.copy(theme = theme) }
     override suspend fun setFont(font: AppFont) = state.update { it.copy(font = font) }
     override suspend fun setHindiFont(font: HindiFont) = state.update { it.copy(hindiFont = font) }
+    override suspend fun setImportedFont(file: String) = state.update { it.copy(font = AppFont.Imported, importedFont = file) }
+    override suspend fun setImportedHindiFont(file: String) = state.update { it.copy(hindiFont = HindiFont.Imported, importedHindiFont = file) }
     override suspend fun setAmoled(enabled: Boolean) = state.update { it.copy(amoled = enabled) }
     override suspend fun setWordLanguage(language: WordLanguage) = state.update { it.copy(wordLanguage = language) }
     override suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) = state.update { it.copy(verseOfTheDayFeaturedOnly = enabled) }
-    override suspend fun setWidgetsDynamicColor(enabled: Boolean) = state.update { it.copy(widgetsDynamicColor = enabled) }
     override suspend fun setShowTransliteration(show: Boolean) = state.update { it.copy(showTransliteration = show) }
     override suspend fun setReminderEnabled(enabled: Boolean) = state.update { it.copy(reminderEnabled = enabled) }
     override suspend fun setReminderMinutes(minutes: Int) = state.update { it.copy(reminderMinutes = minutes) }

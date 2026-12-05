@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.me
 
+import androidx.compose.ui.platform.LocalResources
+import `in`.visheshraghuvanshi.gitaverse.ui.components.FontActions
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.withScriptFonts
 import `in`.visheshraghuvanshi.gitaverse.ui.components.asHeading
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -83,6 +85,7 @@ fun MeScreen(
 private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () -> Unit, onOpenPrivacy: () -> Unit, onOpenTerms: () -> Unit) {
     val settings = data.settings
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val toast = rememberToastState()
     var editingName by rememberSaveable { mutableStateOf(false) }
@@ -94,7 +97,7 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
 
     // Turning the reminder on needs permission to show notifications (Android 13+).
     val showSettingsHint: () -> Unit = {
-        scope.launch { toast.show(context.getString(R.string.me_allow_notifications_to_get_reminders), millis = 4_000, actionLabel = context.getString(R.string.me_settings)) { openNotificationSettings(context) } }
+        scope.launch { toast.show(resources.getString(R.string.me_allow_notifications_to_get_reminders), millis = 4_000, actionLabel = resources.getString(R.string.me_settings)) { openNotificationSettings(context) } }
     }
     // Backup and restore use the system file picker, so GitaVerse needs no storage permission.
     var pendingRestore by remember { mutableStateOf<BackupData?>(null) }
@@ -110,21 +113,21 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
         if (uri != null) {
             viewModel.writeBackup(context.contentResolver, uri, password) { ok ->
                 password?.fill(' ')
-                scope.launch { toast.show(if (ok) context.getString(R.string.me_backup_saved) else context.getString(R.string.me_the_backup_could_not_be)) }
+                scope.launch { toast.show(if (ok) resources.getString(R.string.me_backup_saved) else resources.getString(R.string.me_the_backup_could_not_be)) }
             }
         } else {
             password?.fill(' ')
         }
     }
     val offerRestore: (BackupData) -> Unit = { data ->
-        if (data.saved.isEmpty() && data.notes.isEmpty()) scope.launch { toast.show(context.getString(R.string.me_that_backup_is_empty)) }
+        if (data.saved.isEmpty() && data.notes.isEmpty()) scope.launch { toast.show(resources.getString(R.string.me_that_backup_is_empty)) }
         else pendingRestore = data
     }
     val restoreLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             viewModel.readBackup(context.contentResolver, uri) { file ->
                 when (file) {
-                    MeViewModel.BackupFile.Invalid -> scope.launch { toast.show(context.getString(R.string.me_that_file_is_not_a)) }
+                    MeViewModel.BackupFile.Invalid -> scope.launch { toast.show(resources.getString(R.string.me_that_file_is_not_a)) }
                     is MeViewModel.BackupFile.Locked -> { unlockFailed = false; lockedBackup = file.text }
                     is MeViewModel.BackupFile.Ready -> offerRestore(file.data)
                 }
@@ -164,12 +167,17 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
         )
     }
     val appearance: @Composable () -> Unit = {
-        AppearanceSection(settings, dark, viewModel::setThemeMode, viewModel::setTheme, viewModel::setFont, viewModel::setHindiFont, viewModel::setAmoled, viewModel::setTextScale, viewModel::setWidgetsDynamicColor)
+        AppearanceSection(
+            settings, dark, viewModel::setThemeMode, viewModel::setTheme,
+            FontActions(viewModel::setFont, viewModel::setHindiFont, viewModel::setImportedFont, viewModel::setImportedHindiFont),
+            viewModel::setAmoled, viewModel::setTextScale,
+            onMessage = { scope.launch { toast.show(it, millis = 3_000) } },
+        )
     }
     val languages: @Composable () -> Unit = {
         LanguagesSection(
             settings, viewModel::setLanguages, viewModel::setShowTransliteration, viewModel::setWordLanguage,
-            onBlocked = { scope.launch { toast.show(context.getString(R.string.common_keep_at_least_one_language)) } },
+            onBlocked = { scope.launch { toast.show(resources.getString(R.string.common_keep_at_least_one_language)) } },
         )
         VerseOfTheDaySection(settings, viewModel::setVerseOfTheDayFeaturedOnly)
     }
@@ -184,12 +192,12 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
                     scope.launch {
                         val text = viewModel.notesExport(
                             NotesExportText(
-                                title = context.getString(R.string.notes_export_title),
-                                verseHeading = { context.getString(R.string.notes_export_verse, it) },
-                                noteLine = { context.getString(R.string.notes_export_note, it) },
+                                title = resources.getString(R.string.notes_export_title),
+                                verseHeading = { resources.getString(R.string.notes_export_verse, it) },
+                                noteLine = { resources.getString(R.string.notes_export_note, it) },
                             ),
                         )
-                        if (text == null) toast.show(context.getString(R.string.me_you_have_no_notes_yet)) else shareText(context, text, context.getString(R.string.me_my_gitaverse_notes))
+                        if (text == null) toast.show(resources.getString(R.string.me_you_have_no_notes_yet)) else shareText(context, text, resources.getString(R.string.me_my_gitaverse_notes))
                     }
                 },
             )
@@ -214,7 +222,7 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
         SettingsGroup {
             SettingsRow(
                 icon = GitaIcons.Star, title = stringResource(R.string.me_rate_gitaverse),
-                onClick = { if (!openStorePage(context)) scope.launch { toast.show(context.getString(R.string.me_the_play_store_is_not)) } },
+                onClick = { if (!openStorePage(context)) scope.launch { toast.show(resources.getString(R.string.me_the_play_store_is_not)) } },
             )
             SettingsDivider()
             SettingsRow(
@@ -222,8 +230,8 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
                 onClick = {
                     when (sendFeedback(context)) {
                         FeedbackResult.Opened -> Unit
-                        FeedbackResult.NotConfigured -> scope.launch { toast.show(context.getString(R.string.me_feedback_email_is_not_set)) }
-                        FeedbackResult.NoEmailApp -> scope.launch { toast.show(context.getString(R.string.me_no_email_app_found)) }
+                        FeedbackResult.NotConfigured -> scope.launch { toast.show(resources.getString(R.string.me_feedback_email_is_not_set)) }
+                        FeedbackResult.NoEmailApp -> scope.launch { toast.show(resources.getString(R.string.me_no_email_app_found)) }
                     }
                 },
             )
@@ -276,7 +284,7 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
             onContinue = { password ->
                 askingBackupPassword = false
                 backupPassword = password
-                backupLauncher.launch(context.getString(R.string.me_gitaverse_backup_json, LocalDate.now()))
+                backupLauncher.launch(resources.getString(R.string.me_gitaverse_backup_json, LocalDate.now()))
             },
             onDismiss = { askingBackupPassword = false },
         )
@@ -309,8 +317,8 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
                 viewModel.restoreBackup(data) { result ->
                     scope.launch {
                         toast.show(
-                            if (result == null) context.getString(R.string.me_the_backup_could_not_be_2)
-                            else context.getString(R.string.me_restored_saved_verses_and_notes, result.savedAdded, result.notesRestored),
+                            if (result == null) resources.getString(R.string.me_the_backup_could_not_be_2)
+                            else resources.getString(R.string.me_restored_saved_verses_and_notes, result.savedAdded, result.notesRestored),
                         )
                     }
                 }

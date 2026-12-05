@@ -5,7 +5,6 @@
     <string name="widget_streak_description">आपके लगातार पढ़ने के दिन और रोज़ के लक्ष्य की ओर आज की प्रगति।</string>
     <string name="widget_preview_streak_label">लगातार दिन</string>
     <string name="widget_preview_streak_progress">आज 3 में से 2</string>
-    <string name="common_verses">%1$d श्लोक</string>
     <string name="common_chapter_read">अध्याय %1$s पढ़ा गया</string>
     <string name="common_verse">श्लोक %1$s</string>
     <string name="common_chapter">अध्याय %1$s</string>
@@ -97,9 +96,6 @@
     <string name="home_saved_verses">सहेजे हुए श्लोक</string>
     <string name="home_my_notes">मेरे नोट</string>
     <string name="home_1_reflection">1 मनन</string>
-    <string name="home_reflections">%1$d मनन</string>
-    <string name="home_sanskrit_terms">%1$d संस्कृत शब्द</string>
-    <string name="home_of_verses">%2$d में से %1$d श्लोक</string>
     <string name="me_reader">पाठक</string>
     <string name="me_your_progress_stays_on_this">आपकी प्रगति इसी फ़ोन में रहती है</string>
     <string name="me_change_your_name">अपना नाम बदलें</string>
@@ -118,9 +114,6 @@
     <string name="me_every_day_at">हर दिन %1$s</string>
     <string name="me_other">अन्य…</string>
     <string name="me_theme">थीम</string>
-    <string name="me_widgets_use_material_you_colours">विजेट Material You के रंग इस्तेमाल करता है</string>
-    <string name="me_widget_colours_follow_your_wallpaper">विजेट के रंग आपके वॉलपेपर के अनुसार रहते हैं</string>
-    <string name="me_widgets_use_the_gitaverse_palette">विजेट ऐप के रंग इस्तेमाल करता है</string>
     <string name="me_text_size">अक्षर का आकार</string>
     <string name="me_reading_languages">पढ़ने की भाषाएँ</string>
     <string name="me_show_by_default">डिफ़ॉल्ट रूप से दिखाएँ</string>
@@ -311,8 +304,6 @@
     <string name="reminder_first_verse">आपका पहला श्लोक आपकी प्रतीक्षा में है। बस कुछ मिनट लगते हैं।</string>
     <string name="widget_streak_goal_reached_today">आज का लक्ष्य पूरा</string>
     <string name="widget_streak_goal_reached">लक्ष्य पूरा</string>
-    <string name="widget_streak_verses_today">आज %2$d में से %1$d श्लोक</string>
-    <string name="widget_streak_today">आज %2$d में से %1$d</string>
     <string name="widget_streak_day_streak">लगातार दिन</string>
     <plurals name="saved_age_days_ago">
         <item quantity="one">%1$d दिन पहले</item>
@@ -472,4 +463,50 @@
     <string name="font_creative">रचनात्मक</string>
     <string name="me_hindi_font">हिन्दी और संस्कृत फ़ॉन्ट</string>
     <string name="me_hindi_font_help">हर देवनागरी शब्द के लिए: श्लोक, हिन्दी अनुवाद और हिन्दी इंटरफ़ेस</string>
+    <string name="font_yours">आपके फ़ॉन्ट</string>
+    <string name="font_import">जोड़ें</string>
+    <string name="font_remove">%1$s हटाएँ</string>
+    <string name="font_imported">%1$s जुड़ गया</string>
+    <string name="font_removed">%1$s हटा दिया</string>
+    <string name="font_not_a_font">यह फ़ाइल ऐसा फ़ॉन्ट नहीं है जिसे ऐप इस्तेमाल कर सके। TrueType (.ttf) या OpenType (.otf) फ़ॉन्ट चुनें।</string>
+    <string name="font_too_large">यह फ़ॉन्ट बहुत बड़ा है (अधिकतम 20 MB)</string>
+    <string name="font_import_failed">फ़ॉन्ट जोड़ा नहीं जा सका</string>
+    <string name="font_no_devanagari">%1$s में देवनागरी अक्षर नहीं हैं। इसे अंग्रेज़ी के फ़ॉन्ट में जोड़ा गया है।</string>
+    <string name="font_no_latin">%1$s में अंग्रेज़ी अक्षर नहीं हैं। इसे हिन्दी और संस्कृत फ़ॉन्ट में जोड़ा गया है।</string>
+    <string name="font_theme_named">थीम वाला (%1$s)</string>
+    <string name="font_phone">फ़ोन का फ़ॉन्ट</string>
+    <plurals name="common_verses">
+        <item quantity="one">%1$d श्लोक</item>
+        <item quantity="other">%1$d श्लोक</item>
+    </plurals>
+    <plurals name="home_reflections">
+        <item quantity="one">%1$d मनन</item>
+        <item quantity="other">%1$d मनन</item>
+    </plurals>
+    <plurals name="home_sanskrit_terms">
+        <item quantity="one">%1$d संस्कृत शब्द</item>
+        <item quantity="other">%1$d संस्कृत शब्द</item>
+    </plurals>
+    <plurals name="home_of_verses">
+        <item quantity="one">%2$d में से %1$d श्लोक</item>
+        <item quantity="other">%2$d में से %1$d श्लोक</item>
+    </plurals>
+    <plurals name="widget_streak_verses_today">
+        <item quantity="one">आज %2$d में से %1$d श्लोक</item>
+        <item quantity="other">आज %2$d में से %1$d श्लोक</item>
+    </plurals>
+    <plurals name="widget_streak_today">
+        <item quantity="one">आज %2$d में से %1$d</item>
+        <item quantity="other">आज %2$d में से %1$d</item>
+    </plurals>
+    <string name="widget_streak_keep_it">लय बनाए रखने के लिए आज एक श्लोक पढ़ें</string>
+    <string name="widget_streak_keep_it_short">लय के लिए आज पढ़ें</string>
+    <string name="widget_streak_start">लय शुरू करने के लिए एक श्लोक पढ़ें</string>
+    <string name="widget_streak_start_short">एक श्लोक से शुरू करें</string>
+    <string name="widget_votd_another">दूसरा श्लोक</string>
+    <plurals name="widget_streak_days">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+    <string name="widget_votd_title_short">आज · %1$s</string>
 </resources>

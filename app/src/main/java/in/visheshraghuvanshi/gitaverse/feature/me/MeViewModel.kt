@@ -75,10 +75,11 @@ class MeViewModel(
     fun setTheme(theme: AppTheme) { launchSafely { user.setTheme(theme) } }
     fun setFont(font: AppFont) { launchSafely { user.setFont(font) } }
     fun setHindiFont(font: HindiFont) { launchSafely { user.setHindiFont(font) } }
+    fun setImportedFont(file: String) { launchSafely { user.setImportedFont(file) } }
+    fun setImportedHindiFont(file: String) { launchSafely { user.setImportedHindiFont(file) } }
     fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { launchSafely { user.setVerseOfTheDayFeaturedOnly(enabled) } }
     fun setAmoled(enabled: Boolean) { launchSafely { user.setAmoled(enabled) } }
     fun setWordLanguage(language: WordLanguage) { launchSafely { user.setWordLanguage(language) } }
-    fun setWidgetsDynamicColor(enabled: Boolean) { launchSafely { user.setWidgetsDynamicColor(enabled) } }
     fun setTextScale(scale: Float) { launchSafely { user.setTextScale(scale) } }
     fun setLanguages(languages: Set<VerseLanguage>) { launchSafely { user.setLanguages(languages) } }
     fun replayTour() { launchSafely { user.replayOnboarding() } }

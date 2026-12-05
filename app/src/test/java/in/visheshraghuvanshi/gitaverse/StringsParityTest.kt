@@ -78,7 +78,12 @@ class StringsParityTest {
         assertEquals(en.plurals.keys, hi.plurals.keys)
         hi.plurals.forEach { (name, forms) ->
             assertTrue("$name needs one and other", "one" in forms && "other" in forms)
-            forms.values.forEach { assertEquals("count placeholder in $name", listOf("%1\$d"), placeholders(it)) }
+            // Every form has the count (%1$d) and the same placeholders as English, in whatever order Hindi needs.
+            val english = en.plurals.getValue(name).values.map { placeholders(it).sorted() }.toSet()
+            forms.values.forEach {
+                assertTrue("count placeholder in $name", "%1\$d" in placeholders(it))
+                assertTrue("placeholders in $name", placeholders(it).sorted() in english)
+            }
         }
     }
 

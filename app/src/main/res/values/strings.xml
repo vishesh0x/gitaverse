@@ -10,7 +10,6 @@
 
     <!-- Shared -->
     <string name="common_text" translatable="false">%1$s</string>
-    <string name="common_verses">%1$d verses</string>
     <string name="common_chapter_read">Chapter %1$s read</string>
     <string name="common_verse">Verse %1$s</string>
     <string name="common_chapter">Chapter %1$s</string>
@@ -114,9 +113,6 @@
     <string name="home_saved_verses">Saved verses</string>
     <string name="home_my_notes">My notes</string>
     <string name="home_1_reflection">1 reflection</string>
-    <string name="home_reflections">%1$d reflections</string>
-    <string name="home_sanskrit_terms">%1$d Sanskrit terms</string>
-    <string name="home_of_verses">%1$d of %2$d verses</string>
 
     <!-- Me -->
     <string name="me_reader">Reader</string>
@@ -138,9 +134,6 @@
     <string name="me_every_day_at">Every day at %1$s</string>
     <string name="me_other">Other…</string>
     <string name="me_theme">Theme</string>
-    <string name="me_widgets_use_material_you_colours">Widget uses Material You colours</string>
-    <string name="me_widget_colours_follow_your_wallpaper">The widget\'s colours follow your wallpaper</string>
-    <string name="me_widgets_use_the_gitaverse_palette">The widget uses the app\'s colours</string>
     <string name="me_text_size">Text size</string>
     <string name="me_reading_languages">Reading languages</string>
     <string name="me_show_by_default">Show by default</string>
@@ -348,8 +341,6 @@
     <string name="reminder_first_verse">Your first verse is waiting. It only takes a couple of minutes.</string>
     <string name="widget_streak_goal_reached_today">Goal reached today</string>
     <string name="widget_streak_goal_reached">Goal reached</string>
-    <string name="widget_streak_verses_today">%1$d of %2$d verses today</string>
-    <string name="widget_streak_today">%1$d of %2$d today</string>
     <string name="widget_streak_day_streak">day streak</string>
 
     <plurals name="saved_age_days_ago">
@@ -527,4 +518,50 @@
     <string name="font_creative">Creative</string>
     <string name="me_hindi_font">Hindi and Sanskrit font</string>
     <string name="me_hindi_font_help">For every Devanagari word: verses, Hindi translations and a Hindi interface</string>
+    <string name="font_yours">Your fonts</string>
+    <string name="font_import">Import</string>
+    <string name="font_remove">Remove %1$s</string>
+    <string name="font_imported">%1$s added</string>
+    <string name="font_removed">%1$s removed</string>
+    <string name="font_not_a_font">That file is not a font the app can use. Choose a TrueType (.ttf) or OpenType (.otf) font.</string>
+    <string name="font_too_large">That font is too large (20 MB at most)</string>
+    <string name="font_import_failed">The font could not be imported</string>
+    <string name="font_no_devanagari">%1$s has no Devanagari letters. It was added under Font, for English text.</string>
+    <string name="font_no_latin">%1$s has no English letters. It was added under Hindi and Sanskrit font.</string>
+    <string name="font_theme_named">Theme\'s own (%1$s)</string>
+    <string name="font_phone">the phone\'s font</string>
+    <plurals name="common_verses">
+        <item quantity="one">%1$d verse</item>
+        <item quantity="other">%1$d verses</item>
+    </plurals>
+    <plurals name="home_reflections">
+        <item quantity="one">%1$d reflection</item>
+        <item quantity="other">%1$d reflections</item>
+    </plurals>
+    <plurals name="home_sanskrit_terms">
+        <item quantity="one">%1$d Sanskrit term</item>
+        <item quantity="other">%1$d Sanskrit terms</item>
+    </plurals>
+    <plurals name="home_of_verses">
+        <item quantity="one">%1$d of %2$d verse</item>
+        <item quantity="other">%1$d of %2$d verses</item>
+    </plurals>
+    <plurals name="widget_streak_verses_today">
+        <item quantity="one">%1$d of %2$d verse today</item>
+        <item quantity="other">%1$d of %2$d verses today</item>
+    </plurals>
+    <plurals name="widget_streak_today">
+        <item quantity="one">%1$d of %2$d today</item>
+        <item quantity="other">%1$d of %2$d today</item>
+    </plurals>
+    <string name="widget_streak_keep_it">Read a verse today to keep it going</string>
+    <string name="widget_streak_keep_it_short">Read today to keep it</string>
+    <string name="widget_streak_start">Read a verse to start a streak</string>
+    <string name="widget_streak_start_short">Read one to start</string>
+    <string name="widget_votd_another">Another verse</string>
+    <plurals name="widget_streak_days">
+        <item quantity="one">%1$d-day streak</item>
+        <item quantity="other">%1$d-day streak</item>
+    </plurals>
+    <string name="widget_votd_title_short">Today · %1$s</string>
 </resources>

@@ -1,5 +1,8 @@
 package `in`.visheshraghuvanshi.gitaverse.core.share
 
+import androidx.core.graphics.withTranslation
+import androidx.core.graphics.withSave
+import androidx.core.graphics.createBitmap
 import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.compose.ui.graphics.toArgb
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
@@ -56,7 +59,7 @@ object VerseCardImage {
         val onCard = scheme.onPrimaryContainer.toArgb()
         val accent = scheme.primary.toArgb()
         val muted = scheme.onSurfaceVariant.toArgb()
-        val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(WIDTH, HEIGHT)
         val canvas = Canvas(bitmap)
         canvas.drawColor(background)
 
@@ -75,12 +78,12 @@ object VerseCardImage {
         val tag = layout(context.getString(R.string.common_verse, verse.id), latinBold, 30f, accent, inner - 96, Layout.Alignment.ALIGN_CENTER)
         val cardHeight = 64f + tag.height + (if (showSanskrit) 32f + sanskrit.height else 0f) + 64f
         val cardRect = RectF(margin, y, WIDTH - margin, y + cardHeight)
-        canvas.save()
-        val clip = android.graphics.Path().apply { addRoundRect(cardRect, floatArrayOf(72f, 72f, 24f, 24f, 72f, 72f, 24f, 24f), android.graphics.Path.Direction.CW) }
-        canvas.clipPath(clip)
-        canvas.drawColor(card)
-        canvas.drawCircle(cardRect.right - 12f, cardRect.top + 12f, 190f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent; alpha = 36 })
-        canvas.restore()
+        canvas.withSave {
+            val clip = android.graphics.Path().apply { addRoundRect(cardRect, floatArrayOf(72f, 72f, 24f, 24f, 72f, 72f, 24f, 24f), android.graphics.Path.Direction.CW) }
+            clipPath(clip)
+            drawColor(card)
+            drawCircle(cardRect.right - 12f, cardRect.top + 12f, 190f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent; alpha = 36 })
+        }
         var cy = cardRect.top + 64f
         cy = draw(canvas, tag, margin + 48, cy)
         if (showSanskrit) draw(canvas, sanskrit, margin + 48, cy + 32f)
@@ -180,10 +183,7 @@ object VerseCardImage {
 
     /** Draws [layout] with its top-left at ([x], [y]) and returns the y just below it. */
     private fun draw(canvas: Canvas, layout: StaticLayout, x: Float, y: Float): Float {
-        canvas.save()
-        canvas.translate(x, y)
-        layout.draw(canvas)
-        canvas.restore()
+        canvas.withTranslation(x, y) { layout.draw(this) }
         return y + layout.height
     }
 }

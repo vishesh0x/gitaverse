@@ -1,7 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse
 
+import androidx.core.graphics.drawable.toDrawable
 import android.content.res.Configuration
-import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
@@ -133,7 +133,7 @@ class GitaActivity : ComponentActivity() {
             // light mode with the app set to dark would otherwise show a light flash behind the first screen.
             val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             val firstDark = when (first.themeMode) { ThemeMode.Dark -> true; ThemeMode.Light -> false; ThemeMode.System -> systemDark }
-            window.setBackgroundDrawable(ColorDrawable(colorSchemeFor(this@GitaActivity, first.theme, firstDark, first.amoled).background.toArgb()))
+            window.setBackgroundDrawable(colorSchemeFor(this@GitaActivity, first.theme, firstDark, first.amoled).background.toArgb().toDrawable())
             setContent {
                 // The theme follows the reader's choices (the theme, and System / Light / Dark) live.
                 val settings by container.userRepository.settings.collectAsStateWithLifecycle(initialValue = first)
@@ -143,7 +143,7 @@ class GitaActivity : ComponentActivity() {
                 val background = colorSchemeFor(settings.theme, dark, settings.amoled).background.toArgb()
                 DisposableEffect(dark, background) {
                     // The window colour shows behind screen transitions, so it follows the theme and AMOLED too.
-                    window.setBackgroundDrawable(ColorDrawable(background))
+                    window.setBackgroundDrawable(background.toDrawable())
                     setBarIcons(dark)
                     onDispose {}
                 }

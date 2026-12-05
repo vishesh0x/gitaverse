@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import `in`.visheshraghuvanshi.gitaverse.core.util.UiState
 import `in`.visheshraghuvanshi.gitaverse.core.util.launchSafely
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Chapter
-import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ContinueReading
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Verse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
@@ -14,6 +13,7 @@ import `in`.visheshraghuvanshi.gitaverse.domain.repository.ContentRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.UserRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.buildContinueReading
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.resolveVerseOfTheDay
+import `in`.visheshraghuvanshi.gitaverse.domain.usecase.showAnotherVerseOfTheDay
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,7 +29,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
-import java.time.LocalDate
 import `in`.visheshraghuvanshi.gitaverse.R
 
 data class DailyGoal(val done: Int, val target: Int)
@@ -104,12 +103,7 @@ class HomeViewModel(
 
     /** "Show another": picks a different verse for the rest of today, on Home and in the widget. */
     fun showAnotherVerse() {
-        launchSafely {
-            val today = LocalDate.now()
-            val current = resolveVerseOfTheDay(content, user, today)
-            val next = content.anotherVerse(current?.id ?: VerseId(1, 1), user.settings.first().verseOfTheDayFeaturedOnly) ?: return@launchSafely
-            user.setVerseOfTheDayOverride(DayVerse(today.toEpochDay(), next.id))
-        }
+        launchSafely { showAnotherVerseOfTheDay(content, user) }
     }
 
     fun toggleSaved(id: VerseId) { launchSafely { user.toggleSaved(id) } }

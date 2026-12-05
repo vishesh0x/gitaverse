@@ -1,5 +1,10 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.theme
 
+import java.io.File
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import `in`.visheshraghuvanshi.gitaverse.core.fonts.ImportedFonts
 import android.content.Context
 import android.content.res.AssetManager
 import android.graphics.Typeface
@@ -25,7 +30,40 @@ object AppFonts {
 
     /** Hindi, Sanskrit and all Devanagari in [font] (Noto Sans Devanagari if its files are missing). */
     fun devanagari(font: HindiFont): FontFamily =
-        devanagariFamilies[font] ?: devanagariFamilies[HindiFont.NotoSans] ?: FontFamily.SansSerif
+        (if (font == HindiFont.Imported) importedDevanagari?.let(::importedFamily) else devanagariFamilies[font])
+            ?: devanagariFamilies[HindiFont.NotoSans] ?: FontFamily.SansSerif
+
+    /**
+     * The reader's imported fonts in use (Me > Appearance), set from the settings by [useImported]. Snapshot state, so
+     * every text drawn in them redraws when the reader picks another one.
+     */
+    var importedLatin by mutableStateOf<File?>(null)
+        private set
+    var importedDevanagari by mutableStateOf<File?>(null)
+        private set
+
+    /** A key that changes whenever either imported font does (for caches built from them). */
+    val importedKey: String get() = "${importedLatin?.name}|${importedDevanagari?.name}"
+
+    /** Uses the imported files named [latin] and [devanagari] (blank: none). A missing file falls back quietly. */
+    fun useImported(context: Context, latin: String, devanagari: String) {
+        val l = ImportedFonts.file(context, latin)
+        val d = ImportedFonts.file(context, devanagari)
+        if (l != importedLatin) importedLatin = l
+        if (d != importedDevanagari) importedDevanagari = d
+    }
+
+    private val importedFamilies = ConcurrentHashMap<String, FontFamily>()
+
+    /**
+     * The family for an imported font file. A variable font gets each weight from its weight axis; a static one is a
+     * single regular face, and Compose makes the bolder weights from it.
+     */
+    fun importedFamily(file: File): FontFamily = importedFamilies.getOrPut(file.path) {
+        val variable = ImportedFonts.describe(file)?.variable == true
+        if (variable) FontFamily(ALL_WEIGHTS.map { (weight, _) -> Font(file, weight, variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight))) })
+        else FontFamily(Font(file, FontWeight.Normal))
+    }
 
     private val families = ConcurrentHashMap<ThemeFont, FontFamily>()
 
@@ -33,12 +71,14 @@ object AppFonts {
     val ui: FontFamily get() = family(ThemeFont.PaperMono)
 
     /** The Compose family for [font]: its bundled files, or the system font it stands in for. */
-    fun family(font: ThemeFont): FontFamily = families[font] ?: font.fallback
+    fun family(font: ThemeFont): FontFamily =
+        if (font == ThemeFont.Imported) importedLatin?.let(::importedFamily) ?: FontFamily.SansSerif
+        else families[font] ?: font.fallback
 
     fun init(context: Context) {
         val assets = context.assets
         val present = runCatching { assets.list(FOLDER)?.toSet() }.getOrNull().orEmpty()
-        HindiFont.entries.forEach { font -> family(assets, present, font.face.file)?.let { devanagariFamilies[font] = it } }
+        HindiFont.entries.filter { it != HindiFont.Imported }.forEach { font -> family(assets, present, font.face.file)?.let { devanagariFamilies[font] = it } }
         ThemeFont.entries.forEach { font ->
             val file = font.file ?: return@forEach
             family(assets, present, file)?.let { families[font] = it }
@@ -80,7 +120,9 @@ object AppFonts {
         font: ThemeFont = ThemeFont.PaperMono,
         hindi: HindiFont = HindiFont.NotoSans,
     ): Typeface {
-        val base = if (devanagari) hindi.face.file else font.file
+        val imported = if (devanagari) importedDevanagari.takeIf { hindi == HindiFont.Imported } else importedLatin.takeIf { font == ThemeFont.Imported }
+        if (imported != null) return importedTypeface(imported, weight)
+        val base = if (devanagari) hindi.face.file.takeIf { hindi != HindiFont.Imported } ?: HindiFont.NotoSans.face.file else font.file
         if (base == null) {
             return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Typeface.create(Typeface.SANS_SERIF, weight.weight, false)
             else Typeface.create(Typeface.SANS_SERIF, if (weight >= FontWeight.SemiBold) Typeface.BOLD else Typeface.NORMAL)
@@ -91,6 +133,18 @@ object AppFonts {
                 ?: if (devanagari) Typeface.SANS_SERIF else font.fallbackTypeface
         }
     }
+
+    private fun importedTypeface(file: File, weight: FontWeight): Typeface =
+        typefaces.getOrPut("${file.path}/${weight.weight}") {
+            runCatching {
+                if (ImportedFonts.describe(file)?.variable == true) {
+                    Typeface.Builder(file).setFontVariationSettings("'wght' ${weight.weight}").build()
+                } else {
+                    val regular = Typeface.createFromFile(file)
+                    if (weight >= FontWeight.SemiBold) Typeface.create(regular, Typeface.BOLD) else regular
+                }
+            }.getOrNull() ?: Typeface.SANS_SERIF
+        }
 
     private fun loadTypeface(assets: AssetManager, base: String, suffix: String, weight: FontWeight): Typeface? {
         val present = runCatching { assets.list(FOLDER)?.toSet() }.getOrNull().orEmpty()

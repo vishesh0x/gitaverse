@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.reader
 
+import androidx.compose.ui.platform.LocalResources
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHindiFont
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalAppTheme
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalUiFont
@@ -139,6 +140,7 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
     val scope = rememberCoroutineScope()
     val toast = rememberToastState()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val clipboard = LocalClipboard.current
     val layout = rememberScreenLayout()
     val theme = LocalAppTheme.current
@@ -169,9 +171,9 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
 
     fun copyVerse(target: Verse) {
         scope.launch {
-            val text = target.sanskritText + context.getString(R.string.reader_bhagavad_gita, target.id)
-            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(context.getString(R.string.common_verse, target.id), text)))
-            toast.show(context.getString(R.string.reader_verse_copied))
+            val text = target.sanskritText + resources.getString(R.string.reader_bhagavad_gita, target.id)
+            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(resources.getString(R.string.common_verse, target.id), text)))
+            toast.show(resources.getString(R.string.reader_verse_copied))
         }
     }
 
@@ -184,7 +186,7 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
             AppShortcut.PreviousVerse -> { goTo(pagerState.currentPage - 1); true }
             AppShortcut.ToggleBookmark -> {
                 viewModel.toggleSaved(verse.id)
-                scope.launch { toast.show(if (saved) context.getString(R.string.reader_removed_from_saved) else context.getString(R.string.reader_added_to_saved)) }
+                scope.launch { toast.show(if (saved) resources.getString(R.string.reader_removed_from_saved) else resources.getString(R.string.reader_added_to_saved)) }
                 true
             }
             AppShortcut.ChangeTextSize -> { setTextScale(nextTextScale(data.textScale)); true }
@@ -233,7 +235,7 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
                             checked = saved,
                             onCheckedChange = {
                                 viewModel.toggleSaved(verse.id)
-                                scope.launch { toast.show(if (saved) context.getString(R.string.reader_removed_from_saved) else context.getString(R.string.reader_added_to_saved)) }
+                                scope.launch { toast.show(if (saved) resources.getString(R.string.reader_removed_from_saved) else resources.getString(R.string.reader_added_to_saved)) }
                             },
                             icon = GitaIcons.Bookmark,
                             contentDescription = if (saved) stringResource(R.string.common_remove_bookmark) else stringResource(R.string.common_bookmark_verse),
@@ -261,13 +263,13 @@ private fun ReaderContent(data: ReaderData, viewModel: ReaderViewModel, onBack: 
                     onShareImage = {
                         scope.launch {
                             if (!VerseCardImage.share(context, verses[page], data.languages, theme, uiFont, hindiFont)) {
-                                toast.show(context.getString(R.string.share_image_failed))
+                                toast.show(resources.getString(R.string.share_image_failed))
                             }
                         }
                     },
                     onLanguages = viewModel::setLanguages,
                     onWordLanguage = viewModel::setWordLanguage,
-                    onBlocked = { scope.launch { toast.show(context.getString(R.string.common_keep_at_least_one_language)) } },
+                    onBlocked = { scope.launch { toast.show(resources.getString(R.string.common_keep_at_least_one_language)) } },
                     onSaveNote = { text -> viewModel.saveNote(verses[page].id, text) },
                     // Neighbouring pages fade and shrink slightly while you swipe.
                     modifier = Modifier.graphicsLayer {
@@ -354,10 +356,11 @@ private fun VersePage(
 @Composable
 private fun Modifier.verseDragSource(verse: Verse): Modifier {
     val context = LocalContext.current
+    val resources = LocalResources.current
     return dragAndDropSource { _ ->
-        val text = verse.sanskritText + context.getString(R.string.reader_bhagavad_gita, verse.id)
+        val text = verse.sanskritText + resources.getString(R.string.reader_bhagavad_gita, verse.id)
         DragAndDropTransferData(
-            clipData = ClipData.newPlainText(context.getString(R.string.common_verse, verse.id), text),
+            clipData = ClipData.newPlainText(resources.getString(R.string.common_verse, verse.id), text),
             flags = View.DRAG_FLAG_GLOBAL,
         )
     }

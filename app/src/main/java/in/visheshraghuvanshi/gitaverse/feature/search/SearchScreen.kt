@@ -66,7 +66,9 @@ fun SearchScreen(
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     // Open with the keyboard up, unless we arrived with a ready-made search (a topic from Home).
-    LaunchedEffect(Unit) { if (initialQuery.isBlank()) runCatching { focusRequester.requestFocus() } }
+    LaunchedEffect(Unit) {
+        if (initialQuery.isBlank()) try { focusRequester.requestFocus() } catch (_: IllegalStateException) {}
+    }
 
     val setText: (String) -> Unit = { text = it; viewModel.setQuery(it) }
     val commitAndHideKeyboard: () -> Unit = { viewModel.commit(text); focusManager.clearFocus() }

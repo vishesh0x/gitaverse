@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.chapter
 
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHindiFont
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalAppTheme
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalUiFont
@@ -113,6 +115,7 @@ private fun ChapterDetailContent(
     onOpenVerse: (VerseId) -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var reading by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = reading) { reading = false }
 
@@ -161,7 +164,7 @@ private fun ChapterDetailContent(
                         scope.launch { toast.show(textSizeLabel(context, next)) }
                     },
                     onLanguages = viewModel::setLanguages,
-                    onBlocked = { scope.launch { toast.show(context.getString(R.string.common_keep_at_least_one_language)) } },
+                    onBlocked = { scope.launch { toast.show(resources.getString(R.string.common_keep_at_least_one_language)) } },
                 )
             } else {
                 ListMode(data, listState, onBack, onRead = { reading = true }, onPrint = print, onOpenVerse = onOpenVerse)
@@ -181,6 +184,7 @@ private fun ListMode(
     onOpenVerse: (VerseId) -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val chapter = data.chapter
     val progress = data.progress
     val columns = if (LocalScreenSize.current == ScreenSize.Expanded) 2 else 1
@@ -211,7 +215,7 @@ private fun ListMode(
                         Text(
                             // Every verse ships with the app; "x of y" is only for content still being added.
                             if (data.missingVerses > 0) stringResource(R.string.chapter_of_in_preview, data.verses.size, chapter.verseCount)
-                            else stringResource(R.string.common_verses, chapter.verseCount),
+                            else pluralStringResource(R.plurals.common_verses, chapter.verseCount, chapter.verseCount),
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -263,6 +267,7 @@ private fun ReadingMode(
     onBlocked: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val chapter = data.chapter
     Column(Modifier.fillMaxSize()) {
         DetailTopBar(

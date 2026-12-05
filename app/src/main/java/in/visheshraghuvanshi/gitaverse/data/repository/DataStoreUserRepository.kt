@@ -53,6 +53,8 @@ class DataStoreUserRepository(
         val appTheme = stringPreferencesKey("app_theme")
         val appFont = stringPreferencesKey("app_font")
         val hindiFont = stringPreferencesKey("hindi_font")
+        val importedFont = stringPreferencesKey("imported_font")
+        val importedHindiFont = stringPreferencesKey("imported_hindi_font")
         // Before themes (2.3.0 and older): the colour palette, font and style were chosen one by one.
         val palette = stringPreferencesKey("palette")
         val font = stringPreferencesKey("font")
@@ -67,7 +69,6 @@ class DataStoreUserRepository(
         val onboarded = booleanPreferencesKey("onboarding_done")
         val textScale = floatPreferencesKey("text_scale")
         val dailyGoal = intPreferencesKey("daily_goal")
-        val widgetsDynamic = booleanPreferencesKey("widgets_dynamic_color")
         val log = stringPreferencesKey("reading_log")
         val saved = stringPreferencesKey("saved")
         val notes = stringPreferencesKey("notes")
@@ -105,6 +106,8 @@ class DataStoreUserRepository(
             theme = p[Keys.appTheme]?.let { runCatching { AppTheme.valueOf(it) }.getOrNull() } ?: olderTheme(p) ?: d.theme,
             font = p[Keys.appFont]?.let { runCatching { AppFont.valueOf(it) }.getOrNull() } ?: d.font,
             hindiFont = p[Keys.hindiFont]?.let { runCatching { HindiFont.valueOf(it) }.getOrNull() } ?: d.hindiFont,
+            importedFont = p[Keys.importedFont] ?: d.importedFont,
+            importedHindiFont = p[Keys.importedHindiFont] ?: d.importedHindiFont,
             amoled = p[Keys.amoled] ?: d.amoled,
             verseOfTheDayFeaturedOnly = p[Keys.votdFeatured] ?: d.verseOfTheDayFeaturedOnly,
             wordLanguage = p[Keys.wordLanguage]?.let { runCatching { WordLanguage.valueOf(it) }.getOrNull() } ?: d.wordLanguage,
@@ -114,7 +117,6 @@ class DataStoreUserRepository(
             onboardingDone = p[Keys.onboarded] ?: d.onboardingDone,
             textScale = p[Keys.textScale] ?: d.textScale,
             dailyGoal = p[Keys.dailyGoal] ?: d.dailyGoal,
-            widgetsDynamicColor = p[Keys.widgetsDynamic] ?: d.widgetsDynamicColor,
         )
     }.distinctUntilChanged() // reading a verse or saving a note must not re-theme the whole app
 
@@ -147,6 +149,14 @@ class DataStoreUserRepository(
     override suspend fun setFont(font: AppFont) { store.edit { it[Keys.appFont] = font.name } }
     override suspend fun setHindiFont(font: HindiFont) { store.edit { it[Keys.hindiFont] = font.name } }
 
+    override suspend fun setImportedFont(file: String) {
+        store.edit { it[Keys.appFont] = AppFont.Imported.name; it[Keys.importedFont] = file }
+    }
+
+    override suspend fun setImportedHindiFont(file: String) {
+        store.edit { it[Keys.hindiFont] = HindiFont.Imported.name; it[Keys.importedHindiFont] = file }
+    }
+
     /**
      * The closest theme to what was chosen before themes existed: Material You stays Material You, and the
      * Manuscript and Minimal styles become Palm Leaf and Ink. Everything else was a variation on GitaVerse.
@@ -171,7 +181,6 @@ class DataStoreUserRepository(
 
     override suspend fun setAmoled(enabled: Boolean) { store.edit { it[Keys.amoled] = enabled } }
     override suspend fun setWordLanguage(language: WordLanguage) { store.edit { it[Keys.wordLanguage] = language.name } }
-    override suspend fun setWidgetsDynamicColor(enabled: Boolean) { store.edit { it[Keys.widgetsDynamic] = enabled } }
 
     override suspend fun setShowTransliteration(show: Boolean) { store.edit { it[Keys.translit] = show } }
 

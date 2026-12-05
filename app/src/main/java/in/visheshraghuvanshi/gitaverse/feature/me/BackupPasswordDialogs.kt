@@ -1,5 +1,8 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.me
 
+import androidx.compose.foundation.text.input.maxLengthReject
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.InputTransformation
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.corners
 
 import androidx.compose.foundation.layout.Arrangement
@@ -9,21 +12,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -31,7 +30,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -47,8 +45,10 @@ import `in`.visheshraghuvanshi.gitaverse.R
  */
 @Composable
 fun BackupPasswordDialog(onContinue: (CharArray?) -> Unit, onDismiss: () -> Unit) {
-    var password by remember { mutableStateOf("") }
-    var again by remember { mutableStateOf("") }
+    val passwordState = remember { TextFieldState() }
+    val againState = remember { TextFieldState() }
+    val password = passwordState.text.toString()
+    val again = againState.text.toString()
     val mismatch = password.isNotEmpty() && again.isNotEmpty() && password != again
     val canContinue = password.isEmpty() || password == again
     val go = { if (canContinue) onContinue(password.takeIf { it.isNotEmpty() }?.toCharArray()) }
@@ -61,9 +61,9 @@ fun BackupPasswordDialog(onContinue: (CharArray?) -> Unit, onDismiss: () -> Unit
         onConfirm = go,
         onDismiss = onDismiss,
     ) { focus ->
-        PasswordField(password, { password = it }, stringResource(R.string.backup_password_field), Modifier.focusRequester(focus), ImeAction.Next)
+        PasswordField(passwordState, stringResource(R.string.backup_password_field), Modifier.focusRequester(focus), ImeAction.Next)
         PasswordField(
-            again, { again = it }, stringResource(R.string.backup_password_again),
+            againState, stringResource(R.string.backup_password_again),
             imeAction = ImeAction.Done, onDone = go,
             error = if (mismatch) stringResource(R.string.backup_password_mismatch) else null,
         )
@@ -74,7 +74,8 @@ fun BackupPasswordDialog(onContinue: (CharArray?) -> Unit, onDismiss: () -> Unit
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun UnlockBackupDialog(wrong: Boolean, busy: Boolean, onUnlock: (CharArray) -> Unit, onDismiss: () -> Unit) {
-    var password by remember { mutableStateOf("") }
+    val passwordState = remember { TextFieldState() }
+    val password = passwordState.text.toString()
     val go = { if (password.isNotEmpty() && !busy) onUnlock(password.toCharArray()) }
     PasswordDialogFrame(
         title = stringResource(R.string.backup_unlock_title),
@@ -85,7 +86,7 @@ fun UnlockBackupDialog(wrong: Boolean, busy: Boolean, onUnlock: (CharArray) -> U
         onDismiss = onDismiss,
     ) { focus ->
         PasswordField(
-            password, { password = it }, stringResource(R.string.backup_password_field), Modifier.focusRequester(focus),
+            passwordState, stringResource(R.string.backup_password_field), Modifier.focusRequester(focus),
             ImeAction.Done, onDone = go,
             error = if (wrong && !busy) stringResource(R.string.backup_wrong_password) else null,
         )
@@ -128,25 +129,22 @@ private fun PasswordDialogFrame(
 
 @Composable
 private fun PasswordField(
-    value: String,
-    onValueChange: (String) -> Unit,
+    state: TextFieldState,
     label: String,
     modifier: Modifier = Modifier,
     imeAction: ImeAction,
     onDone: () -> Unit = {},
     error: String? = null,
 ) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = { if (it.length <= 128) onValueChange(it) },
+    OutlinedSecureTextField(
+        state = state,
         modifier = modifier.fillMaxWidth(),
         label = { Text(label) },
-        singleLine = true,
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
-        visualTransformation = PasswordVisualTransformation(),
+        inputTransformation = InputTransformation.maxLengthReject(128),
         shape = corners(28.dp),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = imeAction, autoCorrectEnabled = false),
-        keyboardActions = KeyboardActions(onDone = { onDone() }),
+        onKeyboardAction = { if (imeAction == ImeAction.Done) onDone() else it() },
     )
 }

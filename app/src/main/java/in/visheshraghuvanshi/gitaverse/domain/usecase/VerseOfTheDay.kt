@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.domain.usecase
 
+import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Verse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.ContentRepository
@@ -43,4 +44,11 @@ suspend fun resolveVerseOfTheDay(content: ContentRepository, user: UserRepositor
     val pick = user.verseOfTheDayOverride.first()
     if (pick != null && pick.day == date.toEpochDay()) content.verse(pick.id)?.let { return it }
     return content.verseOfTheDay(date, user.settings.first().verseOfTheDayFeaturedOnly)
+}
+
+/** "Show another verse": picks a different verse for the rest of [date], on Home and in the widget alike. */
+suspend fun showAnotherVerseOfTheDay(content: ContentRepository, user: UserRepository, date: LocalDate = LocalDate.now()) {
+    val current = resolveVerseOfTheDay(content, user, date)
+    val next = content.anotherVerse(current?.id ?: VerseId(1, 1), user.settings.first().verseOfTheDayFeaturedOnly) ?: return
+    user.setVerseOfTheDayOverride(DayVerse(date.toEpochDay(), next.id))
 }

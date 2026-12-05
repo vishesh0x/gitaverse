@@ -62,7 +62,10 @@ enum class ThemeFont(val file: String?, val grow: Float, val css: String, val va
     BagelFatOne("bagelfatone", 1.04f, "sans-serif", variable = false, bold = false),
     Caveat("caveat", 1.25f, "cursive"),
     PixelifySans("pixelifysans", 1.02f, "monospace"),
-    Jersey10("jersey10", 1.2f, "sans-serif", variable = false, bold = false);
+    Jersey10("jersey10", 1.2f, "sans-serif", variable = false, bold = false),
+
+    /** The reader's imported font (see AppFonts.useImported); not a bundled file. */
+    Imported(null, 1.04f, "sans-serif");
 
     /** The system face used when the file is missing, and for the phone's own sans. */
     val fallback: FontFamily
@@ -74,7 +77,7 @@ enum class ThemeFont(val file: String?, val grow: Float, val css: String, val va
 
 val ThemeFont.family: FontFamily get() = AppFonts.family(this)
 
-/** The bundled font for this choice, or null to keep the theme's own. */
+/** The font for this choice (an imported one included), or null to keep the theme's own. */
 val AppFont.themeFont: ThemeFont? get() = if (this == AppFont.Theme) null else ThemeFont.valueOf(name)
 
 /** The font a theme is drawn in once the reader's [choice] is applied. */
@@ -97,7 +100,7 @@ private fun TextStyle.styled(font: FontFamily, grow: Float, weight: FontWeight, 
     letterSpacing = 0.sp,
 )
 
-private data class TypeKey(val font: ThemeFont, val heading: FontWeight, val hindi: Boolean, val devanagari: HindiFont)
+private data class TypeKey(val font: ThemeFont, val heading: FontWeight, val hindi: Boolean, val devanagari: HindiFont, val imported: String)
 
 private val typographies = java.util.concurrent.ConcurrentHashMap<TypeKey, Typography>()
 
@@ -108,7 +111,7 @@ fun gitaTypography(
     heading: FontWeight = FontWeight.SemiBold,
     devanagari: HindiFont = HindiFont.NotoSans,
 ): Typography =
-    typographies.getOrPut(TypeKey(font, heading, hindi, devanagari)) {
+    typographies.getOrPut(TypeKey(font, heading, hindi, devanagari, AppFonts.importedKey)) {
         if (hindi) hindiTypography(gitaTypography(font, false, heading), devanagari) else latinTypography(font, heading)
     }
 

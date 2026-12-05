@@ -9,6 +9,9 @@ import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
  */
 class DevanagariFace(val file: String, val variable: Boolean = false, val scale: Float = 1f, val bold: Boolean = true)
 
+/** Stands for the reader's imported font in [DevanagariFace.file]; AppFonts loads it from the imported file. */
+const val IMPORTED = "<imported>"
+
 val HindiFont.face: DevanagariFace
     get() = when (this) {
         HindiFont.NotoSans -> DevanagariFace("notosansdevanagari")
@@ -26,4 +29,5 @@ val HindiFont.face: DevanagariFace
         HindiFont.Teko -> DevanagariFace("teko", variable = true, scale = 1.06f)
         HindiFont.Jaini -> DevanagariFace("jaini", bold = false)
         HindiFont.Modak -> DevanagariFace("modak", bold = false)
+        HindiFont.Imported -> DevanagariFace(IMPORTED)
     }

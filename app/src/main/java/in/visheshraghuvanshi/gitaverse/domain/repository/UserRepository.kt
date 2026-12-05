@@ -33,10 +33,13 @@ interface UserRepository {
     suspend fun setTheme(theme: AppTheme)
     suspend fun setFont(font: AppFont)
     suspend fun setHindiFont(font: HindiFont)
+    /** Uses the imported font file [file] for English and roman text. */
+    suspend fun setImportedFont(file: String)
+    /** Uses the imported font file [file] for Devanagari text. */
+    suspend fun setImportedHindiFont(file: String)
     suspend fun setAmoled(enabled: Boolean)
     suspend fun setWordLanguage(language: WordLanguage)
     suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean)
-    suspend fun setWidgetsDynamicColor(enabled: Boolean)
     suspend fun setShowTransliteration(show: Boolean)
     suspend fun setReminderEnabled(enabled: Boolean)
     suspend fun setReminderMinutes(minutes: Int)

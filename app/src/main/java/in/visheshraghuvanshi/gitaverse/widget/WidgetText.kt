@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.widget
 
+import androidx.core.graphics.createBitmap
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHindiFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import android.content.Context
@@ -56,12 +57,30 @@ internal fun WidgetText(
     maxLines: Int = 1,
     align: Layout.Alignment = Layout.Alignment.ALIGN_NORMAL,
 ) {
+    WidgetText(rememberWidgetText(text, sizeSp, width, weight, maxLines, align), text, color, modifier)
+}
+
+/** Lays [text] out in the widget's fonts, so its size is known before it is placed (see [WidgetText]). */
+@Composable
+internal fun rememberWidgetText(
+    text: String,
+    sizeSp: Float,
+    width: Dp,
+    weight: FontWeight = FontWeight.Normal,
+    maxLines: Int = 1,
+    align: Layout.Alignment = Layout.Alignment.ALIGN_NORMAL,
+): RenderedText {
     val context = LocalContext.current
     val font = LocalUiFont.current
     val hindi = LocalHindiFont.current
-    val rendered = remember(text, sizeSp, width, weight, maxLines, align, font, hindi) {
+    return remember(text, sizeSp, width, weight, maxLines, align, font, hindi) {
         renderWidgetText(context, text, sizeSp, width.value, weight, maxLines, align, font, hindi)
     }
+}
+
+/** Shows text laid out with [rememberWidgetText]; [text] is what screen readers say. */
+@Composable
+internal fun WidgetText(rendered: RenderedText, text: String, color: ColorProvider, modifier: GlanceModifier = GlanceModifier) {
     Image(
         provider = ImageProvider(rendered.bitmap),
         contentDescription = text,
@@ -70,9 +89,11 @@ internal fun WidgetText(
     )
 }
 
-internal class RenderedText(val bitmap: Bitmap, private val density: Float) {
+internal class RenderedText(val bitmap: Bitmap, private val density: Float, val lineCount: Int = 1) {
     val widthDp: Float get() = bitmap.width / density
     val heightDp: Float get() = bitmap.height / density
+    /** Height of one line, for working out how many fit. */
+    val lineHeightDp: Float get() = heightDp / lineCount.coerceAtLeast(1)
 }
 
 /** Sets the font for one run, so Devanagari and roman letters in the same string each get their own. */
@@ -99,7 +120,7 @@ internal fun renderWidgetText(
     val metrics = context.resources.displayMetrics
     val density = metrics.density
     val maxWidthPx = (widthDp * density).toInt().coerceAtLeast(1)
-    if (text.isEmpty()) return RenderedText(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888), density)
+    if (text.isEmpty()) return RenderedText(createBitmap(1, 1), density)
 
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
@@ -121,7 +142,7 @@ internal fun renderWidgetText(
 
     val widest = (0 until layout.lineCount).maxOfOrNull { ceil(layout.getLineWidth(it)).toInt() } ?: 1
     val bitmapWidth = if (align == Layout.Alignment.ALIGN_NORMAL) (widest + 2).coerceIn(1, maxWidthPx) else maxWidthPx
-    val bitmap = Bitmap.createBitmap(bitmapWidth, layout.height.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+    val bitmap = createBitmap(bitmapWidth, layout.height.coerceAtLeast(1))
     layout.draw(Canvas(bitmap))
-    return RenderedText(bitmap, density)
+    return RenderedText(bitmap, density, layout.lineCount)
 }

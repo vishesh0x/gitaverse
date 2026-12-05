@@ -26,7 +26,7 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      # Android SDK + licence acceptance, so AGP can fetch compileSdk 37.1 by itself.
+      # Android SDK + licence acceptance, so AGP can fetch compileSdk 37.2 by itself.
       # The action's default package list includes the legacy `tools` package, which current
       # sdkmanager no longer provides ("Failed to find package 'tools'"). Override it so only
       # platform-tools is installed; AGP fetches the platforms/build-tools it needs by itself.

@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.core.print
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.AppFonts
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.face
 import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.compose.ui.graphics.toArgb
@@ -22,10 +23,13 @@ import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseLanguage
  * Printing_Support). The page is plain HTML drawn by a WebView that never touches the network: the app's own fonts
  * come from its assets, and nothing else is loaded.
  */
+@SuppressLint("StaticFieldLeak") // see [printing]
 object ChapterPrint {
 
-    /** The one WebView being printed. Android needs it kept alive until the print dialog has read it. */
-    @SuppressLint("StaticFieldLeak")
+    /**
+     * The one WebView being printed. Android needs it kept alive until the print dialog has read it, so it is held
+     * here on purpose; it is let go as soon as the page has been handed to the print service.
+     */
     private var printing: WebView? = null
 
     fun print(
@@ -69,8 +73,10 @@ object ChapterPrint {
         val scheme = staticScheme(theme, dark = false)
         fun css(c: androidx.compose.ui.graphics.Color) = "#%06X".format(c.toArgb() and 0xFFFFFF)
         val file = font.file
-        val latin = if (file == null) "${font.css}, Deva" else "Latin, Deva, ${font.css}"
+        val importedLatin = AppFonts.importedLatin.takeIf { font == ThemeFont.Imported }
+        val latin = if (file == null && importedLatin == null) "${font.css}, Deva" else "Latin, Deva, ${font.css}"
         val latinFaces = when {
+            importedLatin != null -> "@font-face { font-family: Latin; src: url('${dataUrl(importedLatin)}'); }"
             file == null -> ""
             font.variable -> "@font-face { font-family: Latin; font-weight: 100 900; src: url('fonts/${file}_variable.ttf'); }"
             !font.bold -> "@font-face { font-family: Latin; font-weight: 100 900; src: url('fonts/${file}_regular.ttf'); }"
@@ -78,7 +84,10 @@ object ChapterPrint {
                 "@font-face { font-family: Latin; font-weight: bold; src: url('fonts/${file}_bold.ttf'); }"
         }
         val deva = hindi.face
+        val importedDeva = AppFonts.importedDevanagari.takeIf { hindi == HindiFont.Imported }
         val devaFaces = when {
+            importedDeva != null -> "@font-face { font-family: Deva; src: url('${dataUrl(importedDeva)}'); }"
+            hindi == HindiFont.Imported -> "@font-face { font-family: Deva; src: url('fonts/notosansdevanagari_regular.ttf'); }"
             deva.variable -> "@font-face { font-family: Deva; font-weight: 100 900; src: url('fonts/${deva.file}_variable.ttf'); }"
             !deva.bold -> "@font-face { font-family: Deva; font-weight: 100 900; src: url('fonts/${deva.file}_regular.ttf'); }"
             else -> "@font-face { font-family: Deva; src: url('fonts/${deva.file}_regular.ttf'); }\n" +
@@ -122,4 +131,13 @@ object ChapterPrint {
 
     private fun escape(text: String) = text
         .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+
+    /**
+     * An imported font as a data URL. The page is loaded from the app's assets and cannot read its private files, so
+     * the font travels inside the page itself.
+     */
+    private fun dataUrl(file: java.io.File): String {
+        val type = if (file.name.endsWith(".otf")) "font/otf" else "font/ttf"
+        return "data:$type;base64," + android.util.Base64.encodeToString(file.readBytes(), android.util.Base64.NO_WRAP)
+    }
 }

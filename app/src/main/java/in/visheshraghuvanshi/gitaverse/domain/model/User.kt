@@ -45,6 +45,9 @@ enum class AppFont(val display: String, val creative: Boolean = false) {
     Caveat("Caveat", creative = true),
     PixelifySans("Pixelify Sans", creative = true),
     Jersey10("Jersey 10", creative = true),
+
+    /** A font file the reader imported; which one is [UserSettings.importedFont]. Not shown with the bundled ones. */
+    Imported(""),
 }
 
 /**
@@ -68,6 +71,9 @@ enum class HindiFont(val display: String, val creative: Boolean = false) {
     Teko("Teko", creative = true),
     Jaini("Jaini", creative = true),
     Modak("Modak", creative = true),
+
+    /** A font file the reader imported; which one is [UserSettings.importedHindiFont]. Not shown with the bundled ones. */
+    Imported(""),
 }
 
 /** Preferences shared by every screen. */
@@ -80,6 +86,10 @@ data class UserSettings(
     val font: AppFont = AppFont.Theme,
     /** The font for Devanagari (Hindi and Sanskrit) text, in every theme. */
     val hindiFont: HindiFont = HindiFont.NotoSans,
+    /** File name (in the app's imported fonts) of the font used when [font] is [AppFont.Imported]. */
+    val importedFont: String = "",
+    /** File name of the font used when [hindiFont] is [HindiFont.Imported]. */
+    val importedHindiFont: String = "",
     /** Pure black backgrounds in the dark theme (saves power on OLED screens). Has no effect in the light theme. */
     val amoled: Boolean = false,
     /** Language of word-by-word and glossary meanings. */
@@ -89,8 +99,6 @@ data class UserSettings(
     /** Reader text scale, 0.9 to 1.4. */
     val textScale: Float = 1f,
     val dailyGoal: Int = 3,
-    /** Home-screen widgets use the wallpaper colours (Android 12+). Off = the app's theme (Material You there gives the GitaVerse colours). */
-    val widgetsDynamicColor: Boolean = true,
     /** Whether the verse reader opens with the transliteration showing. */
     val showTransliteration: Boolean = false,
     /** Off until the reader turns it on (and allows notifications). */

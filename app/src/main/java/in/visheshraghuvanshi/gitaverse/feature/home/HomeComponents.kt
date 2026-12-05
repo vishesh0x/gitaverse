@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.feature.home
 
+import androidx.compose.ui.res.pluralStringResource
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.withScriptFonts
 import `in`.visheshraghuvanshi.gitaverse.ui.components.asHeading
 import androidx.compose.foundation.shape.CircleShape
@@ -251,7 +252,7 @@ fun ChapterTile(chapter: Chapter, onClick: () -> Unit, modifier: Modifier = Modi
             Column {
                 Text(chapter.sanskritName, style = MaterialTheme.typography.titleLarge.copy(fontFamily = DevanagariFont), maxLines = 2)
                 Text(chapter.englishName, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 4.dp))
-                Text(stringResource(R.string.common_verses, chapter.verseCount), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(pluralStringResource(R.plurals.common_verses, chapter.verseCount, chapter.verseCount), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

@@ -43,7 +43,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -420,12 +421,14 @@ private fun DoneStep(name: String, onName: (String) -> Unit, languages: Set<Vers
 
     Text(stringResource(R.string.onboarding_what_should_we_call_you), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), modifier = Modifier.padding(bottom = 8.dp))
     val focus = LocalFocusManager.current
+    val field = androidx.compose.foundation.text.input.rememberTextFieldState(name)
+    LaunchedEffect(field) { snapshotFlow { field.text.toString() }.collect { if (it != name) onName(it) } }
     OutlinedTextField(
-        value = name, onValueChange = onName, singleLine = true,
+        state = field, lineLimits = androidx.compose.foundation.text.input.TextFieldLineLimits.SingleLine,
         placeholder = { Text(stringResource(R.string.common_your_name)) },
         shape = corners(28.dp),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+        onKeyboardAction = { focus.clearFocus() },
         modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
     )
 

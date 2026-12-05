@@ -20,7 +20,6 @@ object NotificationHelper {
 
     /** Safe to call on every start; Android ignores it once the channel exists. */
     fun ensureChannel(context: Context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(CHANNEL_ID, context.getString(R.string.reminder_channel_name), NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = context.getString(R.string.reminder_channel_description)
         }

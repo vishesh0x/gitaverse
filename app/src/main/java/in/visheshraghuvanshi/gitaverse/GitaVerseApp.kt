@@ -1,5 +1,8 @@
 package `in`.visheshraghuvanshi.gitaverse
 
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import android.app.Application
 import androidx.work.Configuration
 import `in`.visheshraghuvanshi.gitaverse.core.icon.AppIcons
@@ -28,6 +31,11 @@ class GitaVerseApp : Application(), Configuration.Provider {
         container.reminderCoordinator.start(container.appScope)
         container.widgetUpdater.start(container.appScope)
         MidnightWidgetRefresh.ensureScheduled(this) // the verse of the day and the streak change at midnight
+        // Imported fonts are files in the app's storage: follow the settings that name them.
+        container.appScope.launch {
+            container.userRepository.settings.map { it.importedFont to it.importedHindiFont }.distinctUntilChanged()
+                .collect { (latin, devanagari) -> AppFonts.useImported(this@GitaVerseApp, latin, devanagari) }
+        }
         AppIcons.ensureOne(this) // never leave the app without a launcher icon
     }
 }

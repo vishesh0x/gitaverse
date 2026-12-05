@@ -16,7 +16,7 @@ class ThemeContrastTest {
     private fun contrast(a: Color, b: Color): Double {
         val la = a.luminance() + 0.05
         val lb = b.luminance() + 0.05
-        return (max(la, lb) / min(la, lb)).toDouble()
+        return max(la, lb) / min(la, lb)
     }
 
     private val themes = AppTheme.entries - AppTheme.MaterialYou // its colours come from the wallpaper

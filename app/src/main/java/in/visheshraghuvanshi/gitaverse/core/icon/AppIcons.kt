@@ -11,9 +11,9 @@ import `in`.visheshraghuvanshi.gitaverse.R
 /** The launcher icons on offer. Each is an activity-alias in the manifest; [alias] is its name. */
 enum class AppIcon(
     val alias: String,
-    @ColorRes val background: Int,
-    @DrawableRes val foreground: Int,
-    @StringRes val label: Int,
+    @param:ColorRes val background: Int,
+    @param:DrawableRes val foreground: Int,
+    @param:StringRes val label: Int,
 ) {
     Classic(".MainActivity", R.color.gv_icon_bg, R.mipmap.ic_launcher_foreground, R.string.icon_classic),
     Om(".IconOm", R.color.gv_icon_bg_om, R.drawable.ic_launcher_om_foreground, R.string.icon_om),

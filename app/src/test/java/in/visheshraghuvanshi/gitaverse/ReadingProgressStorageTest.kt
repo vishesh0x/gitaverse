@@ -66,7 +66,8 @@ class ThemeStorageTest {
 
     @Test fun everyFontChoiceIsABundledFont() {
         assertEquals(null, AppFont.Theme.themeFont)
-        AppFont.entries.filter { it != AppFont.Theme }.forEach { assertTrue(it.name, it.themeFont?.file != null) }
+        (AppFont.entries - AppFont.Theme - AppFont.Imported).forEach { assertTrue(it.name, it.themeFont?.file != null) }
+        assertEquals(ThemeFont.Imported, AppFont.Imported.themeFont)
         assertEquals(ThemeFont.Garamond, AppTheme.PalmLeaf.fontWith(AppFont.Theme))
         assertEquals(ThemeFont.Inter, AppTheme.PalmLeaf.fontWith(AppFont.Inter))
     }
