@@ -5,6 +5,7 @@ import android.text.Layout
 import androidx.compose.ui.text.font.FontWeight
 import org.robolectric.RuntimeEnvironment
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.AppFonts
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.widget.renderWidgetText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
@@ -36,6 +37,12 @@ class WidgetTextRenderTest {
         fun height(lines: Int) = renderWidgetText(context, text, 14f, 100f, FontWeight.Normal, lines, Layout.Alignment.ALIGN_NORMAL).heightDp
         assertTrue(height(3) > height(1))
         assertEquals(height(3), height(10).coerceAtMost(height(3)), 0.5f)
+    }
+
+    @Test fun theChosenFontIsUsed() {
+        fun width(font: AppFont) = renderWidgetText(context, "iiii llll", 16f, 300f, FontWeight.Normal, 1, Layout.Alignment.ALIGN_NORMAL, font).widthDp
+        // Paper Mono gives every letter the same width; a proportional serif draws i and l much narrower.
+        assertTrue(width(AppFont.Serif) < width(AppFont.PaperMono))
     }
 
     @Test fun devanagariTextRendersToo() {

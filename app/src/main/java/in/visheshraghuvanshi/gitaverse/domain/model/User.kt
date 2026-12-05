@@ -43,7 +43,7 @@ data class UserSettings(
     /** Reader text scale, 0.9 to 1.4. */
     val textScale: Float = 1f,
     val dailyGoal: Int = 3,
-    /** Home-screen widgets use the wallpaper colours (Android 12+). Off = the GitaVerse palette. Separate from the app's own palette. */
+    /** Home-screen widgets use the wallpaper colours (Android 12+). Off = the app's palette (Material You there gives the GitaVerse colours). */
     val widgetsDynamicColor: Boolean = true,
     /** Whether the verse reader opens with the transliteration showing. */
     val showTransliteration: Boolean = false,

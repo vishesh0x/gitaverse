@@ -3,6 +3,8 @@ package `in`.visheshraghuvanshi.gitaverse.ui.theme
 import android.content.Context
 import android.content.res.AssetManager
 import android.graphics.Typeface
+import android.os.Build
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
@@ -63,10 +65,16 @@ object AppFonts {
     private val typefaces = ConcurrentHashMap<String, Typeface>()
 
     /**
-     * The same bundled fonts as a platform [Typeface], for places Compose does not draw: the home-screen widgets draw
-     * their text onto a bitmap with these. Falls back to the system monospace or sans if a file is missing.
+     * The same fonts as a platform [Typeface], for places Compose does not draw: the home-screen widgets and the
+     * shared verse picture draw their text onto a bitmap with these. Latin text follows the reader's [font]; the
+     * phone's own sans and serif need no file. Falls back to the system monospace or sans if a file is missing.
      */
-    fun typeface(context: Context, devanagari: Boolean, weight: FontWeight): Typeface {
+    fun typeface(context: Context, devanagari: Boolean, weight: FontWeight, font: AppFont = AppFont.PaperMono): Typeface {
+        if (!devanagari && font != AppFont.PaperMono) {
+            val family = if (font == AppFont.Serif) Typeface.SERIF else Typeface.SANS_SERIF
+            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Typeface.create(family, weight.weight, false)
+            else Typeface.create(family, if (weight >= FontWeight.SemiBold) Typeface.BOLD else Typeface.NORMAL)
+        }
         val base = if (devanagari) "notosansdevanagari" else "papermono"
         val nearest = ALL_WEIGHTS.minBy { abs(it.first.weight - weight.weight) }
         return typefaces.getOrPut("$base/${nearest.second}") {

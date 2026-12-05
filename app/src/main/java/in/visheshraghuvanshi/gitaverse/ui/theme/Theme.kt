@@ -86,6 +86,7 @@ fun GitaVerseTheme(
     val target = colorSchemeFor(palette, isDarkTheme(mode), amoled)
     CompositionLocalProvider(
         LocalUiFont provides font,
+        LocalColorPalette provides palette,
         LocalCornerScale provides style.cornerScale,
         LocalNavBarStyle provides style.navBar,
     ) {

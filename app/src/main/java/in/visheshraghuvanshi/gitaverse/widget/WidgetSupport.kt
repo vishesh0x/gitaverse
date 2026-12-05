@@ -1,5 +1,10 @@
 package `in`.visheshraghuvanshi.gitaverse.widget
 
+import androidx.compose.runtime.CompositionLocalProvider
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalUiFont
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.staticScheme
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -18,26 +23,27 @@ import `in`.visheshraghuvanshi.gitaverse.GitaActivity
 import `in`.visheshraghuvanshi.gitaverse.core.di.AppContainer
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.UserSettings
-import `in`.visheshraghuvanshi.gitaverse.ui.theme.DarkColors
-import `in`.visheshraghuvanshi.gitaverse.ui.theme.LightColors
 
 internal fun container(context: Context): AppContainer = (context.applicationContext as GitaVerseApp).container
 
 /** The settings that decide how a widget looks. */
-data class WidgetLook(val mode: ThemeMode, val dynamicColor: Boolean)
+data class WidgetLook(val mode: ThemeMode, val dynamicColor: Boolean, val palette: ColorPalette = ColorPalette.GitaVerse, val font: AppFont = AppFont.PaperMono)
 
-fun UserSettings.widgetLook() = WidgetLook(themeMode, widgetsDynamicColor)
+fun UserSettings.widgetLook() = WidgetLook(themeMode, widgetsDynamicColor, palette, font)
 
 /**
  * Widget colours, as set in the app: the theme (light, dark, or follow the phone) and the widget's Material You
- * switch (Android 12+), which takes the wallpaper colours instead of the GitaVerse palette. "Follow the phone" gives
+ * switch (Android 12+), which takes the wallpaper colours instead of the app's palette (Material You as the app's
+ * palette with the switch off gives the GitaVerse colours). Text is drawn in the app's font (see WidgetText). "Follow the phone" gives
  * Glance both schemes so the widget switches with the phone's dark mode. (AMOLED black is for the app only.)
  */
 @Composable
 fun GitaWidgetTheme(look: WidgetLook, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val colors = remember(look) { widgetColors(context, look) }
-    GlanceTheme(colors = colors, content = content)
+    CompositionLocalProvider(LocalUiFont provides look.font) {
+        GlanceTheme(colors = colors, content = content)
+    }
 }
 
 private fun widgetColors(context: Context, look: WidgetLook): ColorProviders {
@@ -47,8 +53,8 @@ private fun widgetColors(context: Context, look: WidgetLook): ColorProviders {
         light = dynamicLightColorScheme(context)
         dark = dynamicDarkColorScheme(context)
     } else {
-        light = LightColors
-        dark = DarkColors
+        light = staticScheme(look.palette, dark = false)
+        dark = staticScheme(look.palette, dark = true)
     }
     return when (look.mode) {
         ThemeMode.Light -> ColorProviders(light = light, dark = light)

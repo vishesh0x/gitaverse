@@ -4,6 +4,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -23,6 +24,9 @@ val AppFont.family: FontFamily
 
 /** The chosen Latin font, for text styles that are not part of the type scale (verse translations). */
 val LocalUiFont = staticCompositionLocalOf { AppFont.PaperMono }
+
+/** The chosen palette, for things drawn outside the theme (the shared verse picture, printing). */
+val LocalColorPalette = staticCompositionLocalOf { ColorPalette.GitaVerse }
 
 private val base = Typography()
 

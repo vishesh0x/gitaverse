@@ -27,6 +27,8 @@ import androidx.glance.layout.height
 import androidx.glance.layout.width
 import androidx.glance.unit.ColorProvider
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.AppFonts
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalUiFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.scriptRuns
 import kotlin.math.ceil
 
@@ -34,7 +36,7 @@ import kotlin.math.ceil
  * Text for a home-screen widget, in the app's own fonts.
  *
  * A widget is drawn by the launcher from RemoteViews, which cannot load a font file from `assets`, so Glance's `Text`
- * only offers system fonts. This draws the text with Paper Mono and Noto Sans Devanagari (the same files the app
+ * only offers system fonts. This draws the text with the app's font and Noto Sans Devanagari (the same files the app
  * uses, so it works offline) onto a white bitmap and shows that as an image. The colour is applied as a tint through
  * Glance, exactly like the widget icons, so it still follows the widget's theme (light, dark, Material You).
  *
@@ -53,8 +55,9 @@ internal fun WidgetText(
     align: Layout.Alignment = Layout.Alignment.ALIGN_NORMAL,
 ) {
     val context = LocalContext.current
-    val rendered = remember(text, sizeSp, width, weight, maxLines, align) {
-        renderWidgetText(context, text, sizeSp, width.value, weight, maxLines, align)
+    val font = LocalUiFont.current
+    val rendered = remember(text, sizeSp, width, weight, maxLines, align, font) {
+        renderWidgetText(context, text, sizeSp, width.value, weight, maxLines, align, font)
     }
     Image(
         provider = ImageProvider(rendered.bitmap),
@@ -87,6 +90,7 @@ internal fun renderWidgetText(
     weight: FontWeight,
     maxLines: Int,
     align: Layout.Alignment,
+    font: AppFont = AppFont.PaperMono,
 ): RenderedText {
     val metrics = context.resources.displayMetrics
     val density = metrics.density
@@ -96,7 +100,7 @@ internal fun renderWidgetText(
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
         textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, metrics)
-        typeface = AppFonts.typeface(context, devanagari = false, weight = weight)
+        typeface = AppFonts.typeface(context, devanagari = false, weight = weight, font = font)
     }
     val devanagari = AppFonts.typeface(context, devanagari = true, weight = weight)
     val spannable = SpannableString(text)
