@@ -35,7 +35,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import `in`.visheshraghuvanshi.gitaverse.domain.usecase.dayTicks
+import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.ListSerializer
@@ -97,8 +99,24 @@ class DataStoreUserRepository(
     private val notesSerializer = MapSerializer(String.serializer(), String.serializer())
     private val recentSerializer = ListSerializer(String.serializer())
 
-    /** The stored values; a read that fails (storage unavailable) shows the defaults instead of crashing the screen. */
-    private val data: Flow<Preferences> = store.data.catch { e -> if (e is java.io.IOException) emit(emptyPreferences()) else throw e }
+    /**
+     * The stored values. A read that fails (storage briefly unavailable) is tried again with growing pauses instead of
+     * crashing the screen; only if it keeps failing are the defaults shown meanwhile, and reading carries on trying, so
+     * the real values replace them as soon as storage is back.
+     */
+    private val data: Flow<Preferences> = flow {
+        var failures = 0
+        while (true) {
+            try {
+                store.data.collect { failures = 0; emit(it) }
+                return@flow
+            } catch (e: java.io.IOException) {
+                failures++
+                if (failures == 3) emit(emptyPreferences())
+                kotlinx.coroutines.delay((250L shl failures.coerceAtMost(7)).coerceAtMost(30_000))
+            }
+        }
+    }
 
     override val settings: Flow<UserSettings> = data.map { p ->
         val d = SampleUserData.settings
@@ -118,14 +136,16 @@ class DataStoreUserRepository(
             wordLanguage = p[Keys.wordLanguage]?.let { runCatching { WordLanguage.valueOf(it) }.getOrNull() } ?: d.wordLanguage,
             showTransliteration = p[Keys.translit] ?: d.showTransliteration,
             reminderEnabled = p[Keys.reminderOn] ?: d.reminderEnabled,
-            reminderMinutes = p[Keys.reminderMinutes] ?: d.reminderMinutes,
+            // Clamped like the setters, so a value from an older version or a bad write cannot break a screen.
+            reminderMinutes = (p[Keys.reminderMinutes] ?: d.reminderMinutes).coerceIn(0, 24 * 60 - 1),
             onboardingDone = p[Keys.onboarded] ?: d.onboardingDone,
-            textScale = p[Keys.textScale] ?: d.textScale,
-            dailyGoal = p[Keys.dailyGoal] ?: d.dailyGoal,
+            textScale = (p[Keys.textScale] ?: d.textScale).let { if (it.isNaN()) d.textScale else it.coerceIn(0.9f, 1.4f) },
+            dailyGoal = (p[Keys.dailyGoal] ?: d.dailyGoal).coerceIn(1, 10),
         )
     }.distinctUntilChanged() // reading a verse or saving a note must not re-theme the whole app
 
-    override val progress: Flow<ReadingProgress> = data.map { p -> readLog(p).toProgress(today()) }
+    // Also redone at midnight, so "today" and the streak move on while the app is open.
+    override val progress: Flow<ReadingProgress> = combine(data, dayTicks()) { p, day -> readLog(p).toProgress(day) }
 
     override val saved: Flow<List<SavedVerse>> = data.map { p -> readSaved(p) }
 

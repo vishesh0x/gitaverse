@@ -20,6 +20,9 @@ sealed interface DeepLink {
  * What an intent asks for before it is turned into a [DeepLink]. "Continue reading" and "Verse of the day" (the
  * launcher shortcuts) depend on the reader's data, so they are worked out when the window opens.
  */
+/** A place to open, with an id so the same place asked for twice (two widget taps) is opened twice. */
+data class LinkRequest(val id: Long, val link: DeepLink)
+
 sealed interface LaunchRequest {
     data class Open(val link: DeepLink) : LaunchRequest
     data object ContinueReading : LaunchRequest

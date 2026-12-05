@@ -74,12 +74,30 @@ class StreakGoalWidget : GlanceAppWidget() {
         val frame = WidgetFrameStyle.of(d.look.theme)
         val padding = if (wide) 16.dp else 14.dp
         val inner = (size.width - frame.horizontalInset - padding * 2).coerceAtLeast(40.dp)
+        val innerHeight = (size.height - frame.verticalInset - padding * 2).value.coerceAtLeast(40f)
         // Wide: two columns with a 16dp gap. Small: one column as wide as the widget.
         val column = if (wide) (inner - 16.dp) / 2 else inner
         val numberSize = when { tall -> 52f; wide -> 40f; else -> 30f }
         val flame = when { tall -> 38.dp; wide -> 30.dp; else -> 24.dp }
         val streakLabel = context.resources.getQuantityString(R.plurals.widget_streak_days, d.streak, d.streak)
         val description = "$streakLabel. $progressText"
+
+        // Everything is measured first, so what does not fit (large phone font, long words, a 5-digit streak) is
+        // shrunk or left out instead of being cut off at the widget's edge. The progress bar always stays.
+        val streakText = if (d.streak > 9999) "9999+" else d.streak.toString()
+        val number = rememberFittedText(streakText, listOf(1f, 0.8f, 0.65f, 0.52f, 0.42f, 0.34f).map { numberSize * it }, column - flame - 6.dp, FontWeight.Bold)
+        val label = rememberWidgetText(context.getString(R.string.widget_streak_day_streak), if (wide) 13f else 12f, column, FontWeight.Medium)
+        val progressSize = if (wide) 13f else 11f
+        val bar = 6f
+        val barGap = if (wide) 8f else 4f
+        val numberRow = maxOf(number.heightDp, flame.value)
+        val sectionGap = if (tall) 14f else 6f
+        val progressRoom = if (wide) innerHeight - bar - barGap else innerHeight - numberRow - sectionGap - bar - barGap
+        val progressLines = linesFor(progressRoom - (if (wide) 0f else label.heightDp), progressSize, column, if (wide || tall) 2 else 1)
+        val progress = rememberWidgetText(progressText, progressSize, column, FontWeight.Medium, progressLines.coerceAtLeast(1))
+        val showProgressText = progressLines >= 1
+        val showLabel = if (wide) numberRow + label.heightDp <= innerHeight
+            else numberRow + label.heightDp + sectionGap + (if (showProgressText) progress.heightDp else 0f) + bar + barGap <= innerHeight
 
         @Composable fun Streak() {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -91,17 +109,19 @@ class StreakGoalWidget : GlanceAppWidget() {
                     modifier = GlanceModifier.size(flame),
                 )
                 Spacer(GlanceModifier.width(6.dp))
-                WidgetText(d.streak.toString(), colors.onTertiaryContainer, numberSize, column - flame - 6.dp, weight = FontWeight.Bold)
+                WidgetText(number, streakText, colors.onTertiaryContainer)
             }
-            WidgetText(context.getString(R.string.widget_streak_day_streak), colors.onTertiaryContainer, if (wide) 13f else 12f, column, weight = FontWeight.Medium)
+            if (showLabel) WidgetText(label, context.getString(R.string.widget_streak_day_streak), colors.onTertiaryContainer)
         }
 
         @Composable fun Progress() {
-            WidgetText(progressText, colors.onTertiaryContainer, if (wide) 13f else 11f, column, weight = FontWeight.Medium, maxLines = if (wide || tall) 2 else 1)
-            Spacer(GlanceModifier.height(if (wide) 8.dp else 4.dp))
+            if (showProgressText) {
+                WidgetText(progress, progressText, colors.onTertiaryContainer)
+                Spacer(GlanceModifier.height(barGap.dp))
+            }
             LinearProgressIndicator(
                 progress = fraction,
-                modifier = GlanceModifier.fillMaxWidth(),
+                modifier = GlanceModifier.fillMaxWidth().height(bar.dp),
                 color = colors.tertiary,
                 backgroundColor = colors.surface,
             )
@@ -117,11 +137,20 @@ class StreakGoalWidget : GlanceAppWidget() {
             } else {
                 Column(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
                     Streak()
-                    Spacer(GlanceModifier.height(if (tall) 14.dp else 6.dp))
+                    Spacer(GlanceModifier.height(sectionGap.dp))
                     Progress()
                 }
             }
         }
+    }
+
+    /** How many lines (up to [max]) of text this size fit in [room] dp; 0 when not even one does. */
+    @Composable
+    private fun linesFor(room: Float, sizeSp: Float, width: androidx.compose.ui.unit.Dp, max: Int): Int {
+        val one = rememberWidgetText("कA", sizeSp, width, FontWeight.Medium).heightDp
+        val two = rememberWidgetText("कA\nकA", sizeSp, width, FontWeight.Medium, maxLines = 2).heightDp
+        if (room < one) return 0
+        return (1 + ((room - one) / (two - one).coerceAtLeast(1f)).toInt()).coerceAtMost(max)
     }
 
     companion object {

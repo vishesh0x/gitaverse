@@ -4,6 +4,8 @@ import android.os.Looper
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import `in`.visheshraghuvanshi.gitaverse.data.repository.DataStoreUserRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.model.SavedVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
@@ -47,6 +49,22 @@ class RobustnessTest {
         repo.setNote(VerseId(2, 47), "second")
         assertNull(store.data.first()[stringPreferencesKey("notes_unreadable")])
         assertNull(store.data.first()[stringPreferencesKey("saved_unreadable")])
+    }
+
+    @Test fun outOfRangeStoredSettingsAreClamped() = runBlocking {
+        val store = PreferenceDataStoreFactory.create(produceFile = { File(tmp.root, "user.preferences_pb") })
+        val repo = DataStoreUserRepository(store, Json { ignoreUnknownKeys = true })
+        store.edit {
+            it[floatPreferencesKey("text_scale")] = Float.NaN
+            it[intPreferencesKey("daily_goal")] = 0
+            it[intPreferencesKey("reminder_minutes")] = 99_999
+            it[stringPreferencesKey("app_theme")] = "SomeFutureTheme"
+        }
+        val s = repo.settings.first()
+        assertEquals(1f, s.textScale)
+        assertEquals(1, s.dailyGoal)
+        assertEquals(24 * 60 - 1, s.reminderMinutes)
+        assertEquals(`in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme.GitaVerse, s.theme)
     }
 
     @Test fun aBackupCannotAddVersesThatDoNotExist() {

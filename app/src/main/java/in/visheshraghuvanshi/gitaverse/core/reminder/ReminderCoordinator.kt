@@ -38,6 +38,12 @@ class ReminderCoordinator(
         apply(current.reminderEnabled, current.reminderMinutes, keepBooked = true)
     }
 
+    /** Books the reminder afresh: the clock or time zone changed, so the booked delay points at the wrong time. */
+    suspend fun rebook() {
+        val current = settings.first()
+        apply(current.reminderEnabled, current.reminderMinutes, keepBooked = false)
+    }
+
     private fun apply(enabled: Boolean, minutes: Int, keepBooked: Boolean) {
         when {
             !enabled || !NotificationHelper.canNotify(context) -> scheduler.cancel()

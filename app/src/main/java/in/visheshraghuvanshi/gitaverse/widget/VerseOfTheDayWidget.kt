@@ -17,6 +17,7 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.updateAll
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
@@ -92,9 +93,15 @@ class VerseOfTheDayWidget : GlanceAppWidget() {
             Column(GlanceModifier.fillMaxSize(), verticalAlignment = if (tall) Alignment.Top else Alignment.CenterVertically) {
                 // "Another verse" sits beside the title where there is room.
                 val another = verse != null && wide
-                val titleText = rememberWidgetText(title, if (wide) 13f else 12f, if (another) inner - ButtonSize - 8.dp else inner, FontWeight.Bold)
+                val titleWidth = if (another) inner - ButtonSize - 8.dp else inner
+                val titleSize = if (wide) 13f else 12f
+                val full = rememberWidgetText(title, titleSize, titleWidth, FontWeight.Bold)
+                // When the title does not fit (large phone font, Hindi), the verse number matters more than the words.
+                val ref = verse?.id?.toString()
+                val shortest = rememberWidgetText(ref ?: title, titleSize, titleWidth, FontWeight.Bold)
+                val titleText = if (full.ellipsized && ref != null) shortest else full
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    WidgetText(titleText, title, colors.primary)
+                    WidgetText(titleText, longTitle, colors.primary)
                     if (another) {
                         Spacer(GlanceModifier.defaultWeight())
                         AnotherVerseButton()
@@ -186,8 +193,9 @@ class AnotherVerseAction : ActionCallback {
         } catch (e: Exception) {
             android.util.Log.w("GitaVerse", "Another verse failed", e)
         }
-        // The app's WidgetUpdater redraws too, but it only runs while the app's process is alive: redraw now.
-        VerseOfTheDayWidget().update(context, glanceId)
+        // The app's WidgetUpdater redraws too, but only while the app's process is alive: redraw every placed verse
+        // widget now (they all show the same pick).
+        VerseOfTheDayWidget().updateAll(context)
     }
 }
 

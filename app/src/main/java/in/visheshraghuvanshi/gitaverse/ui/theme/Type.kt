@@ -81,7 +81,10 @@ val ThemeFont.family: FontFamily get() = AppFonts.family(this)
 val AppFont.themeFont: ThemeFont? get() = if (this == AppFont.Theme) null else ThemeFont.valueOf(name)
 
 /** The font a theme is drawn in once the reader's [choice] is applied. */
-fun AppTheme.fontWith(choice: AppFont): ThemeFont = choice.themeFont ?: look.font
+// An imported font whose file is not there (removed, or settings restored on another phone) shows the theme's font,
+// as the font settings then say.
+fun AppTheme.fontWith(choice: AppFont): ThemeFont =
+    choice.themeFont?.takeIf { it != ThemeFont.Imported || AppFonts.hasImportedLatin } ?: look.font
 
 /** The theme's Latin font, for text styles that are not part of the type scale (verse translations). */
 val LocalUiFont = staticCompositionLocalOf { ThemeFont.PaperMono }

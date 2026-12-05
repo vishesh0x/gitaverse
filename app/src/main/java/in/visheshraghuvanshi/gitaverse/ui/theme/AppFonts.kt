@@ -86,6 +86,9 @@ object AppFonts {
     val ui: FontFamily get() = family(ThemeFont.PaperMono)
 
     /** The Compose family for [font]: its bundled files, or the system font it stands in for. */
+    /** Whether an imported English font is in use and its file is there. */
+    val hasImportedLatin: Boolean get() = importedLatin != null
+
     fun family(font: ThemeFont): FontFamily =
         if (font == ThemeFont.Imported) importedLatin?.let(::importedFamily) ?: FontFamily.SansSerif
         else families[font] ?: font.fallback
@@ -149,16 +152,16 @@ object AppFonts {
         }
     }
 
-    private fun importedTypeface(file: File, weight: FontWeight): Typeface =
-        typefaces.getOrPut("${file.path}/${weight.weight}") {
-            val variable = ImportedFonts.describe(file)?.variable == true
-            val loaded = loadImported(file, weight, variable)
-            when {
-                loaded == null -> Typeface.SANS_SERIF
-                !variable && weight >= FontWeight.SemiBold -> Typeface.create(loaded, Typeface.BOLD)
-                else -> loaded
-            }
-        }
+    private fun importedTypeface(file: File, weight: FontWeight): Typeface {
+        val key = "${file.path}/${weight.weight}"
+        typefaces[key]?.let { return it }
+        val variable = ImportedFonts.describe(file)?.variable == true
+        // A failure is not remembered: the same font imported again (same file name) must work at once.
+        val loaded = loadImported(file, weight, variable) ?: return Typeface.SANS_SERIF
+        val typeface = if (!variable && weight >= FontWeight.SemiBold) Typeface.create(loaded, Typeface.BOLD) else loaded
+        typefaces[key] = typeface
+        return typeface
+    }
 
     private fun loadTypeface(assets: AssetManager, base: String, suffix: String, weight: FontWeight): Typeface? {
         val present = runCatching { assets.list(FOLDER)?.toSet() }.getOrNull().orEmpty()

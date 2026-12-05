@@ -15,7 +15,6 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
 import android.text.style.MetricAffectingSpan
-import android.util.TypedValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.text.font.FontWeight
@@ -78,6 +77,25 @@ internal fun rememberWidgetText(
     }
 }
 
+/**
+ * Like [rememberWidgetText] on one line, but at the largest of [sizesSp] (largest first) that fits [width] without
+ * being cut off: a 5-digit streak still shows every digit. The smallest is used, cut off, if none fits.
+ */
+@Composable
+internal fun rememberFittedText(text: String, sizesSp: List<Float>, width: Dp, weight: FontWeight = FontWeight.Normal): RenderedText {
+    val context = LocalContext.current
+    val font = LocalUiFont.current
+    val hindi = LocalHindiFont.current
+    return remember(text, sizesSp, width, weight, font, hindi) {
+        var last: RenderedText? = null
+        for (size in sizesSp) {
+            last = renderWidgetText(context, text, size, width.value, weight, 1, Layout.Alignment.ALIGN_NORMAL, font, hindi)
+            if (!last.ellipsized) break
+        }
+        last ?: renderWidgetText(context, text, sizesSp.lastOrNull() ?: 12f, width.value, weight, 1, Layout.Alignment.ALIGN_NORMAL, font, hindi)
+    }
+}
+
 /** Shows text laid out with [rememberWidgetText]; [text] is what screen readers say. */
 @Composable
 internal fun WidgetText(rendered: RenderedText, text: String, color: ColorProvider, modifier: GlanceModifier = GlanceModifier) {
@@ -89,7 +107,7 @@ internal fun WidgetText(rendered: RenderedText, text: String, color: ColorProvid
     )
 }
 
-internal class RenderedText(val bitmap: Bitmap, private val density: Float, val lineCount: Int = 1) {
+internal class RenderedText(val bitmap: Bitmap, private val density: Float, val lineCount: Int = 1, val ellipsized: Boolean = false) {
     val widthDp: Float get() = bitmap.width / density
     val heightDp: Float get() = bitmap.height / density
     /** Height of one line, for working out how many fit. */
@@ -124,7 +142,9 @@ internal fun renderWidgetText(
 
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
-        textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, metrics)
+        // Follows the phone's font size, but only up to MAX_FONT_SCALE: a widget cannot grow to make room, so at the
+        // largest settings its text would be cut off instead.
+        textSize = sizeSp * metrics.density * context.resources.configuration.fontScale.coerceIn(0.85f, MAX_FONT_SCALE)
         typeface = AppFonts.typeface(context, devanagari = false, weight = weight, font = font)
     }
     val devanagari = AppFonts.typeface(context, devanagari = true, weight = weight, hindi = hindi)
@@ -144,5 +164,9 @@ internal fun renderWidgetText(
     val bitmapWidth = if (align == Layout.Alignment.ALIGN_NORMAL) (widest + 2).coerceIn(1, maxWidthPx) else maxWidthPx
     val bitmap = createBitmap(bitmapWidth, layout.height.coerceAtLeast(1))
     layout.draw(Canvas(bitmap))
-    return RenderedText(bitmap, density, layout.lineCount)
+    val ellipsized = layout.lineCount > 0 && layout.getEllipsisCount(layout.lineCount - 1) > 0
+    return RenderedText(bitmap, density, layout.lineCount, ellipsized)
 }
+
+/** How far widget text follows the phone's font size (see renderWidgetText). */
+private const val MAX_FONT_SCALE = 1.3f

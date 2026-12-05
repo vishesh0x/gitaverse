@@ -108,11 +108,14 @@ private fun widgetColors(context: Context, look: WidgetLook): ColorProviders {
     }
 }
 
-/** Opens the app with [action] (one of AppWindows' actions), as a fresh task so it lands on the right screen. */
+/**
+ * Opens the app with [action] (one of AppWindows' actions). An app that is already open comes forward and goes there
+ * (GitaActivity.onNewIntent), keeping the reader's place and anything half-typed.
+ */
 internal fun openAppAction(context: Context, action: String) = actionStartActivity(
     Intent(context, GitaActivity::class.java)
         .setAction(action)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
 )
 
 /**

@@ -129,6 +129,7 @@ class GitaActivity : ComponentActivity() {
                 android.util.Log.w("GitaVerse", "Could not open $launchRequest", e)
                 null
             }
+            if (deepLink != null) link.value = `in`.visheshraghuvanshi.gitaverse.core.window.LinkRequest(System.nanoTime(), deepLink)
             // Colour the window for the reader's own theme before the first frame, not the phone's: a phone in
             // light mode with the app set to dark would otherwise show a light flash behind the first screen.
             val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
@@ -150,11 +151,35 @@ class GitaActivity : ComponentActivity() {
 
                 CompositionLocalProvider(LocalAppLanguage provides appLanguage, LocalKeyShortcuts provides keyShortcuts) {
                     GitaVerseTheme(mode = settings.themeMode, theme = settings.theme, amoled = settings.amoled, font = settings.font, hindiFont = settings.hindiFont) {
-                        AppRoot(onboardingDone = settings.onboardingDone, deepLink = deepLink)
+                        AppRoot(onboardingDone = settings.onboardingDone, deepLink = link.value)
                     }
                 }
             }
             ready = true
+        }
+    }
+
+    /** The place the open window should go to next (from a widget or shortcut tapped while the app is open). */
+    private val link = androidx.compose.runtime.mutableStateOf<`in`.visheshraghuvanshi.gitaverse.core.window.LinkRequest?>(null)
+
+    /**
+     * A widget or shortcut tapped while the app is already open brings this window forward with a new request,
+     * instead of closing it and starting over (which would lose whatever the reader was doing).
+     */
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val request = AppWindows.requestFrom(intent) ?: return
+        lifecycleScope.launch {
+            val resolved = try {
+                request.resolve(container.contentRepository, container.userRepository)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w("GitaVerse", "Could not open $request", e)
+                null
+            }
+            if (resolved != null) link.value = `in`.visheshraghuvanshi.gitaverse.core.window.LinkRequest(System.nanoTime(), resolved)
         }
     }
 

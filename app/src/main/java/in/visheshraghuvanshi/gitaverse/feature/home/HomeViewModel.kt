@@ -13,6 +13,7 @@ import `in`.visheshraghuvanshi.gitaverse.domain.repository.ContentRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.UserRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.buildContinueReading
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.resolveVerseOfTheDay
+import `in`.visheshraghuvanshi.gitaverse.domain.usecase.dateTicks
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.showAnotherVerseOfTheDay
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -59,11 +60,12 @@ class HomeViewModel(
 
     private val reload = MutableStateFlow(0)
 
-    /** Today's verse. Follows "featured only" and the reader's "Show another" pick as they change. */
+    /** Today's verse. Follows "featured only", the reader's "Show another" pick and the date as they change. */
     private val verseOfTheDay: Flow<Verse?> = combine(
         user.settings.map { it.verseOfTheDayFeaturedOnly }.distinctUntilChanged(),
         user.verseOfTheDayOverride,
-    ) { _, _ -> resolveVerseOfTheDay(content, user) }
+        dateTicks(),
+    ) { _, _, date -> resolveVerseOfTheDay(content, user, date) }
 
     val state: StateFlow<UiState<HomeData>> = reload.flatMapLatest {
         val staticContent = flow {

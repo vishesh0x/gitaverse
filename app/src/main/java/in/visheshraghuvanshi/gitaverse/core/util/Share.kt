@@ -39,19 +39,19 @@ fun shareText(context: Context, text: String, subject: String): Boolean {
         type = "text/plain"
         putExtra(Intent.EXTRA_SUBJECT, subject)
     }
-    if (text.length <= MAX_INLINE_SHARE) {
-        send.putExtra(Intent.EXTRA_TEXT, text)
-    } else {
-        val dir = java.io.File(context.cacheDir, "shared").apply { mkdirs() }
-        val file = java.io.File(dir, "GitaVerse notes.txt").apply { writeText(text) }
-        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.share", file)
-        send.putExtra(Intent.EXTRA_STREAM, uri)
-        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
     return try {
+        if (text.length <= MAX_INLINE_SHARE) {
+            send.putExtra(Intent.EXTRA_TEXT, text)
+        } else {
+            val dir = java.io.File(context.cacheDir, "shared").apply { mkdirs() }
+            val file = java.io.File(dir, "GitaVerse notes.txt").apply { writeText(text) }
+            val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.share", file)
+            send.putExtra(Intent.EXTRA_STREAM, uri)
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
         context.startActivity(Intent.createChooser(send, subject).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         true
-    } catch (e: RuntimeException) {
+    } catch (e: Exception) { // no share target, or the file could not be written (storage full)
         android.util.Log.w("GitaVerse", "Share failed", e)
         false
     }
