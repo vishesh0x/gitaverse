@@ -466,8 +466,10 @@
     <string name="icon_feather">मोरपंख</string>
     <string name="icon_monogram">मोनोग्राम</string>
     <string name="me_font">फ़ॉन्ट</string>
-    <string name="me_font_help">अंग्रेज़ी और रोमन अक्षरों के लिए। हिन्दी और संस्कृत नोटो सैंस देवनागरी में ही रहेंगे</string>
+    <string name="me_font_help">अंग्रेज़ी और रोमन अक्षरों के लिए</string>
     <string name="font_theme">थीम वाला</string>
     <string name="font_popular">लोकप्रिय</string>
     <string name="font_creative">रचनात्मक</string>
+    <string name="me_hindi_font">हिन्दी और संस्कृत फ़ॉन्ट</string>
+    <string name="me_hindi_font_help">हर देवनागरी शब्द के लिए: श्लोक, हिन्दी अनुवाद और हिन्दी इंटरफ़ेस</string>
 </resources>

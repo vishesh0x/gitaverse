@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -10,9 +11,15 @@ import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 
 /** Typefaces come from [AppFonts]: the bundled files when present, the system fonts otherwise. */
-val DevanagariFont: FontFamily get() = AppFonts.devanagari
+/** The reader's Devanagari font (Me > Appearance), provided by the theme. */
+val LocalHindiFont = staticCompositionLocalOf { HindiFont.NotoSans }
+
+/** The family for Hindi, Sanskrit and every Devanagari word, in the reader's chosen Devanagari font. */
+val DevanagariFont: FontFamily
+    @Composable @ReadOnlyComposable get() = AppFonts.devanagari(LocalHindiFont.current)
 
 /**
  * The Latin typeface of each theme. [file] is its name in `assets/fonts` (null: the phone's own sans, nothing
@@ -90,12 +97,19 @@ private fun TextStyle.styled(font: FontFamily, grow: Float, weight: FontWeight, 
     letterSpacing = 0.sp,
 )
 
-private val typographies = java.util.concurrent.ConcurrentHashMap<Triple<ThemeFont, FontWeight, Boolean>, Typography>()
+private data class TypeKey(val font: ThemeFont, val heading: FontWeight, val hindi: Boolean, val devanagari: HindiFont)
+
+private val typographies = java.util.concurrent.ConcurrentHashMap<TypeKey, Typography>()
 
 /** The type scale in [font] with headings in [heading]; with [hindi] the Hindi-interface version. Built once each. */
-fun gitaTypography(font: ThemeFont, hindi: Boolean, heading: FontWeight = FontWeight.SemiBold): Typography =
-    typographies.getOrPut(Triple(font, heading, hindi)) {
-        if (hindi) hindiTypography(gitaTypography(font, false, heading)) else latinTypography(font, heading)
+fun gitaTypography(
+    font: ThemeFont,
+    hindi: Boolean,
+    heading: FontWeight = FontWeight.SemiBold,
+    devanagari: HindiFont = HindiFont.NotoSans,
+): Typography =
+    typographies.getOrPut(TypeKey(font, heading, hindi, devanagari)) {
+        if (hindi) hindiTypography(gitaTypography(font, false, heading), devanagari) else latinTypography(font, heading)
     }
 
 /**
@@ -127,23 +141,23 @@ private fun latinTypography(font: ThemeFont, h: FontWeight): Typography {
 }
 
 /**
- * The same type scale for a Hindi interface: Noto Sans Devanagari instead of Paper Mono (which has no Devanagari),
+ * The same type scale for a Hindi interface: the Devanagari font instead of Paper Mono (which has no Devanagari),
  * a touch larger, and with more line height so the matras above and below the line are not clipped.
  */
-private fun TextStyle.hindiInterface() = copy(
-    fontFamily = DevanagariFont,
-    fontSize = fontSize * 1.05f,
+private fun TextStyle.hindiInterface(d: HindiFont) = copy(
+    fontFamily = AppFonts.devanagari(d),
+    fontSize = fontSize * 1.05f * d.face.scale,
     lineHeight = lineHeight * 1.35f,
     letterSpacing = 0.sp,
 )
 
-private fun hindiTypography(t: Typography): Typography =
+private fun hindiTypography(t: Typography, d: HindiFont): Typography =
     Typography(
-        displayLarge = t.displayLarge.hindiInterface(), displayMedium = t.displayMedium.hindiInterface(), displaySmall = t.displaySmall.hindiInterface(),
-        headlineLarge = t.headlineLarge.hindiInterface(), headlineMedium = t.headlineMedium.hindiInterface(), headlineSmall = t.headlineSmall.hindiInterface(),
-        titleLarge = t.titleLarge.hindiInterface(), titleMedium = t.titleMedium.hindiInterface(), titleSmall = t.titleSmall.hindiInterface(),
-        bodyLarge = t.bodyLarge.hindiInterface(), bodyMedium = t.bodyMedium.hindiInterface(), bodySmall = t.bodySmall.hindiInterface(),
-        labelLarge = t.labelLarge.hindiInterface(), labelMedium = t.labelMedium.hindiInterface(), labelSmall = t.labelSmall.hindiInterface(),
+        displayLarge = t.displayLarge.hindiInterface(d), displayMedium = t.displayMedium.hindiInterface(d), displaySmall = t.displaySmall.hindiInterface(d),
+        headlineLarge = t.headlineLarge.hindiInterface(d), headlineMedium = t.headlineMedium.hindiInterface(d), headlineSmall = t.headlineSmall.hindiInterface(d),
+        titleLarge = t.titleLarge.hindiInterface(d), titleMedium = t.titleMedium.hindiInterface(d), titleSmall = t.titleSmall.hindiInterface(d),
+        bodyLarge = t.bodyLarge.hindiInterface(d), bodyMedium = t.bodyMedium.hindiInterface(d), bodySmall = t.bodySmall.hindiInterface(d),
+        labelLarge = t.labelLarge.hindiInterface(d), labelMedium = t.labelMedium.hindiInterface(d), labelSmall = t.labelSmall.hindiInterface(d),
     )
 
 /**
@@ -153,8 +167,10 @@ private fun hindiTypography(t: Typography): Typography =
  * are Paper Mono Regular.
  */
 object VerseText {
-    val sanskrit = TextStyle(fontFamily = DevanagariFont, fontWeight = FontWeight.SemiBold, fontSize = 26.sp, lineHeight = 44.sp)
-    val hindi = TextStyle(fontFamily = DevanagariFont, fontWeight = FontWeight.Medium, fontSize = 16.sp, lineHeight = 30.sp)
+    val sanskrit: TextStyle
+        @Composable get() = LocalHindiFont.current.let { TextStyle(fontFamily = AppFonts.devanagari(it), fontWeight = FontWeight.SemiBold, fontSize = (26 * it.face.scale).sp, lineHeight = 44.sp) }
+    val hindi: TextStyle
+        @Composable get() = LocalHindiFont.current.let { TextStyle(fontFamily = AppFonts.devanagari(it), fontWeight = FontWeight.Medium, fontSize = (16 * it.face.scale).sp, lineHeight = 30.sp) }
     val english: TextStyle
         @Composable get() = LocalUiFont.current.let { TextStyle(fontFamily = it.family, fontWeight = FontWeight.Normal, fontSize = (15 * it.grow).sp, lineHeight = (25 * it.grow).sp) }
     val transliteration: TextStyle
@@ -162,6 +178,8 @@ object VerseText {
 }
 
 /** Same style, in the Devanagari font. */
+@Composable
+@ReadOnlyComposable
 fun TextStyle.devanagari(): TextStyle = copy(fontFamily = DevanagariFont)
 
 /**

@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
@@ -79,6 +80,7 @@ fun GitaVerseTheme(
     theme: AppTheme = AppTheme.GitaVerse,
     amoled: Boolean = false,
     font: AppFont = AppFont.Theme,
+    hindiFont: HindiFont = HindiFont.NotoSans,
     animate: Boolean = true,
     content: @Composable () -> Unit,
 ) {
@@ -89,6 +91,7 @@ fun GitaVerseTheme(
     CompositionLocalProvider(
         LocalAppTheme provides theme,
         LocalUiFont provides uiFont,
+        LocalHindiFont provides hindiFont,
         LocalCornerScale provides look.corners,
         LocalNavBarStyle provides look.navBar,
         LocalCardStyle provides look.cards,
@@ -98,7 +101,7 @@ fun GitaVerseTheme(
             colorScheme = if (animate) target.animated() else target,
             motionScheme = MotionScheme.expressive(),
             shapes = remember(look) { gitaShapes(look.corners) },
-            typography = gitaTypography(uiFont, hindiInterface, look.headingWeight),
+            typography = gitaTypography(uiFont, hindiInterface, look.headingWeight, hindiFont),
             content = content,
         )
     }

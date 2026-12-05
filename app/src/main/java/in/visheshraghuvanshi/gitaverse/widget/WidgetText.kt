@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.widget
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHindiFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -56,8 +58,9 @@ internal fun WidgetText(
 ) {
     val context = LocalContext.current
     val font = LocalUiFont.current
-    val rendered = remember(text, sizeSp, width, weight, maxLines, align, font) {
-        renderWidgetText(context, text, sizeSp, width.value, weight, maxLines, align, font)
+    val hindi = LocalHindiFont.current
+    val rendered = remember(text, sizeSp, width, weight, maxLines, align, font, hindi) {
+        renderWidgetText(context, text, sizeSp, width.value, weight, maxLines, align, font, hindi)
     }
     Image(
         provider = ImageProvider(rendered.bitmap),
@@ -91,6 +94,7 @@ internal fun renderWidgetText(
     maxLines: Int,
     align: Layout.Alignment,
     font: ThemeFont = ThemeFont.PaperMono,
+    hindi: HindiFont = HindiFont.NotoSans,
 ): RenderedText {
     val metrics = context.resources.displayMetrics
     val density = metrics.density
@@ -102,7 +106,7 @@ internal fun renderWidgetText(
         textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, metrics)
         typeface = AppFonts.typeface(context, devanagari = false, weight = weight, font = font)
     }
-    val devanagari = AppFonts.typeface(context, devanagari = true, weight = weight)
+    val devanagari = AppFonts.typeface(context, devanagari = true, weight = weight, hindi = hindi)
     val spannable = SpannableString(text)
     for (run in text.scriptRuns()) {
         if (run.devanagari) spannable.setSpan(TypefaceRunSpan(devanagari), run.start, run.end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)

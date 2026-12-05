@@ -8,6 +8,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 
@@ -20,9 +21,11 @@ import kotlin.math.abs
  * files (one file, all weights) are both understood.
  */
 object AppFonts {
-    /** Hindi, Sanskrit and all Devanagari (Noto Sans Devanagari). */
-    var devanagari: FontFamily = FontFamily.SansSerif
-        private set
+    private val devanagariFamilies = ConcurrentHashMap<HindiFont, FontFamily>()
+
+    /** Hindi, Sanskrit and all Devanagari in [font] (Noto Sans Devanagari if its files are missing). */
+    fun devanagari(font: HindiFont): FontFamily =
+        devanagariFamilies[font] ?: devanagariFamilies[HindiFont.NotoSans] ?: FontFamily.SansSerif
 
     private val families = ConcurrentHashMap<ThemeFont, FontFamily>()
 
@@ -35,7 +38,7 @@ object AppFonts {
     fun init(context: Context) {
         val assets = context.assets
         val present = runCatching { assets.list(FOLDER)?.toSet() }.getOrNull().orEmpty()
-        devanagari = family(assets, present, "notosansdevanagari") ?: FontFamily.SansSerif
+        HindiFont.entries.forEach { font -> family(assets, present, font.face.file)?.let { devanagariFamilies[font] = it } }
         ThemeFont.entries.forEach { font ->
             val file = font.file ?: return@forEach
             family(assets, present, file)?.let { families[font] = it }
@@ -49,6 +52,11 @@ object AppFonts {
                 ALL_WEIGHTS.map { (weight, _) ->
                     Font("$FOLDER/$variable", assets, weight, variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)))
                 }
+            } else if (present.none { it.startsWith("${base}_") && it != "${base}_regular.ttf" }) {
+                // A display face with one weight only: use it as it is for every weight. Without this, Compose
+                // draws a fake bold for headings, which smudges faces that are heavy already (Modak, Shrikhand).
+                if ("${base}_regular.ttf" !in present) emptyList()
+                else ALL_WEIGHTS.map { (weight, _) -> Font("$FOLDER/${base}_regular.ttf", assets, weight) }
             } else {
                 ALL_WEIGHTS.mapNotNull { (weight, suffix) ->
                     val file = "${base}_$suffix.ttf"
@@ -65,8 +73,14 @@ object AppFonts {
      * shared verse picture draw their text onto a bitmap with these. Latin text is in the theme's [font]; the
      * phone's own sans needs no file. Falls back to the system font if a file is missing.
      */
-    fun typeface(context: Context, devanagari: Boolean, weight: FontWeight, font: ThemeFont = ThemeFont.PaperMono): Typeface {
-        val base = if (devanagari) "notosansdevanagari" else font.file
+    fun typeface(
+        context: Context,
+        devanagari: Boolean,
+        weight: FontWeight,
+        font: ThemeFont = ThemeFont.PaperMono,
+        hindi: HindiFont = HindiFont.NotoSans,
+    ): Typeface {
+        val base = if (devanagari) hindi.face.file else font.file
         if (base == null) {
             return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Typeface.create(Typeface.SANS_SERIF, weight.weight, false)
             else Typeface.create(Typeface.SANS_SERIF, if (weight >= FontWeight.SemiBold) Typeface.BOLD else Typeface.NORMAL)

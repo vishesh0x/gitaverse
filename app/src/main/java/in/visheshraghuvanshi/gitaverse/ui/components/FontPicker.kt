@@ -1,5 +1,10 @@
 package `in`.visheshraghuvanshi.gitaverse.ui.components
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.face
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.AppFonts
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -44,14 +49,29 @@ fun FontPicker(selected: AppFont, theme: AppTheme, onSelect: (AppFont) -> Unit, 
     }
 }
 
+/**
+ * The font for Hindi, Sanskrit and every Devanagari word: popular text faces first, then creative ones. Each tile
+ * shows a word in its own font.
+ */
 @Composable
-private fun FontGroup(title: String, fonts: List<AppFont>, selected: AppFont, theme: AppTheme, onSelect: (AppFont) -> Unit, modifier: Modifier = Modifier) {
+fun HindiFontPicker(selected: HindiFont, onSelect: (HindiFont) -> Unit, modifier: Modifier = Modifier) {
+    val (creative, popular) = HindiFont.entries.partition { it.creative }
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        TileGroup(stringResource(R.string.font_popular), popular) { HindiTile(it, it == selected, { onSelect(it) }, Modifier.weight(1f)) }
+        TileGroup(stringResource(R.string.font_creative), creative, Modifier.padding(top = 8.dp)) { HindiTile(it, it == selected, { onSelect(it) }, Modifier.weight(1f)) }
+    }
+}
+
+@Composable
+private fun FontGroup(title: String, fonts: List<AppFont>, selected: AppFont, theme: AppTheme, onSelect: (AppFont) -> Unit, modifier: Modifier = Modifier) =
+    TileGroup(title, fonts, modifier) { FontTile(it, theme, it == selected, { onSelect(it) }, Modifier.weight(1f)) }
+
+@Composable
+private fun <T> TileGroup(title: String, items: List<T>, modifier: Modifier = Modifier, tile: @Composable RowScope.(T) -> Unit) {
     Text(title, modifier, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    fonts.chunked(3).forEach { row ->
+    items.chunked(3).forEach { row ->
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            row.forEach { font ->
-                FontTile(font, theme, font == selected, { onSelect(font) }, Modifier.weight(1f))
-            }
+            row.forEach { tile(it) }
             repeat(3 - row.size) { Box(Modifier.weight(1f)) }
         }
     }
@@ -59,9 +79,37 @@ private fun FontGroup(title: String, fonts: List<AppFont>, selected: AppFont, th
 
 @Composable
 private fun FontTile(font: AppFont, theme: AppTheme, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
     val family = theme.fontWith(font).family
     val name = if (font == AppFont.Theme) stringResource(R.string.font_theme) else font.display
+    Tile(
+        sample = { Text("Aa", fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 24.sp, lineHeight = 30.sp, maxLines = 1) },
+        name = name,
+        nameFamily = if (font == AppFont.Theme) MaterialTheme.typography.labelMedium.fontFamily else family,
+        selected = selected, onClick = onClick, modifier = modifier,
+    )
+}
+
+@Composable
+private fun HindiTile(font: HindiFont, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val family = AppFonts.devanagari(font)
+    Tile(
+        sample = { Text("गीता", fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = (22 * font.face.scale).sp, lineHeight = 34.sp, maxLines = 1) },
+        name = font.display,
+        nameFamily = MaterialTheme.typography.labelMedium.fontFamily,
+        selected = selected, onClick = onClick, modifier = modifier,
+    )
+}
+
+@Composable
+private fun Tile(
+    sample: @Composable () -> Unit,
+    name: String,
+    nameFamily: FontFamily?,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
     val source = remember { MutableInteractionSource() }
     Surface(
         onClick = onClick,
@@ -75,14 +123,8 @@ private fun FontTile(font: AppFont, theme: AppTheme, selected: Boolean, onClick:
         interactionSource = source,
     ) {
         Column(Modifier.padding(horizontal = 8.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Aa", fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 24.sp, lineHeight = 30.sp, maxLines = 1)
-            Text(
-                name,
-                fontFamily = if (font == AppFont.Theme) MaterialTheme.typography.labelMedium.fontFamily else family,
-                style = MaterialTheme.typography.labelMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            sample()
+            Text(name, fontFamily = nameFamily, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

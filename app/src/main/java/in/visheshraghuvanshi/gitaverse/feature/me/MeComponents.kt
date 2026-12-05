@@ -66,8 +66,10 @@ import androidx.compose.ui.unit.sp
 import `in`.visheshraghuvanshi.gitaverse.core.util.formatClock
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import `in`.visheshraghuvanshi.gitaverse.ui.components.AppIconPicker
 import `in`.visheshraghuvanshi.gitaverse.ui.components.FontPicker
+import `in`.visheshraghuvanshi.gitaverse.ui.components.HindiFontPicker
 import `in`.visheshraghuvanshi.gitaverse.ui.components.ThemeSelector
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHeroBlob
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.cardBorder
@@ -320,6 +322,7 @@ fun AppearanceSection(
     onThemeMode: (ThemeMode) -> Unit,
     onTheme: (AppTheme) -> Unit,
     onFont: (AppFont) -> Unit,
+    onHindiFont: (HindiFont) -> Unit,
     onAmoled: (Boolean) -> Unit,
     onTextScale: (Float) -> Unit,
     onWidgetsDynamicColor: (Boolean) -> Unit,
@@ -363,6 +366,9 @@ fun AppearanceSection(
 
             GroupLabel(stringResource(R.string.me_font), stringResource(R.string.me_font_help))
             FontPicker(settings.font, settings.theme, onFont, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
+
+            GroupLabel(stringResource(R.string.me_hindi_font), stringResource(R.string.me_hindi_font_help))
+            HindiFontPicker(settings.hindiFont, onHindiFont, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
 
             GroupLabel(stringResource(R.string.me_light_or_dark))
             ExpressiveChoiceGroup(

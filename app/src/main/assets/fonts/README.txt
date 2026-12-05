@@ -35,6 +35,17 @@ keep the app small:
 
 Hindi, Sanskrit and every Devanagari word: Noto Sans Devanagari  (SIL Open Font License, OFL-NotoSansDevanagari.txt)
     notosansdevanagari_regular.ttf   notosansdevanagari_medium.ttf   notosansdevanagari_semibold.ttf   notosansdevanagari_bold.ttf
+Other Devanagari fonts the reader can pick (Me > Appearance > Hindi and Sanskrit font; ui/theme/HindiFonts.kt):
+    notoserifdevanagari, baloo2, eczar, teko                   <name>_variable.ttf
+    hind (regular/medium/semibold), mukta (regular/semibold), martel (regular/semibold/bold), kalam and amita
+    (regular/bold)                                              <name>_<weight>.ttf
+    tirodevanagarisanskrit, yatraone, rozhaone, jaini, modak    <name>_regular.ttf (one weight, used for every weight)
+    All SIL OFL 1.1 (OFL-<Name>.txt); none reserves its own name (Martel's licence reserves only "Merriweather").
+    Cut down with pyftsubset to Devanagari, Vedic Extensions, Devanagari Extended and basic Latin, keeping every
+    OpenType feature (conjuncts and matra positioning need them):
+    pyftsubset FONT.ttf --unicodes="U+0020-007E,U+00A0-00FF,U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200B-200D,U+2010-2027,U+20B9,U+25CC" \
+      --layout-features='*' --no-hinting --desubroutinize
+    Noto Serif Devanagari's width axis was pinned to 100 first, leaving only weight.
 
 File names are lower case with underscores; AppFonts.kt loads them. If a file is missing the system font is used
 instead, so the app still runs. Paper Mono and Noto Sans Devanagari do not have the dotted IAST letters (ṛ ṣ ṅ ṭ ḍ ṇ ṁ ḥ): Android draws those from

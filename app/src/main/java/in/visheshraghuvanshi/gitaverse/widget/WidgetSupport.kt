@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.widget
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.LocalHindiFont
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.compose.runtime.CompositionLocalProvider
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
@@ -34,9 +36,10 @@ data class WidgetLook(
     val dynamicColor: Boolean,
     val theme: AppTheme = AppTheme.GitaVerse,
     val font: AppFont = AppFont.Theme,
+    val hindiFont: HindiFont = HindiFont.NotoSans,
 )
 
-fun UserSettings.widgetLook() = WidgetLook(themeMode, widgetsDynamicColor, theme, font)
+fun UserSettings.widgetLook() = WidgetLook(themeMode, widgetsDynamicColor, theme, font, hindiFont)
 
 /**
  * Widget colours, as set in the app: the theme (light, dark, or follow the phone) and the widget's Material You
@@ -48,7 +51,7 @@ fun UserSettings.widgetLook() = WidgetLook(themeMode, widgetsDynamicColor, theme
 fun GitaWidgetTheme(look: WidgetLook, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val colors = remember(look) { widgetColors(context, look) }
-    CompositionLocalProvider(LocalUiFont provides look.theme.fontWith(look.font)) {
+    CompositionLocalProvider(LocalUiFont provides look.theme.fontWith(look.font), LocalHindiFont provides look.hindiFont) {
         GlanceTheme(colors = colors, content = content)
     }
 }

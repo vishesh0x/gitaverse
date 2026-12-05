@@ -1,5 +1,7 @@
 package `in`.visheshraghuvanshi.gitaverse.core.print
 
+import `in`.visheshraghuvanshi.gitaverse.ui.theme.face
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.compose.ui.graphics.toArgb
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.ThemeFont
@@ -34,8 +36,9 @@ object ChapterPrint {
         jobName: String,
         theme: AppTheme = AppTheme.GitaVerse,
         font: ThemeFont = theme.look.font,
+        hindi: HindiFont = HindiFont.NotoSans,
     ) {
-        val html = html(chapter, verses, languages, theme, font)
+        val html = html(chapter, verses, languages, theme, font, hindi)
         val webView = WebView(context)
         webView.settings.javaScriptEnabled = false
         webView.settings.blockNetworkLoads = true
@@ -61,6 +64,7 @@ object ChapterPrint {
         languages: Set<VerseLanguage>,
         theme: AppTheme = AppTheme.GitaVerse,
         font: ThemeFont = theme.look.font,
+        hindi: HindiFont = HindiFont.NotoSans,
     ): String = buildString {
         val scheme = staticScheme(theme, dark = false)
         fun css(c: androidx.compose.ui.graphics.Color) = "#%06X".format(c.toArgb() and 0xFFFFFF)
@@ -69,16 +73,22 @@ object ChapterPrint {
         val latinFaces = when {
             file == null -> ""
             font.variable -> "@font-face { font-family: Latin; font-weight: 100 900; src: url('fonts/${file}_variable.ttf'); }"
-            !font.bold -> "@font-face { font-family: Latin; src: url('fonts/${file}_regular.ttf'); }"
+            !font.bold -> "@font-face { font-family: Latin; font-weight: 100 900; src: url('fonts/${file}_regular.ttf'); }"
             else -> "@font-face { font-family: Latin; src: url('fonts/${file}_regular.ttf'); }\n" +
                 "@font-face { font-family: Latin; font-weight: bold; src: url('fonts/${file}_bold.ttf'); }"
+        }
+        val deva = hindi.face
+        val devaFaces = when {
+            deva.variable -> "@font-face { font-family: Deva; font-weight: 100 900; src: url('fonts/${deva.file}_variable.ttf'); }"
+            !deva.bold -> "@font-face { font-family: Deva; font-weight: 100 900; src: url('fonts/${deva.file}_regular.ttf'); }"
+            else -> "@font-face { font-family: Deva; src: url('fonts/${deva.file}_regular.ttf'); }\n" +
+                "@font-face { font-family: Deva; font-weight: bold; src: url('fonts/${deva.file}_bold.ttf'); }"
         }
         append(
             """
             <!doctype html><html><head><meta charset="utf-8">
             <style>
-              @font-face { font-family: Deva; src: url('fonts/notosansdevanagari_regular.ttf'); }
-              @font-face { font-family: Deva; font-weight: bold; src: url('fonts/notosansdevanagari_bold.ttf'); }
+              $devaFaces
               $latinFaces
               @page { margin: 18mm; }
               body { font-family: $latin; font-size: 11pt; line-height: 1.5; color: ${css(scheme.onSurface)}; }

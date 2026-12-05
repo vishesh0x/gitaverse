@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse
 
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import `in`.visheshraghuvanshi.gitaverse.data.repository.DataStoreUserRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
@@ -54,6 +55,13 @@ class ThemeStorageTest {
         repo.setTheme(AppTheme.Ink)
         assertEquals(AppFont.PlayfairDisplay, repo.settings.first().font)
         assertEquals(AppTheme.Ink, repo.settings.first().theme)
+    }
+
+    @Test fun theChosenHindiFontIsSaved() = runBlocking {
+        val repo = DataStoreUserRepository(store(), Json { ignoreUnknownKeys = true })
+        assertEquals(HindiFont.NotoSans, repo.settings.first().hindiFont)
+        repo.setHindiFont(HindiFont.TiroSanskrit)
+        assertEquals(HindiFont.TiroSanskrit, repo.settings.first().hindiFont)
     }
 
     @Test fun everyFontChoiceIsABundledFont() {

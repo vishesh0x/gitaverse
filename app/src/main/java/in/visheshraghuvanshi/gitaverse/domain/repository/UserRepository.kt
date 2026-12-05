@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.domain.repository
 
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingProgress
 import `in`.visheshraghuvanshi.gitaverse.domain.model.SavedVerse
@@ -31,6 +32,7 @@ interface UserRepository {
     suspend fun setTextScale(scale: Float)
     suspend fun setTheme(theme: AppTheme)
     suspend fun setFont(font: AppFont)
+    suspend fun setHindiFont(font: HindiFont)
     suspend fun setAmoled(enabled: Boolean)
     suspend fun setWordLanguage(language: WordLanguage)
     suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean)

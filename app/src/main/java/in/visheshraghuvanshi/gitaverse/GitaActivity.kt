@@ -149,7 +149,7 @@ class GitaActivity : ComponentActivity() {
                 }
 
                 CompositionLocalProvider(LocalAppLanguage provides appLanguage, LocalKeyShortcuts provides keyShortcuts) {
-                    GitaVerseTheme(mode = settings.themeMode, theme = settings.theme, amoled = settings.amoled, font = settings.font) {
+                    GitaVerseTheme(mode = settings.themeMode, theme = settings.theme, amoled = settings.amoled, font = settings.font, hindiFont = settings.hindiFont) {
                         AppRoot(onboardingDone = settings.onboardingDone, deepLink = deepLink)
                     }
                 }

@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.core.share
 
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import androidx.compose.ui.graphics.toArgb
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.ThemeFont
@@ -47,6 +48,7 @@ object VerseCardImage {
         languages: Set<VerseLanguage>,
         theme: AppTheme = AppTheme.GitaVerse,
         font: ThemeFont = theme.look.font,
+        hindi: HindiFont = HindiFont.NotoSans,
     ): Bitmap {
         val scheme = staticScheme(theme, dark = false)
         val background = scheme.surface.toArgb()
@@ -60,8 +62,8 @@ object VerseCardImage {
 
         val latin = AppFonts.typeface(context, devanagari = false, weight = FontWeight.Normal, font = font)
         val latinBold = AppFonts.typeface(context, devanagari = false, weight = FontWeight.Bold, font = font)
-        val deva = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Normal)
-        val devaBold = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Bold)
+        val deva = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Normal, hindi = hindi)
+        val devaBold = AppFonts.typeface(context, devanagari = true, weight = FontWeight.Bold, hindi = hindi)
 
         val margin = 72f
         val inner = WIDTH - margin * 2
@@ -121,10 +123,11 @@ object VerseCardImage {
         languages: Set<VerseLanguage>,
         theme: AppTheme = AppTheme.GitaVerse,
         font: ThemeFont = theme.look.font,
+        hindi: HindiFont = HindiFont.NotoSans,
     ): Boolean {
         val uri = try {
             withContext(Dispatchers.IO) {
-                save(context, render(context, verse, languages, theme, font), "verse_${verse.id.chapter}_${verse.id.verse}.png")
+                save(context, render(context, verse, languages, theme, font, hindi), "verse_${verse.id.chapter}_${verse.id.verse}.png")
             }
         } catch (e: CancellationException) {
             throw e

@@ -521,8 +521,10 @@
     <string name="icon_feather">Peacock feather</string>
     <string name="icon_monogram">Monogram</string>
     <string name="me_font">Font</string>
-    <string name="me_font_help">For English and roman text. Hindi and Sanskrit keep Noto Sans Devanagari</string>
+    <string name="me_font_help">For English and roman text</string>
     <string name="font_theme">Theme\'s own</string>
     <string name="font_popular">Popular</string>
     <string name="font_creative">Creative</string>
+    <string name="me_hindi_font">Hindi and Sanskrit font</string>
+    <string name="me_hindi_font_help">For every Devanagari word: verses, Hindi translations and a Hindi interface</string>
 </resources>

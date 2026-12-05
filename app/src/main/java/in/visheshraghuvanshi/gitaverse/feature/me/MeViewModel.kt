@@ -8,6 +8,7 @@ import `in`.visheshraghuvanshi.gitaverse.core.util.UiState
 import `in`.visheshraghuvanshi.gitaverse.core.util.launchSafely
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Chapter
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.WordLanguage
@@ -73,6 +74,7 @@ class MeViewModel(
     fun setThemeMode(mode: ThemeMode) { launchSafely { user.setThemeMode(mode) } }
     fun setTheme(theme: AppTheme) { launchSafely { user.setTheme(theme) } }
     fun setFont(font: AppFont) { launchSafely { user.setFont(font) } }
+    fun setHindiFont(font: HindiFont) { launchSafely { user.setHindiFont(font) } }
     fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { launchSafely { user.setVerseOfTheDayFeaturedOnly(enabled) } }
     fun setAmoled(enabled: Boolean) { launchSafely { user.setAmoled(enabled) } }
     fun setWordLanguage(language: WordLanguage) { launchSafely { user.setWordLanguage(language) } }

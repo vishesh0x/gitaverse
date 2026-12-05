@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.testing
 
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppTheme
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.DayVerse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingProgress
 import `in`.visheshraghuvanshi.gitaverse.domain.model.SavedVerse
@@ -55,6 +56,7 @@ class FakeUserRepository(initial: UserSettings = UserSettings()) : UserRepositor
     override suspend fun setTextScale(scale: Float) = state.update { it.copy(textScale = scale) }
     override suspend fun setTheme(theme: AppTheme) = state.update { it.copy(theme = theme) }
     override suspend fun setFont(font: AppFont) = state.update { it.copy(font = font) }
+    override suspend fun setHindiFont(font: HindiFont) = state.update { it.copy(hindiFont = font) }
     override suspend fun setAmoled(enabled: Boolean) = state.update { it.copy(amoled = enabled) }
     override suspend fun setWordLanguage(language: WordLanguage) = state.update { it.copy(wordLanguage = language) }
     override suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) = state.update { it.copy(verseOfTheDayFeaturedOnly = enabled) }

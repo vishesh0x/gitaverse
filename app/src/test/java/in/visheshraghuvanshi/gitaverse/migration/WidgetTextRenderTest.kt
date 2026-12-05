@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse.migration
 
+import `in`.visheshraghuvanshi.gitaverse.domain.model.HindiFont
 import android.graphics.Typeface
 import android.text.Layout
 import androidx.compose.ui.text.font.FontWeight
@@ -42,6 +43,14 @@ class WidgetTextRenderTest {
     @Test fun everyThemesFontLoads() {
         ThemeFont.entries.filter { it.file != null }.forEach { font ->
             assertNotSame(font.name, font.fallbackTypeface, AppFonts.typeface(context, devanagari = false, weight = FontWeight.SemiBold, font = font))
+        }
+    }
+
+    @Test fun everyDevanagariFontLoads() {
+        HindiFont.entries.forEach { hindi ->
+            listOf(FontWeight.Normal, FontWeight.SemiBold).forEach { weight ->
+                assertNotSame(hindi.name, android.graphics.Typeface.SANS_SERIF, AppFonts.typeface(context, devanagari = true, weight = weight, hindi = hindi))
+            }
         }
     }
 

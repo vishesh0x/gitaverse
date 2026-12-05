@@ -323,6 +323,118 @@
           "licence": "SIL Open Font License 1.1",
           "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
           "url": "https://fonts.google.com/specimen/Jersey+10"
+        },
+        {
+          "name": "Noto Serif Devanagari",
+          "author": "The Noto Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Noto+Serif+Devanagari"
+        },
+        {
+          "name": "Hind",
+          "author": "Indian Type Foundry (Manushi Parikh)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Hind"
+        },
+        {
+          "name": "Mukta",
+          "author": "Ek Type (Girish Dalvi)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Mukta"
+        },
+        {
+          "name": "Tiro Devanagari Sanskrit",
+          "author": "Tiro Typeworks (John Hudson, Fiona Ross)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Tiro+Devanagari+Sanskrit"
+        },
+        {
+          "name": "Martel",
+          "author": "Dan Reynolds",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Martel"
+        },
+        {
+          "name": "Baloo 2",
+          "author": "Ek Type",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Baloo+2"
+        },
+        {
+          "name": "Kalam",
+          "author": "Indian Type Foundry",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Kalam"
+        },
+        {
+          "name": "Amita",
+          "author": "Eduardo Rodríguez Tunni",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Amita"
+        },
+        {
+          "name": "Yatra One",
+          "author": "Catherine Leigh Schmidt",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Yatra+One"
+        },
+        {
+          "name": "Rozha One",
+          "author": "Indian Type Foundry",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Rozha+One"
+        },
+        {
+          "name": "Eczar",
+          "author": "Rosetta (Vaibhav Singh)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Eczar"
+        },
+        {
+          "name": "Teko",
+          "author": "Indian Type Foundry",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Teko"
+        },
+        {
+          "name": "Jaini",
+          "author": "Ek Type (Girish Dalvi, Maithili Shingre)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Jaini"
+        },
+        {
+          "name": "Modak",
+          "author": "Ek Type",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Modak"
         }
       ]
     },

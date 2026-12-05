@@ -47,6 +47,29 @@ enum class AppFont(val display: String, val creative: Boolean = false) {
     Jersey10("Jersey 10", creative = true),
 }
 
+/**
+ * The font for Hindi, Sanskrit and every Devanagari word. Noto Sans Devanagari is the default; the rest are popular
+ * open-licence Devanagari fonts bundled with the app, the [creative] ones with more personality. Stored by name, so
+ * keep the names. [display] is the font's own name.
+ */
+enum class HindiFont(val display: String, val creative: Boolean = false) {
+    NotoSans("Noto Sans"),
+    NotoSerif("Noto Serif"),
+    Hind("Hind"),
+    Mukta("Mukta"),
+    TiroSanskrit("Tiro Sanskrit"),
+    Martel("Martel"),
+    Baloo("Baloo 2"),
+    Kalam("Kalam", creative = true),
+    Amita("Amita", creative = true),
+    Yatra("Yatra One", creative = true),
+    Rozha("Rozha One", creative = true),
+    Eczar("Eczar", creative = true),
+    Teko("Teko", creative = true),
+    Jaini("Jaini", creative = true),
+    Modak("Modak", creative = true),
+}
+
 /** Preferences shared by every screen. */
 data class UserSettings(
     val name: String = "",
@@ -55,6 +78,8 @@ data class UserSettings(
     val theme: AppTheme = AppTheme.GitaVerse,
     /** Overrides the theme's font when not [AppFont.Theme]. */
     val font: AppFont = AppFont.Theme,
+    /** The font for Devanagari (Hindi and Sanskrit) text, in every theme. */
+    val hindiFont: HindiFont = HindiFont.NotoSans,
     /** Pure black backgrounds in the dark theme (saves power on OLED screens). Has no effect in the light theme. */
     val amoled: Boolean = false,
     /** Language of word-by-word and glossary meanings. */

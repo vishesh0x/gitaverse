@@ -1,5 +1,6 @@
 package `in`.visheshraghuvanshi.gitaverse
 
+import androidx.compose.ui.text.font.FontFamily
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.ScriptRun
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.scriptRuns
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.withScriptFonts
@@ -10,13 +11,13 @@ import org.junit.Test
 /** One string, two scripts: Devanagari gets its own font, the rest keeps the Text's font (Paper Mono). */
 class ScriptFontsTest {
     @Test fun plainEnglishHasNoSpans() {
-        val text = "Read & reflect".withScriptFonts()
+        val text = "Read & reflect".withScriptFonts(FontFamily.SansSerif)
         assertEquals("Read & reflect", text.text)
         assertTrue(text.spanStyles.isEmpty())
     }
 
     @Test fun pureDevanagariIsOneSpan() {
-        val text = "कर्मण्येवाधिकारस्ते".withScriptFonts()
+        val text = "कर्मण्येवाधिकारस्ते".withScriptFonts(FontFamily.SansSerif)
         assertEquals(1, text.spanStyles.size)
         assertEquals(0, text.spanStyles[0].start)
         assertEquals(text.length, text.spanStyles[0].end)
@@ -24,7 +25,7 @@ class ScriptFontsTest {
 
     @Test fun mixedTextKeepsEveryCharacterAndOnlyTheDevanagariRunIsStyled() {
         val source = "गीता · Read & reflect"
-        val text = source.withScriptFonts()
+        val text = source.withScriptFonts(FontFamily.SansSerif)
         assertEquals(source, text.text)
         assertEquals(1, text.spanStyles.size)
         val covered = text.text.substring(text.spanStyles[0].start, text.spanStyles[0].end)
@@ -33,7 +34,7 @@ class ScriptFontsTest {
     }
 
     @Test fun anEnglishWordBetweenDevanagariWordsIsLeftOut() {
-        val text = "नमस्ते,\nVishesh".withScriptFonts()
+        val text = "नमस्ते,\nVishesh".withScriptFonts(FontFamily.SansSerif)
         val covered = text.text.substring(text.spanStyles[0].start, text.spanStyles[0].end)
         assertTrue(covered.startsWith("नमस्ते"))
         assertTrue("Vishesh" !in covered)
