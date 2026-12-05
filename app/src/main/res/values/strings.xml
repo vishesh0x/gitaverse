@@ -188,7 +188,7 @@
     <string name="me_me">Me</string>
     <string name="me_gitaverse_version">GitaVerse · Version %1$s\n॥ ॐ श्री कृष्णार्पणमस्तु ॥</string>
     <string name="me_the_backup_could_not_be_2">The backup could not be restored</string>
-    <string name="me_restored_saved_verses_and_notes">Restored %1$d saved verses and %2$d notes</string>
+    <string name="me_restored_saved_verses_and_notes">Restored. Saved verses added: %1$d, notes: %2$d</string>
 
     <!-- Welcome tour -->
     <string name="onboarding_languages">Languages</string>
