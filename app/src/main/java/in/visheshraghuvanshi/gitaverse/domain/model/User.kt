@@ -11,12 +11,16 @@ enum class WordLanguage { English, Hindi, Both }
  */
 enum class ColorPalette { GitaVerse, MaterialYou, Ocean, Forest, Lotus, Graphite }
 
+/** Typeface for English, transliteration and the interface. Devanagari is always Noto Sans Devanagari. */
+enum class AppFont { PaperMono, Sans, Serif }
+
 /** Preferences shared by every screen. */
 data class UserSettings(
     val name: String = "",
     val languages: Set<VerseLanguage> = VerseLanguage.entries.toSet(),
     val themeMode: ThemeMode = ThemeMode.System,
     val palette: ColorPalette = ColorPalette.GitaVerse,
+    val font: AppFont = AppFont.PaperMono,
     /** Pure black backgrounds in the dark theme (saves power on OLED screens). Has no effect in the light theme. */
     val amoled: Boolean = false,
     /** Language of word-by-word and glossary meanings. */

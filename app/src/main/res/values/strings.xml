@@ -149,7 +149,12 @@
     <string name="me_other">Other…</string>
     <string name="me_theme">Theme</string>
     <string name="me_colours">Colours</string>
-    <string name="me_use_the_gitaverse_palette_or">Use the GitaVerse palette, or match your wallpaper with Material You</string>
+    <string name="me_use_the_gitaverse_palette_or">Pick a palette, or match your wallpaper with Material You</string>
+    <string name="me_font">Font</string>
+    <string name="me_font_help">For English, transliteration and the app\'s own text</string>
+    <string name="font_paper_mono" translatable="false">Paper Mono</string>
+    <string name="font_sans">Sans</string>
+    <string name="font_serif">Serif</string>
     <string name="me_widgets_use_material_you_colours">Widget uses Material You colours</string>
     <string name="me_widget_colours_follow_your_wallpaper">The widget\'s colours follow your wallpaper</string>
     <string name="me_widgets_use_the_gitaverse_palette">The widget uses the GitaVerse palette</string>

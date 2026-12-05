@@ -129,7 +129,11 @@
     <string name="me_other">अन्य…</string>
     <string name="me_theme">थीम</string>
     <string name="me_colours">रंग</string>
-    <string name="me_use_the_gitaverse_palette_or">GitaVerse के रंग चुनें, या Material You से अपने वॉलपेपर से मिलाएँ</string>
+    <string name="me_use_the_gitaverse_palette_or">कोई रंग-योजना चुनें, या Material You से अपने वॉलपेपर से मिलाएँ</string>
+    <string name="me_font">फ़ॉन्ट</string>
+    <string name="me_font_help">अंग्रेज़ी, लिप्यंतरण और ऐप के अपने शब्दों के लिए</string>
+    <string name="font_sans">सैन्स</string>
+    <string name="font_serif">सेरिफ़</string>
     <string name="me_widgets_use_material_you_colours">विजेट Material You के रंग इस्तेमाल करता है</string>
     <string name="me_widget_colours_follow_your_wallpaper">विजेट के रंग आपके वॉलपेपर के अनुसार रहते हैं</string>
     <string name="me_widgets_use_the_gitaverse_palette">विजेट GitaVerse के रंग इस्तेमाल करता है</string>

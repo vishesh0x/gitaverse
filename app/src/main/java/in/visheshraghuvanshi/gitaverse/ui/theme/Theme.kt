@@ -12,6 +12,8 @@ import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -74,17 +76,20 @@ fun GitaVerseTheme(
     mode: ThemeMode = ThemeMode.System,
     palette: ColorPalette = ColorPalette.GitaVerse,
     amoled: Boolean = false,
+    font: AppFont = AppFont.PaperMono,
     content: @Composable () -> Unit,
 ) {
     val hindiInterface = LocalConfiguration.current.locales[0].language == "hi"
     val target = colorSchemeFor(palette, isDarkTheme(mode), amoled)
-    MaterialExpressiveTheme(
-        colorScheme = target.animated(),
-        motionScheme = MotionScheme.expressive(),
-        shapes = GitaShapes,
-        typography = if (hindiInterface) GitaTypographyHindi else GitaTypography,
-        content = content,
-    )
+    CompositionLocalProvider(LocalUiFont provides font) {
+        MaterialExpressiveTheme(
+            colorScheme = target.animated(),
+            motionScheme = MotionScheme.expressive(),
+            shapes = GitaShapes,
+            typography = gitaTypography(font, hindiInterface),
+            content = content,
+        )
+    }
 }
 
 /** A copy of this scheme whose colours glide to their new values whenever the scheme changes. */

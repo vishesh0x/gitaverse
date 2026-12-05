@@ -164,7 +164,7 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
         )
     }
     val appearance: @Composable () -> Unit = {
-        AppearanceSection(settings, dark, viewModel::setThemeMode, viewModel::setPalette, viewModel::setAmoled, viewModel::setTextScale, viewModel::setWidgetsDynamicColor)
+        AppearanceSection(settings, dark, viewModel::setThemeMode, viewModel::setPalette, viewModel::setFont, viewModel::setAmoled, viewModel::setTextScale, viewModel::setWidgetsDynamicColor)
     }
     val languages: @Composable () -> Unit = {
         LanguagesSection(
