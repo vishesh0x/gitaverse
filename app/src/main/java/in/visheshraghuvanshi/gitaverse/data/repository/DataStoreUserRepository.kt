@@ -74,6 +74,7 @@ class DataStoreUserRepository(
     @Serializable
     private data class LogDto(
         val versesRead: Map<Int, Int> = emptyMap(),
+        val readVerses: Map<Int, List<Int>> = emptyMap(),
         val lastRead: String? = null,
         val streakDays: Int = 0,
         val lastActiveDay: Long? = null,
@@ -308,6 +309,7 @@ class DataStoreUserRepository(
             LogDto.serializer(),
             LogDto(
                 versesRead = log.versesRead,
+                readVerses = log.readVerses.mapValues { it.value.sorted() },
                 lastRead = log.lastRead?.toString(),
                 streakDays = log.streakDays,
                 lastActiveDay = log.lastActiveDay,
@@ -335,6 +337,7 @@ class DataStoreUserRepository(
             runCatching { json.decodeFromString(LogDto.serializer(), raw) }.getOrNull()?.let { d ->
                 ReadingLog(
                     versesRead = d.versesRead,
+                    readVerses = d.readVerses.mapValues { it.value.toSet() },
                     lastRead = d.lastRead?.let(VerseId::parse),
                     streakDays = d.streakDays,
                     lastActiveDay = d.lastActiveDay,

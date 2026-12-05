@@ -7,20 +7,22 @@ import kotlin.math.max
 
 /**
  * Records that a verse was read on [today] (an epoch day).
- *  - the chapter's read count only ever grows to the furthest verse reached
+ *  - the chapter's read count is the number of different verses read in it, so jumping straight to verse 66
+ *    (verse of the day, a search result) counts one verse, not 66
  *  - the verse becomes the "continue here" position
  *  - the streak grows by one on the first read of a new consecutive day, and restarts after a gap
  *  - today's verse set counts each verse once, however often it is reopened
  */
 fun ReadingLog.recordRead(id: VerseId, today: Long): ReadingLog {
-    val furthest = max(versesRead[id.chapter] ?: 0, id.verse)
+    val read = (readVerses[id.chapter] ?: (1..(versesRead[id.chapter] ?: 0)).toSet()) + id.verse
     val streak = when {
         lastActiveDay == today -> max(streakDays, 1)
         lastActiveDay == today - 1 -> streakDays + 1
         else -> 1
     }
     return copy(
-        versesRead = versesRead + (id.chapter to furthest),
+        versesRead = versesRead + (id.chapter to read.size),
+        readVerses = readVerses + (id.chapter to read),
         lastRead = id,
         streakDays = streak,
         lastActiveDay = today,

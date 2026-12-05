@@ -68,7 +68,13 @@ data class ContinueReading(
  * so an old streak expires by itself without anything having to run at midnight.
  */
 data class ReadingLog(
+    /** How many verses of each chapter have been read (the size of that chapter's [readVerses]). */
     val versesRead: Map<Int, Int> = emptyMap(),
+    /**
+     * Which verse numbers of each chapter have been read. Missing for a chapter recorded before 2.2.2, which kept
+     * only a count: that count is then taken to mean verses 1 to n.
+     */
+    val readVerses: Map<Int, Set<Int>> = emptyMap(),
     val lastRead: VerseId? = null,
     val streakDays: Int = 0,
     /** Epoch day of the last verse read. */

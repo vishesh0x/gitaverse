@@ -14,13 +14,18 @@ class ReadingTrackerTest {
         val log = ReadingLog().recordRead(VerseId(2, 47), day)
         assertEquals(1, log.streakDays)
         assertEquals(VerseId(2, 47), log.lastRead)
-        assertEquals(47, log.versesRead[2])
+        assertEquals(1, log.versesRead[2]) // jumping to 2.47 reads one verse, not 47
     }
 
-    @Test fun readCountOnlyGrowsToFurthestVerse() {
-        val log = ReadingLog().recordRead(VerseId(3, 21), day).recordRead(VerseId(3, 5), day)
-        assertEquals(21, log.versesRead[3])
-        assertEquals(VerseId(3, 5), log.lastRead) // but "continue" follows the latest verse
+    @Test fun readCountIsDistinctVersesRead() {
+        val log = ReadingLog().recordRead(VerseId(3, 21), day).recordRead(VerseId(3, 5), day).recordRead(VerseId(3, 21), day)
+        assertEquals(2, log.versesRead[3])
+        assertEquals(VerseId(3, 21), log.lastRead) // "continue" follows the latest verse
+    }
+
+    @Test fun countFromBeforeVerseSetsMeansVersesOneToN() {
+        val log = ReadingLog(versesRead = mapOf(3 to 10)).recordRead(VerseId(3, 5), day).recordRead(VerseId(3, 30), day)
+        assertEquals(11, log.versesRead[3])
     }
 
     @Test fun sameDayDoesNotGrowStreakAndCountsVersesOnce() {
