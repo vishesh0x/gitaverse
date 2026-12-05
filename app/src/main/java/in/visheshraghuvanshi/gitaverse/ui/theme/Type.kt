@@ -18,9 +18,10 @@ val DevanagariFont: FontFamily get() = AppFonts.devanagari
  * The Latin typeface of each theme. [file] is its name in `assets/fonts` (null: the phone's own sans, nothing
  * bundled). [grow] sizes it against Paper Mono, which is about 20% wider than a normal face, so each font reads at
  * the same size; [css] is the generic family it falls back to. [variable]: one file with every weight
- * (`<file>_variable.ttf`) instead of one file per weight (`<file>_regular.ttf`, `_bold.ttf`...).
+ * (`<file>_variable.ttf`) instead of one file per weight (`<file>_regular.ttf`, `_bold.ttf`...). [bold]: a static
+ * font has a bold file; display faces that come in one weight only have `_regular.ttf`.
  */
-enum class ThemeFont(val file: String?, val grow: Float, val css: String, val variable: Boolean = true) {
+enum class ThemeFont(val file: String?, val grow: Float, val css: String, val variable: Boolean = true, val bold: Boolean = true) {
     PaperMono("papermono", 1f, "monospace", variable = false),
     Sans(null, 1.07f, "sans-serif"),
     Fredoka("fredoka", 1.06f, "sans-serif"),
@@ -43,7 +44,18 @@ enum class ThemeFont(val file: String?, val grow: Float, val css: String, val va
     PlayfairDisplay("playfairdisplay", 1.07f, "serif"),
     Lora("lora", 1.05f, "serif"),
     RobotoSlab("robotoslab", 1.03f, "serif"),
-    JetBrainsMono("jetbrainsmono", 1f, "monospace");
+    JetBrainsMono("jetbrainsmono", 1f, "monospace"),
+    BricolageGrotesque("bricolagegrotesque", 1.07f, "sans-serif"),
+    Syne("syne", 1.07f, "sans-serif"),
+    Unbounded("unbounded", 1f, "sans-serif"),
+    Fraunces("fraunces", 1.03f, "serif"),
+    InstrumentSerif("instrumentserif", 1.18f, "serif", variable = false, bold = false),
+    Gloock("gloock", 1.04f, "serif", variable = false, bold = false),
+    Shrikhand("shrikhand", 1f, "sans-serif", variable = false, bold = false),
+    BagelFatOne("bagelfatone", 1.04f, "sans-serif", variable = false, bold = false),
+    Caveat("caveat", 1.25f, "cursive"),
+    PixelifySans("pixelifysans", 1.02f, "monospace"),
+    Jersey10("jersey10", 1.2f, "sans-serif", variable = false, bold = false);
 
     /** The system face used when the file is missing, and for the phone's own sans. */
     val fallback: FontFamily

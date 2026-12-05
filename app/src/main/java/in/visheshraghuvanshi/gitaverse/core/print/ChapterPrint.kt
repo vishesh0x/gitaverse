@@ -69,6 +69,7 @@ object ChapterPrint {
         val latinFaces = when {
             file == null -> ""
             font.variable -> "@font-face { font-family: Latin; font-weight: 100 900; src: url('fonts/${file}_variable.ttf'); }"
+            !font.bold -> "@font-face { font-family: Latin; src: url('fonts/${file}_regular.ttf'); }"
             else -> "@font-face { font-family: Latin; src: url('fonts/${file}_regular.ttf'); }\n" +
                 "@font-face { font-family: Latin; font-weight: bold; src: url('fonts/${file}_bold.ttf'); }"
         }

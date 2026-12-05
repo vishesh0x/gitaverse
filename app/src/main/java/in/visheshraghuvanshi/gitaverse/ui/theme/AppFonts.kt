@@ -86,7 +86,10 @@ object AppFonts {
                 variable in present ->
                     Typeface.Builder(assets, "$FOLDER/$variable").setFontVariationSettings("'wght' ${weight.weight}").build()
                 "${base}_$suffix.ttf" in present -> Typeface.createFromAsset(assets, "$FOLDER/${base}_$suffix.ttf")
-                else -> null
+                // Not every static font has every weight (some display faces have one): take the nearest there is.
+                else -> ALL_WEIGHTS.filter { "${base}_${it.second}.ttf" in present }
+                    .minByOrNull { abs(it.first.weight - weight.weight) }
+                    ?.let { Typeface.createFromAsset(assets, "$FOLDER/${base}_${it.second}.ttf") }
             }
         }.getOrNull()
     }

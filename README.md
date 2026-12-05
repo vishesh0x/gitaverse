@@ -56,7 +56,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
   - **Sticker**: coral, cream and pastels; bold ink outlines with hard shadows and chunky Space Grotesk.
   - **Palm Leaf**: an old manuscript, ink on parchment with kumkum red and turmeric gold; EB Garamond, square corners.
   - **Ink**: black ink on rice paper with a vermilion seal for every action; geometric Jost, square and quiet.
-- Font: keep the theme's own, or pick one of 14 popular web fonts (Roboto, Open Sans, Inter, Poppins, Montserrat, Lato, Nunito, Raleway, Rubik, Oswald, Playfair Display, Lora, Roboto Slab, JetBrains Mono) for English and roman text in any theme. Widgets, shared verse pictures and printed chapters use it too.
+- Font: keep the theme's own, or pick one of 14 popular web fonts (Roboto, Open Sans, Inter, Poppins, Montserrat, Lato, Nunito, Raleway, Rubik, Oswald, Playfair Display, Lora, Roboto Slab, JetBrains Mono) or 11 creative display faces (Bricolage Grotesque, Syne, Unbounded, Fraunces, Instrument Serif, Gloock, Shrikhand, Bagel Fat One, Caveat, Pixelify Sans, Jersey 10) for English and roman text in any theme. Widgets, shared verse pictures and printed chapters use it too.
 - App icon: seven launcher icons designed for GitaVerse: Classic, Om, Lotus (on teal), Diya (on indigo), Chakra (gold on indigo), Peacock feather and the गी Monogram, each with a themed-icon (monochrome) layer for Android 13+.
 - Light, dark or follow the system in every theme, with an optional pure-black AMOLED mode.
 - Floating navigation pill (swipe it to change tab), or a full-width docked bar in the Timetable, Honey, Palm Leaf and Ink themes.
@@ -91,7 +91,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 |---|---|---|
 | Sanskrit verses, transliteration, Hindi and English translations | Gita app by the Ved Vyas Foundation, [github.com/gita/gita](https://github.com/gita/gita) | Unlicense (public domain) |
 | Word-by-word meanings, glossary, chapter overviews, verse takeaways and reflections | Written with **Claude** (Anthropic), an AI assistant | AI-generated, may contain mistakes |
-| Fonts: Paper Mono, Noto Sans Devanagari, Fredoka, Barlow, Space Grotesk, EB Garamond, Jost, Roboto, Open Sans, Inter, Poppins, Montserrat, Lato, Nunito, Raleway, Rubik, Oswald, Playfair Display, Lora, JetBrains Mono | Their authors | SIL Open Font License 1.1 (texts in `app/src/main/assets/fonts/`) |
+| Fonts: Paper Mono, Noto Sans Devanagari, Fredoka, Barlow, Space Grotesk, EB Garamond, Jost, Roboto, Open Sans, Inter, Poppins, Montserrat, Lato, Nunito, Raleway, Rubik, Oswald, Playfair Display, Lora, JetBrains Mono, Bricolage Grotesque, Syne, Unbounded, Fraunces, Instrument Serif, Gloock, Shrikhand, Bagel Fat One, Caveat, Pixelify Sans, Jersey 10 | Their authors | SIL Open Font License 1.1 (texts in `app/src/main/assets/fonts/`) |
 | Font: Roboto Slab | Christian Robertson (Google) | Apache License 2.0 (`app/src/main/assets/fonts/LICENSE-RobotoSlab.txt`) |
 
 Please check the word meanings against a trusted teacher or edition before relying on them for serious study.

@@ -32,19 +32,27 @@ import `in`.visheshraghuvanshi.gitaverse.ui.theme.family
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.fontWith
 
 /**
- * The font for English and roman text: the [theme]'s own, or one of the bundled web fonts. Three to a row, each
- * tile written in its own font, so the tile is the preview.
+ * The font for English and roman text: the [theme]'s own, or one of the bundled web fonts, popular ones first and
+ * then creative display faces. Three to a row, each tile written in its own font, so the tile is the preview.
  */
 @Composable
 fun FontPicker(selected: AppFont, theme: AppTheme, onSelect: (AppFont) -> Unit, modifier: Modifier = Modifier) {
+    val (creative, popular) = AppFont.entries.partition { it.creative }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        AppFont.entries.chunked(3).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { font ->
-                    FontTile(font, theme, font == selected, { onSelect(font) }, Modifier.weight(1f))
-                }
-                repeat(3 - row.size) { Box(Modifier.weight(1f)) }
+        FontGroup(stringResource(R.string.font_popular), popular, selected, theme, onSelect)
+        FontGroup(stringResource(R.string.font_creative), creative, selected, theme, onSelect, Modifier.padding(top = 8.dp))
+    }
+}
+
+@Composable
+private fun FontGroup(title: String, fonts: List<AppFont>, selected: AppFont, theme: AppTheme, onSelect: (AppFont) -> Unit, modifier: Modifier = Modifier) {
+    Text(title, modifier, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    fonts.chunked(3).forEach { row ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            row.forEach { font ->
+                FontTile(font, theme, font == selected, { onSelect(font) }, Modifier.weight(1f))
             }
+            repeat(3 - row.size) { Box(Modifier.weight(1f)) }
         }
     }
 }

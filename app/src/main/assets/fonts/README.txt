@@ -13,11 +13,21 @@ English and roman script (UI, English, transliteration), one face per theme (ui/
 Popular web fonts the reader can pick in place of the theme's (Me > Appearance > Font; ThemeFont and AppFont):
     roboto, opensans, inter, montserrat, nunito, raleway, rubik, oswald, playfairdisplay, lora, robotoslab,
     jetbrainsmono   <name>_variable.ttf
-    poppins, lato   <name>_regular/medium/semibold/bold.ttf
+    poppins         <name>_regular/medium/semibold/bold.ttf
+    lato            <name>_regular/bold.ttf
+Creative display faces (AppFont.creative):
+    bricolagegrotesque, syne, unbounded, fraunces, caveat, pixelifysans   <name>_variable.ttf
+    instrumentserif, gloock, shrikhand, bagelfatone, jersey10              <name>_regular.ttf (one weight only)
     Licences: OFL-<Name>.txt; Roboto Slab is Apache 2.0 (LICENSE-RobotoSlab.txt).
     Roboto, Open Sans and Inter have width or optical-size axes as well; those were pinned to their defaults
     (fontTools.varLib.instancer) so only the weight axis is left, before the subsetting below.
-All but Roboto Slab are under the SIL Open Font License. The Google Fonts files were cut down to Latin, Latin-1, Latin Extended-A
+    Bricolage Grotesque and Fraunces also had their extra axes (opsz, wdth, SOFT, WONK) pinned to the defaults.
+All but Roboto Slab are under the SIL Open Font License.
+
+Reserved Font Names: Lato, Lora, Playfair Display and Raleway reserve their names, and the OFL does not allow a
+modified copy (a subset counts) to carry a reserved name. Those four are therefore the unmodified Google Fonts
+files, not subset; only Lato's Regular and Bold are shipped, to keep the size down. Check OFL-<Name>.txt for a
+"with Reserved Font Name" line before subsetting any new font. The other Google Fonts files were cut down to Latin, Latin-1, Latin Extended-A
 and Latin Extended Additional (which has the dotted IAST letters) with fontTools' pyftsubset, without hinting, to
 keep the app small:
     pyftsubset FONT.ttf --unicodes="U+0020-007E,U+00A0-00FF,U+0100-017F,U+1E00-1EFF,U+2010-2027,U+2030-2044,U+20B9,U+2122,U+2190-2193,U+2212" \

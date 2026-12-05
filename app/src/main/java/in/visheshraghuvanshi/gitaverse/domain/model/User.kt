@@ -14,10 +14,11 @@ enum class AppTheme { GitaVerse, MaterialYou, Festival, Timetable, Honey, Sticke
 
 /**
  * The font for the app's English and roman text, if the reader wants one other than their theme's. [Theme] keeps
- * the theme's own; the rest are popular open-licence web fonts bundled with the app (see assets/fonts/README.txt).
- * Stored by name, so keep the names. [display] is the font's own name, the same in every language.
+ * the theme's own; the rest are popular open-licence web fonts bundled with the app (see assets/fonts/README.txt),
+ * the [creative] ones display faces with more personality. Stored by name, so keep the names. [display] is the
+ * font's own name, the same in every language.
  */
-enum class AppFont(val display: String) {
+enum class AppFont(val display: String, val creative: Boolean = false) {
     Theme(""),
     Roboto("Roboto"),
     OpenSans("Open Sans"),
@@ -33,6 +34,17 @@ enum class AppFont(val display: String) {
     Lora("Lora"),
     RobotoSlab("Roboto Slab"),
     JetBrainsMono("JetBrains Mono"),
+    BricolageGrotesque("Bricolage Grotesque", creative = true),
+    Syne("Syne", creative = true),
+    Unbounded("Unbounded", creative = true),
+    Fraunces("Fraunces", creative = true),
+    InstrumentSerif("Instrument Serif", creative = true),
+    Gloock("Gloock", creative = true),
+    Shrikhand("Shrikhand", creative = true),
+    BagelFatOne("Bagel Fat One", creative = true),
+    Caveat("Caveat", creative = true),
+    PixelifySans("Pixelify Sans", creative = true),
+    Jersey10("Jersey 10", creative = true),
 }
 
 /** Preferences shared by every screen. */

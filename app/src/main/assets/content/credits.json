@@ -235,6 +235,94 @@
           "licence": "SIL Open Font License 1.1",
           "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
           "url": "https://fonts.google.com/specimen/JetBrains+Mono"
+        },
+        {
+          "name": "Bricolage Grotesque",
+          "author": "Mathieu Triay",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+        },
+        {
+          "name": "Syne",
+          "author": "Bonjour Monde",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Syne"
+        },
+        {
+          "name": "Unbounded",
+          "author": "The Unbounded Project Authors",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Unbounded"
+        },
+        {
+          "name": "Fraunces",
+          "author": "Undercase Type (Phaedra Charles, Flavia Zimbardi)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Fraunces"
+        },
+        {
+          "name": "Instrument Serif",
+          "author": "Instrument (Rodrigo Fuenzalida, Jordan Egstad)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Instrument+Serif"
+        },
+        {
+          "name": "Gloock",
+          "author": "Duarte Pinto",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Gloock"
+        },
+        {
+          "name": "Shrikhand",
+          "author": "Jonny Pinhorn",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Shrikhand"
+        },
+        {
+          "name": "Bagel Fat One",
+          "author": "The Bagel Fat Project Authors (JAMO)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Bagel+Fat+One"
+        },
+        {
+          "name": "Caveat",
+          "author": "Impallari Type",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Caveat"
+        },
+        {
+          "name": "Pixelify Sans",
+          "author": "Stefie Justprince",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Pixelify+Sans"
+        },
+        {
+          "name": "Jersey 10",
+          "author": "Sarah Cadigan-Fried (Soft Type)",
+          "source": "Google Fonts",
+          "licence": "SIL Open Font License 1.1",
+          "licenceHi": "SIL ओपन फ़ॉन्ट लाइसेंस 1.1",
+          "url": "https://fonts.google.com/specimen/Jersey+10"
         }
       ]
     },

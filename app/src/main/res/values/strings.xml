@@ -523,4 +523,6 @@
     <string name="me_font">Font</string>
     <string name="me_font_help">For English and roman text. Hindi and Sanskrit keep Noto Sans Devanagari</string>
     <string name="font_theme">Theme\'s own</string>
+    <string name="font_popular">Popular</string>
+    <string name="font_creative">Creative</string>
 </resources>
