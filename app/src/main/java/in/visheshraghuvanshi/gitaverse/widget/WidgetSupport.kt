@@ -14,7 +14,7 @@ import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.color.ColorProviders
 import androidx.glance.material3.ColorProviders
 import `in`.visheshraghuvanshi.gitaverse.GitaVerseApp
-import `in`.visheshraghuvanshi.gitaverse.MainActivity
+import `in`.visheshraghuvanshi.gitaverse.GitaActivity
 import `in`.visheshraghuvanshi.gitaverse.core.di.AppContainer
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.UserSettings
@@ -58,4 +58,4 @@ private fun widgetColors(context: Context, look: WidgetLook): ColorProviders {
 }
 
 /** Tapping opens the app where it was. */
-internal fun openAppAction(context: Context) = actionStartActivity(Intent(context, MainActivity::class.java))
+internal fun openAppAction(context: Context) = actionStartActivity(Intent(context, GitaActivity::class.java))

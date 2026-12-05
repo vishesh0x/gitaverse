@@ -10,7 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import `in`.visheshraghuvanshi.gitaverse.GitaVerseApp
-import `in`.visheshraghuvanshi.gitaverse.MainActivity
+import `in`.visheshraghuvanshi.gitaverse.GitaActivity
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseLanguage
 import java.time.Duration
 import kotlinx.coroutines.flow.first
@@ -40,11 +40,11 @@ class LanguageSettingsTest {
         Thread.sleep(5)
     }
 
-    private fun launchOnMe(): ActivityScenario<MainActivity> {
+    private fun launchOnMe(): ActivityScenario<GitaActivity> {
         runBlocking {
             app.container.userRepository.completeOnboarding("", setOf(VerseLanguage.Sanskrit, VerseLanguage.English), false, 3)
         }
-        val scenario = ActivityScenario.launch(MainActivity::class.java)
+        val scenario = ActivityScenario.launch(GitaActivity::class.java)
         idle(2_000)
         rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription("Me").fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithContentDescription("Me")[0].performClick()

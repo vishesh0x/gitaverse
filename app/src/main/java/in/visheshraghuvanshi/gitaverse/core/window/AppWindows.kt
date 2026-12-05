@@ -3,7 +3,7 @@ package `in`.visheshraghuvanshi.gitaverse.core.window
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import `in`.visheshraghuvanshi.gitaverse.MainActivity
+import `in`.visheshraghuvanshi.gitaverse.GitaActivity
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.ContentRepository
 import `in`.visheshraghuvanshi.gitaverse.domain.repository.UserRepository
@@ -47,7 +47,7 @@ object AppWindows {
     const val ACTION_SEARCH = "in.visheshraghuvanshi.gitaverse.action.SEARCH"
 
     fun open(context: Context, link: DeepLink? = null) {
-        val intent = Intent(context, MainActivity::class.java).apply {
+        val intent = Intent(context, GitaActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
             when (link) {
                 is DeepLink.Chapter -> {

@@ -67,6 +67,7 @@ import `in`.visheshraghuvanshi.gitaverse.core.util.formatClock
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppFont
 import `in`.visheshraghuvanshi.gitaverse.domain.model.AppStyle
 import `in`.visheshraghuvanshi.gitaverse.ui.components.StyleSelector
+import `in`.visheshraghuvanshi.gitaverse.ui.components.AppIconPicker
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ColorPalette
 import `in`.visheshraghuvanshi.gitaverse.ui.theme.family
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
@@ -353,6 +354,9 @@ fun AppearanceSection(
             )
             GroupLabel(stringResource(R.string.me_style), stringResource(R.string.me_style_help))
             StyleSelector(settings.style, dark, onStyle, Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
+
+            GroupLabel(stringResource(R.string.me_app_icon), stringResource(R.string.me_app_icon_help))
+            AppIconPicker(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp))
 
             GroupLabel(stringResource(R.string.me_theme))
             ExpressiveChoiceGroup(

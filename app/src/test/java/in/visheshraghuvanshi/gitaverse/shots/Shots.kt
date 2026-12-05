@@ -14,7 +14,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import `in`.visheshraghuvanshi.gitaverse.GitaVerseApp
-import `in`.visheshraghuvanshi.gitaverse.MainActivity
+import `in`.visheshraghuvanshi.gitaverse.GitaActivity
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseLanguage
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
@@ -68,7 +68,7 @@ abstract class ShotsBase(private val tag: String) {
         runBlocking {
             app.container.userRepository.completeOnboarding("Arjun", setOf(VerseLanguage.Sanskrit, VerseLanguage.English, VerseLanguage.Hindi), false, 3)
         }
-        val sc = ActivityScenario.launch(MainActivity::class.java); idle(2000)
+        val sc = ActivityScenario.launch(GitaActivity::class.java); idle(2000)
         fun back() { sc.onActivity { it.onBackPressedDispatcher.onBackPressed() }; idle(1000) }
         shot("01-home")
         clickDesc("Read"); shot("02-chapters")

@@ -79,7 +79,7 @@ object ShortcutKeys {
 /**
  * Who wants to hear about shortcuts. The screen in front registers with a higher priority than the app frame, so the
  * reader can use N and P while the frame still handles Ctrl+1 to Ctrl+4. The activity passes key presses that nothing
- * else on screen used (see MainActivity) to [dispatch].
+ * else on screen used (see GitaActivity) to [dispatch].
  */
 class KeyShortcuts {
     private class Entry(val priority: Int, val handler: (AppShortcut) -> Boolean)

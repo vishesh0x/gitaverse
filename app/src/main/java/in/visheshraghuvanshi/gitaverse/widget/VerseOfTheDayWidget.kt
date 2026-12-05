@@ -27,7 +27,7 @@ import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import `in`.visheshraghuvanshi.gitaverse.MainActivity
+import `in`.visheshraghuvanshi.gitaverse.GitaActivity
 import `in`.visheshraghuvanshi.gitaverse.R
 import `in`.visheshraghuvanshi.gitaverse.core.window.AppWindows
 import `in`.visheshraghuvanshi.gitaverse.domain.model.Verse
@@ -70,7 +70,7 @@ class VerseOfTheDayWidget : GlanceAppWidget() {
         val padding = if (wide) 18.dp else 14.dp
         val inner = size.width - padding * 2
 
-        val open = Intent(context, MainActivity::class.java)
+        val open = Intent(context, GitaActivity::class.java)
             .setAction(AppWindows.ACTION_VERSE_OF_THE_DAY)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         val box = GlanceModifier.fillMaxSize().appWidgetBackground()

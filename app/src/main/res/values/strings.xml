@@ -152,6 +152,13 @@
     <string name="me_use_the_gitaverse_palette_or">Pick a palette, or match your wallpaper with Material You</string>
     <string name="me_font">Font</string>
     <string name="me_style">Style</string>
+    <string name="me_app_icon">App icon</string>
+    <string name="me_app_icon_help">Your launcher may take a moment to show it, and you may need to add it to the home screen again</string>
+    <string name="icon_classic">Classic</string>
+    <string name="icon_saffron">Saffron</string>
+    <string name="icon_lotus">Lotus</string>
+    <string name="icon_sky">Sky</string>
+    <string name="icon_leaf">Leaf</string>
     <string name="me_style_help">Shapes, navigation bar, colours and font in one go. Colours and font can still be changed below.</string>
     <string name="style_gitaverse_detail">Round and expressive, floating bar</string>
     <string name="style_manuscript">Manuscript</string>

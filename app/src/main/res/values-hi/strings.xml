@@ -132,6 +132,13 @@
     <string name="me_use_the_gitaverse_palette_or">कोई रंग-योजना चुनें, या Material You से अपने वॉलपेपर से मिलाएँ</string>
     <string name="me_font">फ़ॉन्ट</string>
     <string name="me_style">शैली</string>
+    <string name="me_app_icon">ऐप आइकन</string>
+    <string name="me_app_icon_help">लॉन्चर में दिखने में कुछ पल लग सकते हैं, और होम स्क्रीन पर इसे फिर से जोड़ना पड़ सकता है</string>
+    <string name="icon_classic">क्लासिक</string>
+    <string name="icon_saffron">केसरिया</string>
+    <string name="icon_lotus">कमल</string>
+    <string name="icon_sky">आकाश</string>
+    <string name="icon_leaf">पत्ती</string>
     <string name="me_style_help">आकार, नेविगेशन बार, रंग और फ़ॉन्ट एक साथ। रंग और फ़ॉन्ट नीचे अलग से भी बदल सकते हैं।</string>
     <string name="style_gitaverse_detail">गोल और जीवंत, तैरता बार</string>
     <string name="style_manuscript">पांडुलिपि</string>

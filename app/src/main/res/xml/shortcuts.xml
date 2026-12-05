@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Long-press the app icon: jump straight to these. MainActivity turns each action into a screen (AppWindows). -->
+<!-- Long-press the app icon: jump straight to these. GitaActivity turns each action into a screen (AppWindows). -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
         android:shortcutId="continue_reading"
@@ -10,7 +10,7 @@
         <intent
             android:action="in.visheshraghuvanshi.gitaverse.action.CONTINUE_READING"
             android:targetPackage="in.visheshraghuvanshi.gitaverse"
-            android:targetClass="in.visheshraghuvanshi.gitaverse.MainActivity" />
+            android:targetClass="in.visheshraghuvanshi.gitaverse.GitaActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="verse_of_the_day"
@@ -21,7 +21,7 @@
         <intent
             android:action="in.visheshraghuvanshi.gitaverse.action.VERSE_OF_THE_DAY"
             android:targetPackage="in.visheshraghuvanshi.gitaverse"
-            android:targetClass="in.visheshraghuvanshi.gitaverse.MainActivity" />
+            android:targetClass="in.visheshraghuvanshi.gitaverse.GitaActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="search"
@@ -32,6 +32,6 @@
         <intent
             android:action="in.visheshraghuvanshi.gitaverse.action.SEARCH"
             android:targetPackage="in.visheshraghuvanshi.gitaverse"
-            android:targetClass="in.visheshraghuvanshi.gitaverse.MainActivity" />
+            android:targetClass="in.visheshraghuvanshi.gitaverse.GitaActivity" />
     </shortcut>
 </shortcuts>

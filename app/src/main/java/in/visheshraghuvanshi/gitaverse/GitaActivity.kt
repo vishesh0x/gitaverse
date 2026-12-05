@@ -36,7 +36,7 @@ import `in`.visheshraghuvanshi.gitaverse.ui.theme.isDarkTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-class MainActivity : ComponentActivity() {
+class GitaActivity : ComponentActivity() {
 
     private val container get() = (application as GitaVerseApp).container
     private val appLanguage by lazy { ActivityAppLanguage(this) }
@@ -133,7 +133,7 @@ class MainActivity : ComponentActivity() {
             // light mode with the app set to dark would otherwise show a light flash behind the first screen.
             val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             val firstDark = when (first.themeMode) { ThemeMode.Dark -> true; ThemeMode.Light -> false; ThemeMode.System -> systemDark }
-            window.setBackgroundDrawable(ColorDrawable(colorSchemeFor(this@MainActivity, first.palette, firstDark, first.amoled).background.toArgb()))
+            window.setBackgroundDrawable(ColorDrawable(colorSchemeFor(this@GitaActivity, first.palette, firstDark, first.amoled).background.toArgb()))
             setContent {
                 // The theme follows the reader's choices (System / Light / Dark and the colour palette) live.
                 val settings by container.userRepository.settings.collectAsStateWithLifecycle(initialValue = first)

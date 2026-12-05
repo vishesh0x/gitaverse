@@ -55,7 +55,7 @@ class AppContainer(context: Context) {
 
     /**
      * One-time import of the 1.x app's data. Started in [in.visheshraghuvanshi.gitaverse.GitaVerseApp]; the first
-     * screen waits for it (see MainActivity) so a returning reader never sees defaults for a moment.
+     * screen waits for it (see GitaActivity) so a returning reader never sees defaults for a moment.
      */
     val legacyMigrationJob: Job by lazy {
         val migration = LegacyDataMigration(appContext, dataStoreUserRepository)
