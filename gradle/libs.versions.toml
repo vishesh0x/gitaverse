@@ -1,6 +1,7 @@
 [versions]
 agp = "9.5.3"
-kotlin = "2.5.0"
+# Below 2.4.30: the newest Kotlin CodeQL can analyse (see app/lint.xml).
+kotlin = "2.4.21"
 composeBom = "2026.12.00"
 coreKtx = "1.19.1"
 activityCompose = "1.13.0"

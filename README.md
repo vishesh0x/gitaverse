@@ -125,7 +125,7 @@ One folder per chapter and one file per layer, each keyed by verse number, so a 
 
 | | |
 |---|---|
-| Language | Kotlin 2.3 |
+| Language | Kotlin 2.4 |
 | UI | Jetpack Compose (alpha BOM 2026.09.00), Material 3 Expressive |
 | Navigation | Navigation 3 (one back stack per tab, tablet list-detail scene) |
 | Widget | Jetpack Glance 1.1 |
