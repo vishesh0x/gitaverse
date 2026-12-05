@@ -19,7 +19,7 @@
 
 ---
 
-**Version 2.2.1** (versionCode 8) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
+**Version 2.3.0** (versionCode 9) · **18 chapters, 700 verses** · Package `in.visheshraghuvanshi.gitaverse`
 
 Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Terms](https://gitaverse.visheshraghuvanshi.in/terms) · [Source code](https://github.com/vishesh0x/gitaverse) · Feedback: [mail@visheshraghuvanshi.in](mailto:mail@visheshraghuvanshi.in)
 
@@ -68,7 +68,7 @@ Links: [Privacy policy](https://gitaverse.visheshraghuvanshi.in/privacy) · [Ter
 **Home-screen widgets and shortcuts** (Jetpack Glance)
 - Streak and goal: your streak and today's progress towards your goal.
 - Verse of the day: today's verse in your languages; tap to read it. Resizes from 2×2 (reference and start of the verse) to 4×3 (whole verse and a translation).
-- Both redraw just after midnight and follow the app's theme, with their own Material You switch under Me > Appearance (Android 12+).
+- Both redraw just after midnight and follow the app's theme, colours and font, with their own Material You switch under Me > Appearance (Android 12+).
 - Launcher shortcuts (long-press the app icon): Continue reading, Verse of the day, Search.
 
 **Private by design**
