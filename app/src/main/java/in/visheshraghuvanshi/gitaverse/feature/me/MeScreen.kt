@@ -197,7 +197,7 @@ private fun MeContent(data: MeData, viewModel: MeViewModel, onOpenCredits: () ->
                                 noteLine = { resources.getString(R.string.notes_export_note, it) },
                             ),
                         )
-                        if (text == null) toast.show(resources.getString(R.string.me_you_have_no_notes_yet)) else shareText(context, text, resources.getString(R.string.me_my_gitaverse_notes))
+                        if (text == null) toast.show(resources.getString(R.string.me_you_have_no_notes_yet)) else if (!shareText(context, text, resources.getString(R.string.me_my_gitaverse_notes))) toast.show(resources.getString(R.string.me_could_not_share))
                     }
                 },
             )

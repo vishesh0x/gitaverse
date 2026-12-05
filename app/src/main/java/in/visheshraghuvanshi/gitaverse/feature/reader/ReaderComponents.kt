@@ -23,6 +23,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.maxLength
+import `in`.visheshraghuvanshi.gitaverse.data.backup.BackupCodec
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -225,6 +228,8 @@ fun ReflectionBox(reflection: String?, initialNote: String, scale: Float, onSave
                 if (noteState.text.isEmpty()) Text(stringResource(R.string.reader_write_a_private_note), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 BasicTextField(
                     state = noteState,
+                    // As long as a backup keeps (see BackupCodec), so every note survives a backup and restore.
+                    inputTransformation = InputTransformation.maxLength(BackupCodec.MAX_NOTE),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     modifier = Modifier.fillMaxWidth(),

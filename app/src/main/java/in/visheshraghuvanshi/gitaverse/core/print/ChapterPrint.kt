@@ -41,6 +41,25 @@ object ChapterPrint {
         theme: AppTheme = AppTheme.GitaVerse,
         font: ThemeFont = theme.look.font,
         hindi: HindiFont = HindiFont.NotoSans,
+    ): Boolean = try {
+        printOrThrow(context, chapter, verses, languages, jobName, theme, font, hindi)
+        true
+    } catch (e: Exception) {
+        // No WebView on the phone (being updated, or switched off), or no print service: say so instead of crashing.
+        android.util.Log.w("GitaVerse", "Printing failed", e)
+        printing = null
+        false
+    }
+
+    private fun printOrThrow(
+        context: Context,
+        chapter: Chapter,
+        verses: List<Verse>,
+        languages: Set<VerseLanguage>,
+        jobName: String,
+        theme: AppTheme,
+        font: ThemeFont,
+        hindi: HindiFont,
     ) {
         val html = html(chapter, verses, languages, theme, font, hindi)
         val webView = WebView(context)
@@ -48,9 +67,13 @@ object ChapterPrint {
         webView.settings.blockNetworkLoads = true
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String?) {
-                val printManager = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return
-                printManager.print(jobName, view.createPrintDocumentAdapter(jobName), PrintAttributes.Builder().build())
                 printing = null
+                val printManager = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return
+                try {
+                    printManager.print(jobName, view.createPrintDocumentAdapter(jobName), PrintAttributes.Builder().build())
+                } catch (e: Exception) {
+                    android.util.Log.w("GitaVerse", "Printing failed", e)
+                }
             }
         }
         printing = webView
@@ -73,10 +96,10 @@ object ChapterPrint {
         val scheme = staticScheme(theme, dark = false)
         fun css(c: androidx.compose.ui.graphics.Color) = "#%06X".format(c.toArgb() and 0xFFFFFF)
         val file = font.file
-        val importedLatin = AppFonts.importedLatin.takeIf { font == ThemeFont.Imported }
+        val importedLatin = AppFonts.importedLatin.takeIf { font == ThemeFont.Imported }?.let(::dataUrl)
         val latin = if (file == null && importedLatin == null) "${font.css}, Deva" else "Latin, Deva, ${font.css}"
         val latinFaces = when {
-            importedLatin != null -> "@font-face { font-family: Latin; src: url('${dataUrl(importedLatin)}'); }"
+            importedLatin != null -> "@font-face { font-family: Latin; src: url('$importedLatin'); }"
             file == null -> ""
             font.variable -> "@font-face { font-family: Latin; font-weight: 100 900; src: url('fonts/${file}_variable.ttf'); }"
             !font.bold -> "@font-face { font-family: Latin; font-weight: 100 900; src: url('fonts/${file}_regular.ttf'); }"
@@ -84,9 +107,9 @@ object ChapterPrint {
                 "@font-face { font-family: Latin; font-weight: bold; src: url('fonts/${file}_bold.ttf'); }"
         }
         val deva = hindi.face
-        val importedDeva = AppFonts.importedDevanagari.takeIf { hindi == HindiFont.Imported }
+        val importedDeva = AppFonts.importedDevanagari.takeIf { hindi == HindiFont.Imported }?.let(::dataUrl)
         val devaFaces = when {
-            importedDeva != null -> "@font-face { font-family: Deva; src: url('${dataUrl(importedDeva)}'); }"
+            importedDeva != null -> "@font-face { font-family: Deva; src: url('$importedDeva'); }"
             hindi == HindiFont.Imported -> "@font-face { font-family: Deva; src: url('fonts/notosansdevanagari_regular.ttf'); }"
             deva.variable -> "@font-face { font-family: Deva; font-weight: 100 900; src: url('fonts/${deva.file}_variable.ttf'); }"
             !deva.bold -> "@font-face { font-family: Deva; font-weight: 100 900; src: url('fonts/${deva.file}_regular.ttf'); }"
@@ -136,8 +159,14 @@ object ChapterPrint {
      * An imported font as a data URL. The page is loaded from the app's assets and cannot read its private files, so
      * the font travels inside the page itself.
      */
-    private fun dataUrl(file: java.io.File): String {
+    private fun dataUrl(file: java.io.File): String? {
+        // A very large font would make a page too big to build quickly: print in the standard font instead. So does a
+        // file that has gone missing.
+        if (!file.isFile || file.length() > MAX_EMBEDDED_FONT) return null
+        val bytes = runCatching { file.readBytes() }.getOrNull() ?: return null
         val type = if (file.name.endsWith(".otf")) "font/otf" else "font/ttf"
-        return "data:$type;base64," + android.util.Base64.encodeToString(file.readBytes(), android.util.Base64.NO_WRAP)
+        return "data:$type;base64," + android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
     }
+
+    private const val MAX_EMBEDDED_FONT = 6L * 1024 * 1024
 }

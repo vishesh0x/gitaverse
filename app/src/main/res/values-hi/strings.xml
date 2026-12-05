@@ -509,4 +509,6 @@
         <item quantity="other">लगातार %1$d दिन</item>
     </plurals>
     <string name="widget_votd_title_short">आज · %1$s</string>
+    <string name="chapter_print_failed">इस फ़ोन पर अभी प्रिंट नहीं हो सकता</string>
+    <string name="me_could_not_share">शेयर नहीं हो सका</string>
 </resources>

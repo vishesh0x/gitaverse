@@ -19,6 +19,7 @@ import `in`.visheshraghuvanshi.gitaverse.domain.repository.UserRepository
 import `in`.visheshraghuvanshi.gitaverse.data.backup.BackupCodec
 import `in`.visheshraghuvanshi.gitaverse.data.backup.BackupCrypto
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.BackupData
+import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseId
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.RestoreResult
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.buildChapterProgress
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.formatNotesExport
@@ -129,10 +130,14 @@ class MeViewModel(
     fun unlockBackup(text: String, password: CharArray, onDone: (BackupData?) -> Unit) {
         viewModelScope.launch {
             val data = withContext(Dispatchers.Default) {
-                when (val r = BackupCrypto.decrypt(text, password)) {
-                    is BackupCrypto.Result.Opened -> BackupCodec.decode(r.plain)
-                    else -> null
-                }
+                // A damaged or hand-made file can fail in ways a wrong password does not (odd key sizes, too
+                // little memory); all of them just mean "cannot open".
+                runCatching {
+                    when (val r = BackupCrypto.decrypt(text, password)) {
+                        is BackupCrypto.Result.Opened -> BackupCodec.decode(r.plain)
+                        else -> null
+                    }
+                }.getOrNull()
             }
             onDone(data)
         }
@@ -140,7 +145,17 @@ class MeViewModel(
 
     /** Adds the backup to what is on the phone. [onDone] gets null if it could not be saved. */
     fun restoreBackup(data: BackupData, onDone: (RestoreResult?) -> Unit) {
-        viewModelScope.launch { onDone(runCatching { user.restoreBackup(data) }.getOrNull()) }
+        viewModelScope.launch {
+            onDone(
+                runCatching {
+                    // Only verses that exist: a hand-edited or damaged backup could name 1.999, which no screen
+                    // could show or remove but every count would include.
+                    val counts = content.chapters().associate { it.number to it.verseCount }
+                    fun real(id: VerseId) = id.verse in 1..(counts[id.chapter] ?: 0)
+                    user.restoreBackup(BackupData(data.saved.filter { real(it.id) }, data.notes.filterKeys(::real)))
+                }.getOrNull(),
+            )
+        }
     }
 
     /** All the reader's notes as text, or null when there are none. */

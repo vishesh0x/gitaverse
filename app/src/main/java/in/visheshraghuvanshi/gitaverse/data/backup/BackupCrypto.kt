@@ -89,7 +89,7 @@ object BackupCrypto {
     private fun envelope(text: String): Envelope? {
         val e = runCatching { json.decodeFromString(Envelope.serializer(), text) }.getOrNull() ?: return null
         val sane = e.app == BackupCodec.APP && e.version == FORMAT_VERSION && e.kdf == KDF &&
-            e.iterations in 10_000..10_000_000 && e.salt.isNotEmpty() && e.iv.isNotEmpty() && e.data.isNotEmpty()
+            e.iterations in 10_000..2_000_000 && e.salt.isNotEmpty() && e.iv.isNotEmpty() && e.data.isNotEmpty()
         return e.takeIf { sane }
     }
 

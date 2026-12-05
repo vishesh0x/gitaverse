@@ -564,4 +564,6 @@
         <item quantity="other">%1$d-day streak</item>
     </plurals>
     <string name="widget_votd_title_short">Today · %1$s</string>
+    <string name="chapter_print_failed">Printing isn\'t available on this phone right now</string>
+    <string name="me_could_not_share">Couldn\'t open the share sheet</string>
 </resources>

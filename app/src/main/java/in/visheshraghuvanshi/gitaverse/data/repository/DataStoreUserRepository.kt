@@ -2,6 +2,7 @@ package `in`.visheshraghuvanshi.gitaverse.data.repository
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
@@ -34,6 +35,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.catch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.ListSerializer
@@ -95,7 +97,10 @@ class DataStoreUserRepository(
     private val notesSerializer = MapSerializer(String.serializer(), String.serializer())
     private val recentSerializer = ListSerializer(String.serializer())
 
-    override val settings: Flow<UserSettings> = store.data.map { p ->
+    /** The stored values; a read that fails (storage unavailable) shows the defaults instead of crashing the screen. */
+    private val data: Flow<Preferences> = store.data.catch { e -> if (e is java.io.IOException) emit(emptyPreferences()) else throw e }
+
+    override val settings: Flow<UserSettings> = data.map { p ->
         val d = SampleUserData.settings
         UserSettings(
             name = p[Keys.name] ?: d.name,
@@ -120,13 +125,13 @@ class DataStoreUserRepository(
         )
     }.distinctUntilChanged() // reading a verse or saving a note must not re-theme the whole app
 
-    override val progress: Flow<ReadingProgress> = store.data.map { p -> readLog(p).toProgress(today()) }
+    override val progress: Flow<ReadingProgress> = data.map { p -> readLog(p).toProgress(today()) }
 
-    override val saved: Flow<List<SavedVerse>> = store.data.map { p -> readSaved(p) }
+    override val saved: Flow<List<SavedVerse>> = data.map { p -> readSaved(p) }
 
-    override val notes: Flow<Map<VerseId, String>> = store.data.map { p -> readNotes(p) }
+    override val notes: Flow<Map<VerseId, String>> = data.map { p -> readNotes(p) }
 
-    override val recentSearches: Flow<List<String>> = store.data.map { p -> readRecent(p) }
+    override val recentSearches: Flow<List<String>> = data.map { p -> readRecent(p) }
 
     override suspend fun setName(name: String) { store.edit { it[Keys.name] = name.trim() } }
 
@@ -169,7 +174,7 @@ class DataStoreUserRepository(
     }
     override suspend fun setVerseOfTheDayFeaturedOnly(enabled: Boolean) { store.edit { it[Keys.votdFeatured] = enabled } }
 
-    override val verseOfTheDayOverride: Flow<DayVerse?> = store.data.map { p ->
+    override val verseOfTheDayOverride: Flow<DayVerse?> = data.map { p ->
         p[Keys.votdOverride]?.split('|')?.takeIf { it.size == 2 }?.let { (day, id) ->
             val verse = VerseId.parse(id)
             val epochDay = day.toLongOrNull()
@@ -234,7 +239,7 @@ class DataStoreUserRepository(
             val current = BackupData(readSaved(p), readNotes(p))
             val merged = mergeBackup(current, data)
             writeSaved(p, merged.saved)
-            p[Keys.notes] = json.encodeToString(notesSerializer, merged.notes.mapKeys { it.key.toString() })
+            writeNotes(p, merged.notes)
             result = restoreResult(current, merged)
         }
         return result
@@ -257,7 +262,7 @@ class DataStoreUserRepository(
         store.edit { p ->
             val next = readNotes(p).toMutableMap()
             if (text.isBlank()) next.remove(id) else next[id] = text.trim()
-            p[Keys.notes] = json.encodeToString(notesSerializer, next.mapKeys { it.key.toString() })
+            writeNotes(p, next)
         }
     }
 
@@ -319,7 +324,7 @@ class DataStoreUserRepository(
                     val target = chapter13Shift(id)
                     merged[target] = merged[target]?.let { "$it\n\n$text" } ?: text
                 }
-                p[Keys.notes] = json.encodeToString(notesSerializer, merged.mapKeys { it.key.toString() })
+                writeNotes(p, merged)
             }
             if (p.contains(Keys.log)) {
                 val log = readLog(p)
@@ -342,7 +347,23 @@ class DataStoreUserRepository(
     private fun chapter13Shift(id: VerseId): VerseId =
         if (id.chapter == 13) VerseId(13, (id.verse - 1).coerceIn(1, 34)) else id
 
+    /**
+     * Before a stored value that cannot be read is replaced, a copy of it is kept under "<key>_unreadable". Reading
+     * shows a damaged value as empty, so without this the next save (a bookmark, a note) would quietly wipe the
+     * reader's saved verses or notes for good; this way they can still be recovered.
+     */
+    private fun keepUnreadable(p: androidx.datastore.preferences.core.MutablePreferences, key: Preferences.Key<String>, readable: (String) -> Unit) {
+        val raw = p[key] ?: return
+        if (runCatching { readable(raw) }.isFailure) p[stringPreferencesKey(key.name + "_unreadable")] = raw
+    }
+
+    private fun writeNotes(p: androidx.datastore.preferences.core.MutablePreferences, notes: Map<VerseId, String>) {
+        keepUnreadable(p, Keys.notes) { json.decodeFromString(notesSerializer, it) }
+        p[Keys.notes] = json.encodeToString(notesSerializer, notes.mapKeys { it.key.toString() })
+    }
+
     private fun writeLog(p: androidx.datastore.preferences.core.MutablePreferences, log: ReadingLog) {
+        keepUnreadable(p, Keys.log) { json.decodeFromString(LogDto.serializer(), it) }
         p[Keys.log] = json.encodeToString(
             LogDto.serializer(),
             LogDto(
@@ -358,6 +379,7 @@ class DataStoreUserRepository(
     }
 
     private fun writeSaved(p: androidx.datastore.preferences.core.MutablePreferences, list: List<SavedVerse>) {
+        keepUnreadable(p, Keys.saved) { json.decodeFromString(savedSerializer, it) }
         p[Keys.saved] = json.encodeToString(
             savedSerializer,
             list.map { SavedDto(it.id.chapter, it.id.verse, it.savedAt, it.collection) },

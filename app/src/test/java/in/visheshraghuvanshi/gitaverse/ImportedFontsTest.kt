@@ -19,11 +19,18 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.GraphicsMode
+import org.junit.Rule
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.material3.Text
+import java.nio.ByteBuffer
 import java.io.File
 
 /** Importing a font file: only real fonts get in, they are described correctly, and the app can draw with them. */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE) // the real font engine, so a damaged file is refused as on a phone
 class ImportedFontsTest {
+    @get:Rule val compose = createComposeRule()
     private val context = ApplicationProvider.getApplicationContext<android.app.Application>()
 
     /** A bundled font copied out to a plain file, as if it came from the phone's storage. */
@@ -103,6 +110,34 @@ class ImportedFontsTest {
         ImportedFonts.delete(context, latin.file)
         AppFonts.useImported(context, latin.file, deva.file)
         assertNull(AppFonts.importedLatin)
+    }
+
+    /** A real font with its outline tables wiped: the tables are all there, but no font engine can draw it. */
+    private fun damaged(): Uri {
+        val bytes = context.assets.open("fonts/papermono_regular.ttf").readBytes()
+        val b = ByteBuffer.wrap(bytes)
+        for (i in 0 until b.getShort(4).toInt()) {
+            val record = 12 + 16 * i
+            if (String(bytes, record, 4, Charsets.ISO_8859_1) in setOf("head", "glyf", "loca", "maxp")) {
+                val offset = b.getInt(record + 8)
+                bytes.fill(0x5A, offset, offset + b.getInt(record + 12))
+            }
+        }
+        return bytes("damaged.ttf", bytes)
+    }
+
+    @Test fun aDamagedFontIsRefused() {
+        assertEquals(ImportedFonts.Result.NotAFont, import(damaged()))
+        assertTrue(ImportedFonts.list(context).isEmpty())
+    }
+
+    @Test fun aFontRemovedWhileOnScreenFallsBackInsteadOfCrashing() {
+        val font = (import(asset("shrikhand_regular.ttf")) as ImportedFonts.Result.Imported).font
+        val file = ImportedFonts.file(context, font.file)!!
+        val family = AppFonts.importedFamily(file)
+        ImportedFonts.delete(context, font.file)
+        compose.setContent { Text("Aa", fontFamily = family, fontWeight = FontWeight.Bold) }
+        compose.waitForIdle()
     }
 
     @Test fun choosingAnImportedFontIsSaved() = runBlocking {

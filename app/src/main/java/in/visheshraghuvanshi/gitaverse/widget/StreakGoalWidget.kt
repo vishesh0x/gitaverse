@@ -31,6 +31,8 @@ import androidx.glance.layout.width
 import `in`.visheshraghuvanshi.gitaverse.R
 import `in`.visheshraghuvanshi.gitaverse.core.window.AppWindows
 import kotlinx.coroutines.flow.first
+import `in`.visheshraghuvanshi.gitaverse.domain.model.UserSettings
+import `in`.visheshraghuvanshi.gitaverse.domain.model.ReadingProgress
 
 private data class StreakData(val streak: Int, val today: Int, val goal: Int, val look: WidgetLook)
 
@@ -45,8 +47,8 @@ class StreakGoalWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val c = container(context)
-        val settings = c.userRepository.settings.first()
-        val progress = c.userRepository.progress.first()
+        val settings = widgetRead(UserSettings()) { c.userRepository.settings.first() }
+        val progress = widgetRead(ReadingProgress()) { c.userRepository.progress.first() }
         val data = StreakData(progress.streakDays, progress.versesToday, settings.dailyGoal.coerceAtLeast(1), settings.widgetLook())
         provideContent { GitaWidgetTheme(data.look) { Content(data) } }
     }

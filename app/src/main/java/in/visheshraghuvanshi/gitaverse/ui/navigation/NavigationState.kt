@@ -53,7 +53,8 @@ class NavigationState(
 
     /** The screen on top of the current tab. */
     val currentKey: NavKey
-        get() = backStacks.getValue(topLevelRoute).last()
+        // A tab saved by an older version may no longer exist: show the start screen rather than fail.
+        get() = backStacks[topLevelRoute]?.lastOrNull() ?: backStacks[startRoute]?.lastOrNull() ?: startRoute
 
     val stacksInUse: List<NavKey>
         get() = if (topLevelRoute == startRoute) listOf(startRoute) else listOf(startRoute, topLevelRoute)

@@ -36,4 +36,11 @@ class LaunchRequestTest {
         user.progressState.value = ReadingProgress(lastRead = null)
         assertEquals(DeepLink.Chapter(1, 1), LaunchRequest.ContinueReading.resolve(FakeContentRepository(), user))
     }
+
+    @Test fun aVersePastTheEndOfItsChapterOpensTheChapter() = runBlocking {
+        val user = FakeUserRepository()
+        // Chapter 2 of the test content has four verses.
+        assertEquals(DeepLink.Chapter(2, null), LaunchRequest.Open(DeepLink.Chapter(2, 99)).resolve(FakeContentRepository(), user))
+        assertEquals(DeepLink.Chapter(2, 3), LaunchRequest.Open(DeepLink.Chapter(2, 3)).resolve(FakeContentRepository(), user))
+    }
 }

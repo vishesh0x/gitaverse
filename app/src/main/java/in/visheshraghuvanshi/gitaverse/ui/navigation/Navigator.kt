@@ -28,8 +28,8 @@ class Navigator(val state: NavigationState) {
 
     fun goBack() {
         val currentStack = state.backStacks[state.topLevelRoute]
-            ?: error("Stack for ${state.topLevelRoute} not found")
-        val currentRoute = currentStack.last()
+        val currentRoute = currentStack?.lastOrNull()
+        if (currentStack == null || currentRoute == null) { state.topLevelRoute = state.startRoute; return }
 
         // At the base of a tab, back goes to Home; from Home it leaves the app.
         if (currentRoute == state.topLevelRoute) {

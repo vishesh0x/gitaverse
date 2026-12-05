@@ -9,7 +9,10 @@ import android.content.Context
 import android.content.res.AssetManager
 import android.graphics.Typeface
 import android.os.Build
+import androidx.compose.ui.text.font.AndroidFont
 import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontLoadingStrategy
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
@@ -57,12 +60,24 @@ object AppFonts {
 
     /**
      * The family for an imported font file. A variable font gets each weight from its weight axis; a static one is a
-     * single regular face, and Compose makes the bolder weights from it.
+     * single regular face, and Compose makes the bolder weights from it. The app loads the file itself (see
+     * [ImportedFileFont]), so a file that turns out to be damaged, or is removed while on screen, shows the system
+     * font instead of crashing the screen.
      */
     fun importedFamily(file: File): FontFamily = importedFamilies.getOrPut(file.path) {
         val variable = ImportedFonts.describe(file)?.variable == true
-        if (variable) FontFamily(ALL_WEIGHTS.map { (weight, _) -> Font(file, weight, variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight))) })
-        else FontFamily(Font(file, FontWeight.Normal))
+        if (variable) FontFamily(ALL_WEIGHTS.map { (weight, _) -> ImportedFileFont(file, weight, variable = true) })
+        else FontFamily(ImportedFileFont(file, FontWeight.Normal, variable = false))
+    }
+
+    /** One weight of an imported font file as a platform typeface, or null if it cannot be loaded (gone, damaged). */
+    internal fun loadImported(file: File, weight: FontWeight, variable: Boolean): Typeface? {
+        if (!file.isFile) return null
+        return try {
+            Typeface.Builder(file).apply { if (variable) setFontVariationSettings("'wght' ${weight.weight}") }.build()
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private val families = ConcurrentHashMap<ThemeFont, FontFamily>()
@@ -136,14 +151,13 @@ object AppFonts {
 
     private fun importedTypeface(file: File, weight: FontWeight): Typeface =
         typefaces.getOrPut("${file.path}/${weight.weight}") {
-            runCatching {
-                if (ImportedFonts.describe(file)?.variable == true) {
-                    Typeface.Builder(file).setFontVariationSettings("'wght' ${weight.weight}").build()
-                } else {
-                    val regular = Typeface.createFromFile(file)
-                    if (weight >= FontWeight.SemiBold) Typeface.create(regular, Typeface.BOLD) else regular
-                }
-            }.getOrNull() ?: Typeface.SANS_SERIF
+            val variable = ImportedFonts.describe(file)?.variable == true
+            val loaded = loadImported(file, weight, variable)
+            when {
+                loaded == null -> Typeface.SANS_SERIF
+                !variable && weight >= FontWeight.SemiBold -> Typeface.create(loaded, Typeface.BOLD)
+                else -> loaded
+            }
         }
 
     private fun loadTypeface(assets: AssetManager, base: String, suffix: String, weight: FontWeight): Typeface? {
@@ -171,4 +185,23 @@ object AppFonts {
         FontWeight.SemiBold to "semibold",
         FontWeight.Bold to "bold",
     )
+}
+
+/**
+ * One weight of an imported font for Compose. Compose's own file fonts throw when the file cannot be loaded, which
+ * would crash whatever screen shows the font; this one is optional, so Compose quietly uses the system font instead.
+ */
+private class ImportedFileFont(val file: File, override val weight: FontWeight, val variable: Boolean) :
+    AndroidFont(FontLoadingStrategy.OptionalLocal, ImportedFontLoader, FontVariation.Settings()) {
+    override val style: FontStyle = FontStyle.Normal
+    override fun equals(other: Any?) = other is ImportedFileFont && other.file == file && other.weight == weight && other.variable == variable
+    override fun hashCode() = (file.hashCode() * 31 + weight.hashCode()) * 31 + variable.hashCode()
+    override fun toString() = "ImportedFileFont(${file.name}, ${weight.weight})"
+}
+
+private object ImportedFontLoader : AndroidFont.TypefaceLoader {
+    override fun loadBlocking(context: Context, font: AndroidFont): Typeface? =
+        (font as? ImportedFileFont)?.let { AppFonts.loadImported(it.file, it.weight, it.variable) }
+
+    override suspend fun awaitLoad(context: Context, font: AndroidFont): Typeface? = loadBlocking(context, font)
 }

@@ -52,6 +52,16 @@ import `in`.visheshraghuvanshi.gitaverse.core.di.AppContainer
 import `in`.visheshraghuvanshi.gitaverse.domain.model.ThemeMode
 import `in`.visheshraghuvanshi.gitaverse.domain.model.UserSettings
 
+/** Reads what a widget shows; if the app's data cannot be read just now, the widget shows [fallback] instead of an error. */
+internal suspend fun <T> widgetRead(fallback: T, read: suspend () -> T): T = try {
+    read()
+} catch (e: kotlinx.coroutines.CancellationException) {
+    throw e
+} catch (e: Exception) {
+    android.util.Log.w("GitaVerse", "Widget data unreadable", e)
+    fallback
+}
+
 internal fun container(context: Context): AppContainer = (context.applicationContext as GitaVerseApp).container
 
 /** The settings that decide how a widget looks. */

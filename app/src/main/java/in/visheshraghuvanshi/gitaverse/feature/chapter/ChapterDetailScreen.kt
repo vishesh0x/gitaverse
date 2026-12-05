@@ -127,13 +127,14 @@ private fun ChapterDetailContent(
     val uiFont = LocalUiFont.current
     val hindiFont = LocalHindiFont.current
     val print = {
-        ChapterPrint.print(
+        val started = ChapterPrint.print(
             context, data.chapter, data.verses, data.languages,
             jobName = "GitaVerse ${data.chapter.number} ${data.chapter.englishName}",
             theme = theme,
             font = uiFont,
             hindi = hindiFont,
         )
+        if (!started) scope.launch { toast.show(resources.getString(R.string.chapter_print_failed)) }
     }
     val latestPrint by rememberUpdatedState(print)
     val shortcuts = LocalKeyShortcuts.current

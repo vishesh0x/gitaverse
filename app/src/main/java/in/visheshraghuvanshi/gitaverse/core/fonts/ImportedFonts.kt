@@ -42,7 +42,7 @@ object ImportedFonts {
 
     /** Every imported font, by name. */
     fun list(context: Context): List<ImportedFont> =
-        dir(context).listFiles().orEmpty().filter { it.isFile }.mapNotNull { describe(it) }.sortedBy { it.name.lowercase() }
+        dir(context).listFiles().orEmpty().filter { it.isFile && !it.name.startsWith(".") }.mapNotNull { describe(it) }.sortedBy { it.name.lowercase() }
 
     fun describe(file: File): ImportedFont? = synchronized(cache) {
         cache.getOrPut("${file.path}:${file.length()}:${file.lastModified()}") { FontFileInfo.read(file)?.toImported(file.name) }
@@ -50,7 +50,8 @@ object ImportedFonts {
 
     /** Copies the font at [uri] in, checking it on the way. Importing the same file twice keeps one copy. */
     suspend fun import(context: Context, uri: Uri): Result = withContext(Dispatchers.IO) {
-        val temp = File(dir(context), ".incoming")
+        // Its own temporary file, so two imports at once cannot mix their bytes.
+        val temp = File.createTempFile(".incoming", null, dir(context))
         try {
             val copied = context.contentResolver.openInputStream(uri)?.use { input ->
                 temp.outputStream().use { output ->
@@ -69,6 +70,8 @@ object ImportedFonts {
             if (copied == 0L) return@withContext Result.NotAFont
             val info = FontFileInfo.read(temp) ?: return@withContext Result.NotAFont
             if (!info.latin && !info.devanagari) return@withContext Result.NotAFont
+            // The tables look right; now the phone's own font engine must be able to load it, or it is damaged.
+            if (!loadable(temp)) return@withContext Result.NotAFont
             val name = "font_${sha1(temp).take(16)}.${if (info.cff) "otf" else "ttf"}"
             val target = File(dir(context), name)
             if (!target.exists() && !temp.renameTo(target)) return@withContext Result.Failed
@@ -80,6 +83,11 @@ object ImportedFonts {
         } finally {
             temp.delete()
         }
+    }
+
+    /** Whether Android can make a typeface from [file]. Replaceable in tests, whose font engine is a stand-in. */
+    @Volatile internal var loadable: (File) -> Boolean = { file ->
+        try { android.graphics.Typeface.Builder(file).build() != null } catch (_: Exception) { false }
     }
 
     fun delete(context: Context, name: String) {

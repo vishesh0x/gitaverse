@@ -42,6 +42,7 @@ import `in`.visheshraghuvanshi.gitaverse.domain.model.Verse
 import `in`.visheshraghuvanshi.gitaverse.domain.model.VerseLanguage
 import `in`.visheshraghuvanshi.gitaverse.domain.usecase.resolveVerseOfTheDay
 import kotlinx.coroutines.flow.first
+import `in`.visheshraghuvanshi.gitaverse.domain.model.UserSettings
 
 private data class VerseOfTheDayData(val verse: Verse?, val languages: Set<VerseLanguage>, val look: WidgetLook)
 
@@ -56,7 +57,7 @@ class VerseOfTheDayWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val c = container(context)
-        val settings = c.userRepository.settings.first()
+        val settings = widgetRead(UserSettings()) { c.userRepository.settings.first() }
         val verse = try {
             resolveVerseOfTheDay(c.contentRepository, c.userRepository)
         } catch (e: kotlinx.coroutines.CancellationException) {

@@ -63,6 +63,8 @@ fun SearchScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var text by rememberSaveable { mutableStateOf(initialQuery) }
+    // After Android restarts the app, the box gets its text back but the search starts afresh: search for it again.
+    LaunchedEffect(Unit) { if (text != initialQuery) viewModel.setQuery(text) }
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     // Open with the keyboard up, unless we arrived with a ready-made search (a topic from Home).
